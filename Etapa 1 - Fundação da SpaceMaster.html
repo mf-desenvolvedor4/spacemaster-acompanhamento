@@ -266,7 +266,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
           <a href="#usuarios" data-section-link="usuarios">Usuários <span aria-label="6 tarefas">6</span></a>
           <a href="#perfis" data-section-link="perfis">Perfis <span aria-label="5 tarefas">5</span></a>
           <a href="#permissoes" data-section-link="permissoes">Permissões <span aria-label="6 tarefas">6</span></a>
-          <a href="#unidades" data-section-link="unidades">Unidades <span aria-label="6 tarefas">6</span></a>
+          <a href="#unidades" data-section-link="unidades">Associados e unidades <span aria-label="6 tarefas">6</span></a>
         </nav>
       </aside>
 
@@ -657,7 +657,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#BASE-04" title="Padronizar os contratos da API" aria-label="BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#USR-01" title="Modelar usuário e identificadores" aria-label="USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia" aria-label="PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Definir a unidade e suas chaves" aria-label="UNID-01 — Definir a unidade e suas chaves">UNID-01</a></dd>
+                      <dd class="dependency-list"><a href="#BASE-04" title="Padronizar os contratos da API" aria-label="BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#USR-01" title="Modelar usuário e identificadores" aria-label="USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia" aria-label="PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Modelar o cadastro único de associados" aria-label="UNID-01 — Modelar o cadastro único de associados">UNID-01</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -707,7 +707,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#USR-03" title="Implementar cadastro, edição e desativação" aria-label="USR-03 — Implementar cadastro, edição e desativação">USR-03</a> <a href="#PERF-02" title="Criar a administração de perfis" aria-label="PERF-02 — Criar a administração de perfis">PERF-02</a> <a href="#UNID-03" title="Modelar vínculos entre contas e unidades" aria-label="UNID-03 — Modelar vínculos entre contas e unidades">UNID-03</a> <a href="#ACL-02" title="Definir o modelo de autorização" aria-label="ACL-02 — Definir o modelo de autorização">ACL-02</a></dd>
+                      <dd class="dependency-list"><a href="#USR-03" title="Implementar cadastro, edição e desativação" aria-label="USR-03 — Implementar cadastro, edição e desativação">USR-03</a> <a href="#PERF-02" title="Criar a administração de perfis" aria-label="PERF-02 — Criar a administração de perfis">PERF-02</a> <a href="#UNID-03" title="Vincular contas às unidades do cadastro" aria-label="UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a> <a href="#ACL-02" title="Definir o modelo de autorização" aria-label="ACL-02 — Definir o modelo de autorização">ACL-02</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -732,7 +732,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#USR-04" title="Vincular perfis, unidades e responsáveis" aria-label="USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#PERF-04" title="Carregar os 63 perfis de referência" aria-label="PERF-04 — Carregar os 63 perfis de referência">PERF-04</a> <a href="#UNID-04" title="Importar e conciliar unidades do TeamMove" aria-label="UNID-04 — Importar e conciliar unidades do TeamMove">UNID-04</a></dd>
+                      <dd class="dependency-list"><a href="#USR-04" title="Vincular perfis, unidades e responsáveis" aria-label="USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#PERF-04" title="Carregar os 63 perfis de referência" aria-label="PERF-04 — Carregar os 63 perfis de referência">PERF-04</a> <a href="#UNID-04" title="Importar e conciliar os associados do TeamMove" aria-label="UNID-04 — Importar e conciliar os associados do TeamMove">UNID-04</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -952,7 +952,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#BASE-03" title="Criar o banco e as migrações versionadas" aria-label="BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#ACL-01" title="Transformar as permissões atuais em uma matriz" aria-label="ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia" aria-label="PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Definir a unidade e suas chaves" aria-label="UNID-01 — Definir a unidade e suas chaves">UNID-01</a></dd>
+                      <dd class="dependency-list"><a href="#BASE-03" title="Criar o banco e as migrações versionadas" aria-label="BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#ACL-01" title="Transformar as permissões atuais em uma matriz" aria-label="ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia" aria-label="PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Modelar o cadastro único de associados" aria-label="UNID-01 — Modelar o cadastro único de associados">UNID-01</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -1002,7 +1002,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#BASE-04" title="Padronizar os contratos da API" aria-label="BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#LOGIN-04" title="Validar sessão na API" aria-label="LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#ACL-02" title="Definir o modelo de autorização" aria-label="ACL-02 — Definir o modelo de autorização">ACL-02</a> <a href="#UNID-03" title="Modelar vínculos entre contas e unidades" aria-label="UNID-03 — Modelar vínculos entre contas e unidades">UNID-03</a></dd>
+                      <dd class="dependency-list"><a href="#BASE-04" title="Padronizar os contratos da API" aria-label="BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#LOGIN-04" title="Validar sessão na API" aria-label="LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#ACL-02" title="Definir o modelo de autorização" aria-label="ACL-02 — Definir o modelo de autorização">ACL-02</a> <a href="#UNID-03" title="Vincular contas às unidades do cadastro" aria-label="UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -1067,23 +1067,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 
         <section class="workstream" id="unidades" aria-labelledby="unidades-title">
           <header class="workstream-heading">
-            <h2 id="unidades-title">Unidades</h2>
+            <h2 id="unidades-title">Associados e unidades</h2>
             <span class="section-count">6 tarefas</span>
-            <p>Cadastro e vínculos que sustentarão associados, visitas, compras e títulos.</p>
+            <p>No TeamMove, Lista de Associados e Posição Financeira abrem a mesma ficha pelo ID da unidade. Na V1, um único cadastro de associados servirá de referência para visitas, compras, títulos e controle de acesso.</p>
           </header>
           <div class="task-list">
             <article class="task" id="UNID-01">
               <label class="task-check" hidden>
-                <input type="checkbox" aria-label="Concluir UNID-01 — Definir a unidade e suas chaves">
+                <input type="checkbox" aria-label="Concluir UNID-01 — Modelar o cadastro único de associados">
               </label>
               <details>
                 <summary>
                   <span class="task-code">UNID-01</span>
-                  <span class="task-title">Definir a unidade e suas chaves</span>
+                  <span class="task-title">Modelar o cadastro único de associados</span>
                   <span class="chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="task-body">
-                  <p>Documente a relação entre unidade, associado, agrupador e contatos a partir dos exemplos do legado. Modele chave interna, identificador operacional, IDs de origem, CNPJ quando aplicável, estado e dados mínimos de localização.</p>
+                  <p>Modele um único cadastro de associados. Use unidade como referência a esse cadastro nas demais áreas. Preserve a chave interna da SpaceMaster, o ID da unidade no TeamMove, o identificador operacional, o CNPJ quando aplicável, o tipo de unidade, o agrupador, a situação e a localização. Associe os contatos à mesma ficha.</p>
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
@@ -1091,7 +1091,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
-                      <dd>O modelo representa unidades ativas e inativas, casos com CNPJ repetido e mais de uma chave externa. A regra de correspondência é aprovada antes da importação.</dd>
+                      <dd>A lista e a ficha usam a mesma chave que será referenciada pelos outros módulos. É possível preservar registros ativos e inativos e distinguir associados com CNPJ repetido pelos seus identificadores de origem.</dd>
                     </div>
                   </dl>
                 </div>
@@ -1099,24 +1099,24 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             </article>
             <article class="task" id="UNID-02">
               <label class="task-check" hidden>
-                <input type="checkbox" aria-label="Concluir UNID-02 — Criar a listagem e a ficha da unidade">
+                <input type="checkbox" aria-label="Concluir UNID-02 — Criar a listagem e a ficha de associados">
               </label>
               <details>
                 <summary>
                   <span class="task-code">UNID-02</span>
-                  <span class="task-title">Criar a listagem e a ficha da unidade</span>
+                  <span class="task-title">Criar a listagem e a ficha de associados</span>
                   <span class="chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="task-body">
-                  <p>Implemente busca, filtros por agrupador, UF e situação, cadastro e edição dos campos de fundação. Exiba identificadores e dados de contato autorizados. Mantenha o cadastro preparado para receber os históricos das próximas etapas.</p>
+                  <p>Implemente busca, filtros por agrupador, UF e situação, criação e edição do cadastro de associados. Mostre identificadores, tipo de unidade e contatos conforme a permissão. Use a mesma ficha para receber os vínculos com histórico de visitas e posição financeira.</p>
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#BASE-04" title="Padronizar os contratos da API" aria-label="BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#UNID-01" title="Definir a unidade e suas chaves" aria-label="UNID-01 — Definir a unidade e suas chaves">UNID-01</a> <a href="#ACL-02" title="Definir o modelo de autorização" aria-label="ACL-02 — Definir o modelo de autorização">ACL-02</a></dd>
+                      <dd class="dependency-list"><a href="#BASE-04" title="Padronizar os contratos da API" aria-label="BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#UNID-01" title="Modelar o cadastro único de associados" aria-label="UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#ACL-02" title="Definir o modelo de autorização" aria-label="ACL-02 — Definir o modelo de autorização">ACL-02</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
-                      <dd>É possível criar, editar e consultar uma unidade de teste autorizada. A interface trata inativos e mostra erro claro em caso de conflito de identificador.</dd>
+                      <dd>É possível cadastrar, editar e consultar um associado autorizado na mesma ficha. A lista reflete a situação do cadastro e mostra um aviso em caso de conflito de identificador.</dd>
                     </div>
                   </dl>
                 </div>
@@ -1124,20 +1124,20 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             </article>
             <article class="task" id="UNID-03">
               <label class="task-check" hidden>
-                <input type="checkbox" aria-label="Concluir UNID-03 — Modelar vínculos entre contas e unidades">
+                <input type="checkbox" aria-label="Concluir UNID-03 — Vincular contas às unidades do cadastro">
               </label>
               <details>
                 <summary>
                   <span class="task-code">UNID-03</span>
-                  <span class="task-title">Modelar vínculos entre contas e unidades</span>
+                  <span class="task-title">Vincular contas às unidades do cadastro</span>
                   <span class="chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="task-body">
-                  <p>Modele os vínculos de acesso por usuário, unidade e papel quando aplicável. Preveja unidades múltiplas, encerramento de vínculo e consulta dos vínculos vigentes. Mantenha rastreável a origem de cada associação.</p>
+                  <p>Vincule cada conta de usuário à chave interna do associado para definir seu escopo de unidade. Registre o papel no vínculo quando aplicável, a origem e a situação do acesso. Preveja pessoas vinculadas a mais de uma unidade e o encerramento de cada vínculo.</p>
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#UNID-01" title="Definir a unidade e suas chaves" aria-label="UNID-01 — Definir a unidade e suas chaves">UNID-01</a> <a href="#USR-01" title="Modelar usuário e identificadores" aria-label="USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia" aria-label="PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a></dd>
+                      <dd class="dependency-list"><a href="#UNID-01" title="Modelar o cadastro único de associados" aria-label="UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#USR-01" title="Modelar usuário e identificadores" aria-label="USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia" aria-label="PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -1149,24 +1149,24 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             </article>
             <article class="task" id="UNID-04">
               <label class="task-check" hidden>
-                <input type="checkbox" aria-label="Concluir UNID-04 — Importar e conciliar unidades do TeamMove">
+                <input type="checkbox" aria-label="Concluir UNID-04 — Importar e conciliar os associados do TeamMove">
               </label>
               <details>
                 <summary>
                   <span class="task-code">UNID-04</span>
-                  <span class="task-title">Importar e conciliar unidades do TeamMove</span>
+                  <span class="task-title">Importar e conciliar os associados do TeamMove</span>
                   <span class="chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="task-body">
-                  <p>Use amostra autorizada da extração. Padronize chaves e agrupadores, preserve unidades inativas com histórico e encaminhe casos duplicados para conciliação. Registre a origem e o resultado de cada execução.</p>
+                  <p>Use uma amostra autorizada da Lista de Associados como referência para a carga do cadastro único. Mapeie o ID da unidade e a origem do registro. Preserve agrupadores, contatos e inativos com histórico, registre os conflitos e concilie os vínculos por identificador.</p>
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#UNID-01" title="Definir a unidade e suas chaves" aria-label="UNID-01 — Definir a unidade e suas chaves">UNID-01</a> <a href="#UNID-02" title="Criar a listagem e a ficha da unidade" aria-label="UNID-02 — Criar a listagem e a ficha da unidade">UNID-02</a></dd>
+                      <dd class="dependency-list"><a href="#UNID-01" title="Modelar o cadastro único de associados" aria-label="UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#UNID-02" title="Criar a listagem e a ficha de associados" aria-label="UNID-02 — Criar a listagem e a ficha de associados">UNID-02</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
-                      <dd>Contagens de unidades, agrupadores e vínculos da amostra reconciliam com a origem. Repetir a importação não duplica unidades, e a equipe consegue resolver cada rejeição.</dd>
+                      <dd>As contagens e os vínculos reconciliam com a origem. Reaplicar a carga preserva a chave do associado, e as consultas da lista e da posição financeira resolvem o mesmo registro de referência nos casos da amostra.</dd>
                     </div>
                   </dl>
                 </div>
@@ -1183,11 +1183,11 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <span class="chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="task-body">
-                  <p>Verifique listagem, ficha, busca e edição em duas unidades com usuários de escopos diferentes. Cubra troca de escopo, unidade inativa, consulta por ID e pessoa com mais de um vínculo.</p>
+                  <p>Verifique listagem, ficha, busca e edição em dois cadastros de associados com usuários de escopos diferentes. Cubra troca de escopo, unidade inativa, consulta por ID e pessoa com mais de um vínculo.</p>
                   <dl class="task-meta">
                     <div>
                       <dt>Depende de</dt>
-                      <dd class="dependency-list"><a href="#UNID-03" title="Modelar vínculos entre contas e unidades" aria-label="UNID-03 — Modelar vínculos entre contas e unidades">UNID-03</a> <a href="#UNID-04" title="Importar e conciliar unidades do TeamMove" aria-label="UNID-04 — Importar e conciliar unidades do TeamMove">UNID-04</a> <a href="#USR-04" title="Vincular perfis, unidades e responsáveis" aria-label="USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-04" title="Aplicar as permissões na API" aria-label="ACL-04 — Aplicar as permissões na API">ACL-04</a></dd>
+                      <dd class="dependency-list"><a href="#UNID-03" title="Vincular contas às unidades do cadastro" aria-label="UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a> <a href="#UNID-04" title="Importar e conciliar os associados do TeamMove" aria-label="UNID-04 — Importar e conciliar os associados do TeamMove">UNID-04</a> <a href="#USR-04" title="Vincular perfis, unidades e responsáveis" aria-label="USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-04" title="Aplicar as permissões na API" aria-label="ACL-04 — Aplicar as permissões na API">ACL-04</a></dd>
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
@@ -1216,7 +1216,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                     </div>
                     <div>
                       <dt>Critério de aceite</dt>
-                      <dd>A equipe demonstra o fluxo completo, registra as exceções e aprova a base para as etapas de associados, visitas, compras, inadimplência, Negócios e dashboard.</dd>
+                      <dd>A equipe demonstra o fluxo completo, registra as exceções e aprova o cadastro único como base para visitas, compras, inadimplência, Negócios e dashboard.</dd>
                     </div>
                   </dl>
                 </div>
@@ -1229,7 +1229,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
           <h2 id="gate-title">Critérios de saída da etapa</h2>
           <ul>
             <li>Web e app autenticam e encerram sessões em homologação, no Android e no iOS.</li>
-            <li>Uma conta pode ser vinculada a um perfil e a uma unidade, com auditoria da mudança.</li>
+            <li>Uma conta pode ser vinculada a um perfil e ao cadastro do associado que representa sua unidade, com auditoria da mudança.</li>
             <li>Uma conta autorizada consulta sua unidade. A API bloqueia o acesso a outra unidade em lista, ficha e ação de edição.</li>
             <li>Perfis, permissões e tipos de atividade foram conciliados. As exceções têm decisão registrada.</li>
             <li>As cargas podem ser reaplicadas sem duplicar registros, e a restauração do banco foi testada.</li>
