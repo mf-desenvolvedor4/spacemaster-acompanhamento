@@ -1,0 +1,2365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roadmap da SpaceMaster em quatro etapas, com tarefas, dependências e critérios de aceite.">
+  <title>Roadmap da SpaceMaster — Etapas 1 a 4</title>
+  <meta name="claude:search" content="Roadmap da SpaceMaster em uma página, dividido em quatro etapas: fundação do sistema, módulos da V1, expansão por domínio e migração e homologação. Cada tarefa tem descrição, dependências e critério de aceite, com busca, filtros por etapa e por situação e marcação de concluídas com progresso por etapa. Funciona como um checklist de projeto ou backlog.">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #151515;
+  --secondary: #525252;
+  --hint: #686868;
+  --paper: #fff;
+  --background: #f5f5f5;
+  --line: #dedede;
+  --soft: #eeeeee;
+  --radius: 12px;
+  --measure: 1320px;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--background); line-height: 1.55; }
+button, input { font: inherit; }
+a { color: inherit; text-underline-offset: .23em; }
+a:hover { text-decoration-thickness: 2px; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #545454; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.sr-only, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #000;
+}
+.shell { width: min(var(--measure), calc(100% - 96px)); margin-inline: auto; }
+.masthead { background: var(--paper); border-bottom: 1px solid var(--line); }
+.masthead-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 720; letter-spacing: -.035em; font-size: 20px; }
+.brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 8px; background: var(--ink); color: white; line-height: 1; font-size: 18px; }
+.roadmap-link { font-size: 13px; font-weight: 640; }
+.hero { color: white; background: #101010; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, .85fr);
+  gap: clamp(32px, 6vw, 100px);
+  align-items: center;
+  min-height: 344px;
+  padding-block: 56px;
+}
+.eyebrow {
+  display: block;
+  color: #bdbdbd;
+  font: 650 12px/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.hero h1 { margin: 14px 0 12px; font-size: clamp(40px, 6.1vw, 79px); line-height: .99; font-weight: 685; letter-spacing: -.071em; }
+.hero-intro { max-width: 43ch; margin: 0; color: #cfcfcf; font-size: clamp(15px, 1.55vw, 19px); }
+.hero-links { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.primary-link { display: inline-flex; align-items: center; gap: 12px; padding: 10px 15px; border: 1px solid white; border-radius: 7px; background: white; color: #171717; font-size: 13px; font-weight: 720; text-decoration: none; }
+.primary-link:hover { background: #e8e8e8; }
+.secondary-link { color: #e2e2e2; font-size: 13px; font-weight: 610; }
+.reference { padding: 20px 23px; background: #1a1a1a; border: 1px solid #393939; border-radius: var(--radius); }
+.reference h2 { margin: 0 0 10px; color: #d6d6d6; font-size: 13px; font-weight: 650; }
+.reference dl { margin: 0; }
+.reference-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding-block: 10px; border-top: 1px solid #363636; }
+.reference-row:last-child { padding-bottom: 0; }
+.reference dt { color: #c7c7c7; font-size: 14px; }
+.reference dd { margin: 0; color: #fff; font-size: 24px; font-weight: 690; line-height: 1.15; letter-spacing: -.045em; }
+.hero :focus-visible, .gate :focus-visible { outline-color: white; }
+
+.workspace { display: grid; grid-template-columns: 242px minmax(0, 1fr); align-items: start; gap: clamp(24px, 4.5vw, 68px); padding-block: 38px 64px; }
+.sidebar { position: sticky; top: 22px; align-self: start; }
+.progress-card { padding: 17px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.progress-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 670; }
+.progress-heading output { font: 700 13px/1.3 ui-monospace, Consolas, monospace; white-space: nowrap; }
+progress { display: block; appearance: none; width: 100%; height: 7px; border: 0; border-radius: 10px; background: #e9e9e9; overflow: hidden; }
+progress::-webkit-progress-bar { background: #e9e9e9; border-radius: 10px; }
+progress::-webkit-progress-value { background: #202020; border-radius: 10px; }
+progress::-moz-progress-bar { background: #202020; border-radius: 10px; }
+.progress-note { margin: 10px 0 0; color: var(--hint); font-size: 12px; }
+.section-nav { padding-top: 25px; }
+.section-nav h2 { margin: 0 0 6px; padding-inline: 11px; color: var(--hint); font-size: 11px; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
+.section-nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 10px; margin-block: 2px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; color: #333; font-size: 13px; font-weight: 620; }
+.section-nav a:is(:hover,[aria-current]) { color: var(--ink); background: #fff; border-color: var(--line); }
+.section-nav a > span { color: var(--hint); font: 600 11px/1.3 ui-monospace, Consolas, monospace; }
+
+.content { min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 25px; }
+.search-field { position: relative; display: block; min-width: min(240px,100%); flex: 1 1 285px; max-width: 470px; }
+.search-icon { position: absolute; top: 14px; left: 12px; width: 12px; height: 12px; border: 1.5px solid #555; border-radius: 50%; pointer-events: none; }
+.search-icon::after { content: ""; position: absolute; left: 8px; top: 8px; width: 6px; height: 1.5px; background: #555; transform: rotate(45deg); transform-origin: left center; }
+.search-field input { width: 100%; min-height: 43px; padding: 8px 12px 8px 37px; color: var(--ink); background: white; border: 1px solid #cfcfcf; border-radius: 8px; font-size: 14px; }
+.search-field input::placeholder { color: var(--hint); }
+.filters { display: inline-flex; align-items: center; gap: 2px; padding: 3px; background: #eaeaea; border: 1px solid #dfdfdf; border-radius: 8px; }
+.filters button { min-height: 35px; padding: 5px 11px; border: 1px solid transparent; border-radius: 5px; color: #4e4e4e; background: transparent; font-weight: 650; font-size: 12px; white-space: nowrap; }
+.filters button:hover { color: #151515; }
+.filters button[aria-pressed="true"] { border-color: #d5d5d5; color: #151515; background: #fff; }
+.empty { margin-bottom: 28px; padding: 24px; color: var(--secondary); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.empty strong { display: block; margin-bottom: 3px; color: var(--ink); }
+
+.workstream { margin-bottom: 42px; scroll-margin-top: 20px; }
+.workstream-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; margin-bottom: 13px; }
+.workstream-heading h2 { margin: 0; color: #171717; font-size: clamp(25px, 3vw, 36px); font-weight: 690; line-height: 1.13; letter-spacing: -.046em; }
+.workstream-heading p { grid-column: 1 / -1; margin: -7px 0 4px; color: var(--secondary); font-size: 14px; line-height: 1.45; }
+.section-count { color: #555; border: 1px solid #d7d7d7; border-radius: 100vw; padding: 4px 8px; font: 620 11px/1.25 ui-monospace, Consolas, monospace; white-space: nowrap; }
+.task-list { display: grid; gap: 8px; }
+.task { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 20px; }
+.task:hover { border-color: #adadad; }
+.task:target { outline: 2px solid #535353; outline-offset: 3px; }
+.task summary {
+  padding: 13px 17px 13px 49px;
+  min-height: 58px;
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+}
+.task summary::-webkit-details-marker { display: none; }
+.task summary:hover { background: #f8f8f8; }
+.task details[open] summary { border-bottom: 1px solid #e5e5e5; border-radius: 9px 9px 0 0; }
+.task-code { font: 650 11px/1.35 ui-monospace, Consolas, monospace; letter-spacing: .02em; color: #555; white-space: nowrap; }
+.task-title { font-size: 15px; font-weight: 670; min-width: 0; }
+.chevron { width: 8px; height: 8px; margin-inline: auto; border-right: 1.5px solid #555; border-bottom: 1.5px solid #555; transform: rotate(45deg) translate(-1px,-1px); }
+details[open] .chevron { transform: rotate(225deg) translate(-1px,-1px); }
+.task-check { position: absolute; z-index: 1; top: 12px; left: 10px; display: grid; place-items: center; width: 32px; height: 32px; cursor: pointer; border-radius: 5px; }
+.task-check:hover { background: #ededed; }
+.task-check input { margin: 0; width: 17px; height: 17px; cursor: pointer; accent-color: #171717; }
+.task-body { padding: 15px 19px 18px 49px; }
+.task-body > p { margin: 0 0 13px; color: #3d3d3d; font-size: 14px; }
+.task-meta { margin: 0; display: grid; gap: 9px; }
+.task-meta > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: baseline; gap: 8px; }
+.task-meta dt { font-weight: 710; color: #252525; font-size: 12px; }
+.task-meta dd { margin: 0; color: var(--secondary); font-size: 13px; }
+.dependency-list { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.dependency-list a { display: inline-block; padding: 2px 6px; border: 1px solid #d9d9d9; border-radius: 4px; color: #2e2e2e; background: #f1f1f1; text-decoration: none; font: 630 11px/1.45 ui-monospace, Consolas, monospace; }
+.dependency-list a:hover { background: #ddd; text-decoration: underline; }
+.task.is-complete { background: #fafafa; border-color: #d3d3d3; }
+.task.is-complete .task-code { color: #323232; }
+.gate { margin-top: 10px; padding: 25px 28px; background: #171717; color: white; border-radius: var(--radius); scroll-margin-top: 24px; }
+.gate h2 { margin: 0 0 12px; font-size: 25px; letter-spacing: -.045em; line-height: 1.15; }
+.gate ul { list-style: none; display: grid; gap: 7px; margin: 0; padding: 0; font-size: 14px; color: #e1e1e1; }
+.gate li { position: relative; padding-left: 20px; }
+.gate li::before { content: ""; position: absolute; left: 1px; top: .54em; width: 7px; height: 7px; border: 1px solid #aaa; transform: rotate(45deg); }
+noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: #fff; }
+
+@media (max-width: 1050px) {
+  .shell { width: calc(100% - 56px); }
+  .workspace { grid-template-columns: 200px minmax(0,1fr); gap: 27px; }
+  .hero-inner { gap: 30px; }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); }
+  .masthead-inner { height: 60px; }
+  .hero-inner { grid-template-columns: 1fr; min-height: auto; gap: 27px; padding-block: 34px; }
+  .hero h1 { line-height: 1.05; }
+  .hero-links { margin-top: 20px; }
+  .reference { padding: 15px 16px; }
+  .reference dl { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .reference-row { align-content: start; padding: 8px 4px 0; grid-template-columns: 1fr; gap: 4px; }
+  .reference-row dd { grid-row: 1; font-size: 21px; }
+  .reference-row dt { font-size: 12px; line-height: 1.35; }
+  .workspace { display: block; padding-block: 22px 45px; }
+  .sidebar { position: static; margin-bottom: 21px; }
+  .progress-card { padding: 13px 15px; }
+  .section-nav { padding-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .section-nav h2 { width: 100%; margin: 3px 0 0; padding-inline: 1px; }
+  .section-nav a { padding: 5px 7px; background: #fff; border-color: var(--line); font-size: 12px; }
+  .toolbar { margin-bottom: 23px; }
+  .search-field { max-width: 100%; flex-basis: 100%; }
+  .workstream { margin-bottom: 33px; }
+  .task summary { grid-template-columns: minmax(0,1fr) 14px; gap: 1px 6px; padding: 9px 12px 9px 44px; }
+  .task-code { grid-column: 1; }
+  .task-title { grid-column: 1; grid-row: 2; }
+  .chevron { grid-column: 2; grid-row: 1 / 3; }
+  .task-check { left: 7px; top: 13px; }
+  .task-body { padding: 13px 13px 16px 15px; }
+  .task-meta > div { grid-template-columns: 1fr; gap: 3px; }
+  .gate { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  body, .masthead, .hero, .gate, .reference { color: black; background: white; }
+  .shell { width: 100%; }
+  .workspace, .hero-inner { display: block; }
+  .hero-inner { min-height: auto; padding: 12px 0; }
+  .hero h1 { font-size: 34px; }
+  .hero-intro, .eyebrow, .gate ul, .reference :is(h2,dt,dd) { color: black; }
+  .reference { margin-block: 12px; }
+  .reference dl { display: flex; gap: 20px; }
+  .reference-row { padding: 0; border: 0; gap: 8px; }
+  .sidebar, .toolbar, .hero-links, .task-check, .chevron, .empty, .skip { display: none !important; }
+  .task[hidden], .workstream[hidden] { display: block !important; }
+  .task { break-inside: avoid; }
+  .task summary, .task-body { padding-left: 14px; }
+  .workstream-heading { break-after: avoid; }
+  .gate { border: 1px solid #aaa; }
+}
+  
+.dependency-list a.prev { background: #fff; border-style: dashed; border-color: #bdbdbd; }
+.notice { margin: 0 0 30px; padding: 15px 18px; color: var(--secondary); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; }
+.notice strong { color: var(--ink); }
+.dep-legend { margin: -12px 0 26px; color: var(--hint); font-size: 12px; }
+.stage { margin-bottom: 56px; scroll-margin-top: 16px; }
+.stage-head { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 18px; align-items: start; margin-bottom: 26px; padding: 0 0 22px; border-bottom: 2px solid var(--ink); }
+.stage-num { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 30px; font-weight: 720; letter-spacing: -.04em; }
+.stage-kicker { color: var(--hint); font-size: 13px; font-weight: 640; }
+.stage-head h2 { margin: 2px 0 6px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; font-weight: 700; letter-spacing: -.055em; }
+.stage-head p { margin: 0; max-width: 70ch; color: var(--secondary); font-size: 15px; }
+.stage-progress { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 12px; color: var(--secondary); }
+.stage-progress output { font: 650 12px/1.3 ui-monospace, Consolas, monospace; color: var(--ink); }
+.stage-progress:first-of-type { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--soft); }
+.section-nav h3.nav-stage { margin: 16px 0 4px; padding-inline: 11px; font-size: 12px; font-weight: 720; }
+.section-nav h3.nav-stage a { display: inline; padding: 0; margin: 0; border: 0; color: var(--ink); font-size: 12px; }
+.section-nav h3.nav-stage a:hover { background: none; text-decoration: underline; }
+.toolbar .filters + .filters { margin-left: 0; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sidebar { max-height: calc(100vh - 44px); overflow-y: auto; }
+@media (max-width: 760px) {
+  .sidebar { max-height: none; overflow: visible; }
+  .stage-head { grid-template-columns: 1fr; gap: 10px; }
+  .reference dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stage-num { width: 44px; height: 44px; font-size: 24px; }
+  .section-nav h3.nav-stage { width: 100%; padding-inline: 1px; margin: 8px 0 0; }
+  .filter-row { width: 100%; }
+}
+@media print {
+  .stage[hidden], .gate[hidden] { display: block !important; }
+  .stage-num { color: black; background: white; border: 1px solid #000; }
+}
+  </style>
+</head>
+<body id="inicio">
+  <a class="skip" href="#tarefas">Pular para as tarefas</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">S</span>SpaceMaster</a>
+      <a class="roadmap-link" href="#etapa-1">Etapas 1 a 4</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-inner">
+        <div>
+          <span class="eyebrow">Roadmap / Etapas 1 a 4</span>
+          <h1 id="page-title">Roadmap da<br>SpaceMaster</h1>
+          <p class="hero-intro">Telas construídas sobre dados fictícios nas Etapas 1 a 3. Os dados reais do TeamMove entram na Etapa 4, tela por tela.</p>
+          <div class="hero-links">
+            <a class="primary-link" href="#tarefas">Ver 123 tarefas <span aria-hidden="true">↓</span></a>
+            <a class="secondary-link" href="#aceite-2">Critérios de saída da V1</a>
+          </div>
+        </div>
+        <aside class="reference" aria-labelledby="reference-title">
+          <h2 id="reference-title">Tarefas por etapa</h2>
+          <dl>
+            <div class="reference-row"><dt>Etapa 1 · Fundação do sistema</dt><dd>35</dd></div><div class="reference-row"><dt>Etapa 2 · Módulos da V1</dt><dd>33</dd></div><div class="reference-row"><dt>Etapa 3 · Expansão por domínio</dt><dd>33</dd></div><div class="reference-row"><dt>Etapa 4 · Migração e homologação</dt><dd>22</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <div class="shell workspace">
+      <aside class="sidebar">
+        <div class="progress-card" hidden>
+          <div class="progress-heading">
+            <label for="progress">Tarefas concluídas</label>
+            <output id="progress-text">0 / 123</output>
+          </div>
+          <progress id="progress" max="123" value="0"></progress>
+          <div class="stage-progress"><span>Etapa 1</span><output data-stage-progress="1">0 / 35</output></div><div class="stage-progress"><span>Etapa 2</span><output data-stage-progress="2">0 / 33</output></div><div class="stage-progress"><span>Etapa 3</span><output data-stage-progress="3">0 / 33</output></div><div class="stage-progress"><span>Etapa 4</span><output data-stage-progress="4">0 / 22</output></div>
+          <p class="progress-note" id="storage-note">O progresso fica salvo neste navegador.</p>
+        </div>
+        <nav class="section-nav" aria-labelledby="workstreams-title">
+          <h2 id="workstreams-title">Frentes de trabalho</h2>
+          <h3 class="nav-stage"><a href="#etapa-1">Etapa 1 · Fundação do sistema</a></h3>
+<a href="#base" data-section-link="base">Base do sistema <span aria-label="8 tarefas">8</span></a>
+<a href="#login" data-section-link="login">Login e sessões <span aria-label="6 tarefas">6</span></a>
+<a href="#usuarios" data-section-link="usuarios">Usuários <span aria-label="5 tarefas">5</span></a>
+<a href="#perfis" data-section-link="perfis">Perfis <span aria-label="5 tarefas">5</span></a>
+<a href="#permissoes" data-section-link="permissoes">Permissões <span aria-label="6 tarefas">6</span></a>
+<a href="#unidades" data-section-link="unidades">Associados e unidades <span aria-label="5 tarefas">5</span></a>
+<h3 class="nav-stage"><a href="#etapa-2">Etapa 2 · Módulos da V1</a></h3>
+<a href="#cadastros" data-section-link="cadastros">Usuários e associados <span aria-label="5 tarefas">5</span></a>
+<a href="#visitas" data-section-link="visitas">Visitas <span aria-label="6 tarefas">6</span></a>
+<a href="#inadimplencia" data-section-link="inadimplencia">Inadimplência <span aria-label="6 tarefas">6</span></a>
+<a href="#compras" data-section-link="compras">Compras <span aria-label="5 tarefas">5</span></a>
+<a href="#dashboard" data-section-link="dashboard">Dashboard inicial <span aria-label="5 tarefas">5</span></a>
+<a href="#negocios" data-section-link="negocios">Negócios <span aria-label="6 tarefas">6</span></a>
+<h3 class="nav-stage"><a href="#etapa-3">Etapa 3 · Expansão por domínio</a></h3>
+<a href="#chamados" data-section-link="chamados">Chamados e TI <span aria-label="6 tarefas">6</span></a>
+<a href="#campo" data-section-link="campo">Carteira e campo <span aria-label="7 tarefas">7</span></a>
+<a href="#vendas" data-section-link="vendas">Campanhas de vendas <span aria-label="4 tarefas">4</span></a>
+<a href="#conteudos" data-section-link="conteudos">Conteúdos e comunicados <span aria-label="5 tarefas">5</span></a>
+<a href="#ead" data-section-link="ead">EAD <span aria-label="3 tarefas">3</span></a>
+<a href="#uso" data-section-link="uso">Uso e acessos <span aria-label="4 tarefas">4</span></a>
+<a href="#conta" data-section-link="conta">Conta e notificações <span aria-label="4 tarefas">4</span></a>
+<h3 class="nav-stage"><a href="#etapa-4">Etapa 4 · Migração e homologação</a></h3>
+<a href="#preparo" data-section-link="preparo">Preparação <span aria-label="3 tarefas">3</span></a>
+<a href="#mig-cadastros" data-section-link="mig-cadastros">Acesso e cadastros <span aria-label="4 tarefas">4</span></a>
+<a href="#mig-v1" data-section-link="mig-v1">Telas da V1 <span aria-label="6 tarefas">6</span></a>
+<a href="#mig-modulos" data-section-link="mig-modulos">Demais módulos <span aria-label="6 tarefas">6</span></a>
+<a href="#virada" data-section-link="virada">Ensaio geral e virada <span aria-label="3 tarefas">3</span></a>
+        </nav>
+      </aside>
+      <div class="content" id="tarefas">
+        <div class="toolbar" hidden>
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="sr-only">Buscar tarefas</span>
+            <input id="task-search" type="search" placeholder="Buscar por tarefa, código ou assunto">
+          </label>
+          <div class="filter-row">
+            <div class="filters" role="group" aria-label="Filtrar por etapa">
+              <button type="button" data-stage-filter="all" aria-pressed="true">Todas as etapas</button>
+              <button type="button" data-stage-filter="1" aria-pressed="false">Etapa 1</button>
+              <button type="button" data-stage-filter="2" aria-pressed="false">Etapa 2</button>
+              <button type="button" data-stage-filter="3" aria-pressed="false">Etapa 3</button>
+              <button type="button" data-stage-filter="4" aria-pressed="false">Etapa 4</button>
+            </div>
+            <div class="filters" role="group" aria-label="Filtrar por situação">
+              <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+              <button type="button" data-filter="open" aria-pressed="false">Em aberto</button>
+              <button type="button" data-filter="done" aria-pressed="false">Concluídas</button>
+            </div>
+          </div>
+        </div>
+        <p class="dep-legend">Dependências tracejadas, como E1 · UNID-04, apontam para tarefas de outra etapa.</p>
+        <p class="sr-only" id="results-status" role="status"></p>
+        <div class="empty" id="no-results" hidden>
+          <strong>Nenhuma tarefa encontrada</strong>
+          Tente outro termo ou selecione “Todas as etapas” e “Todas”.
+        </div>
+        <noscript><p>As tarefas continuam disponíveis. A busca, os filtros e as marcações precisam de JavaScript.</p></noscript>
+<div class="stage" id="etapa-1" data-stage-block="1">
+<header class="stage-head" aria-labelledby="etapa-1-title">
+  <span class="stage-num" aria-hidden="true">1</span>
+  <div>
+    <span class="stage-kicker">Etapa 1 · <span data-stage-count="1">35 tarefas</span></span>
+    <h2 id="etapa-1-title">Fundação do sistema</h2>
+    <p>Da infraestrutura ao acesso por unidade, com a base fictícia que sustenta o desenvolvimento de todas as telas.</p>
+  </div>
+</header>
+
+<section class="workstream" id="base" aria-labelledby="base-title">
+  <header class="workstream-heading">
+    <h2 id="base-title">Base do sistema</h2>
+    <span class="section-count">8 tarefas</span>
+    <p>Repositório, ambientes, banco, contrato da API e a base fictícia sobre a qual todas as telas são construídas.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="BASE-01" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-01 — Criar a estrutura do projeto"></label>
+  <details open>
+    <summary><span class="task-code">BASE-01</span><span class="task-title">Criar a estrutura do projeto</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Organize o monorepo com web em React e Vite, app em React Native e Expo, API em NestJS e pacotes compartilhados para os contratos. Padronize TypeScript, instalação, scripts de desenvolvimento e configuração por ambiente.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>O repositório instala a partir do arquivo de dependências travadas e web, app e API iniciam com a configuração de desenvolvimento documentada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-02" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-02 — Preparar os ambientes e os segredos"></label>
+  <details>
+    <summary><span class="task-code">BASE-02</span><span class="task-title">Preparar os ambientes e os segredos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Separe desenvolvimento, homologação e produção. Defina variáveis obrigatórias, credenciais por ambiente, contas de serviço e dados fictícios para desenvolvimento. Centralize o provisionamento e restrinja o acesso ao banco conforme a função.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-01" title="Etapa 1 — Criar a estrutura do projeto" aria-label="Etapa 1, BASE-01 — Criar a estrutura do projeto">BASE-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Homologação possui configuração própria. Uma configuração incompleta impede a inicialização com um erro identificável. Credenciais e dados reais ficam fora do repositório.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-03" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-03 — Criar o banco e as migrações versionadas"></label>
+  <details>
+    <summary><span class="task-code">BASE-03</span><span class="task-title">Criar o banco e as migrações versionadas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Provisione o PostgreSQL. Estabeleça convenções para chaves primárias, integridade referencial, transações, índices, autoria e datas de alteração. Prepare dados fictícios reproduzíveis para testar identidade, unidades e vínculos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um banco vazio recebe o esquema completo por migrações. A segunda execução do carregamento de teste preserva a quantidade de linhas e os vínculos.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-04" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-04 — Padronizar os contratos da API"></label>
+  <details>
+    <summary><span class="task-code">BASE-04</span><span class="task-title">Padronizar os contratos da API</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Adote REST e OpenAPI. Defina validação no servidor, paginação, códigos HTTP, formato de erro e identificador de correlação. Prepare o cliente compartilhado para tratar sessão expirada, acesso negado e indisponibilidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-01" title="Etapa 1 — Criar a estrutura do projeto" aria-label="Etapa 1, BASE-01 — Criar a estrutura do projeto">BASE-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Web e app consultam a API de homologação pela mesma definição de contrato. Erros 401, 403 e de validação são reconhecidos e exibidos de forma adequada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-05" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-05 — Configurar publicação e recuperação"></label>
+  <details>
+    <summary><span class="task-code">BASE-05</span><span class="task-title">Configurar publicação e recuperação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Automatize verificação, build e publicação em homologação. Adicione verificação de saúde, logs de erro e auditoria, backups do PostgreSQL e procedimento de restauração. Use dados fictícios para ensaiar a recuperação.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a> <a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A equipe consegue publicar a build validada, rastrear uma falha da API pelo identificador da requisição e restaurar um backup em ambiente separado.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-06" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-06 — Preparar as interfaces iniciais"></label>
+  <details>
+    <summary><span class="task-code">BASE-06</span><span class="task-title">Preparar as interfaces iniciais</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie navegação web e mobile, tela de entrada e estrutura autenticada. Padronize carregamento, estado vazio, erro, navegação por teclado no web e leitura por tecnologias assistivas. Prepare a instalação interna em Android e iOS.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-01" title="Etapa 1 — Criar a estrutura do projeto" aria-label="Etapa 1, BASE-01 — Criar a estrutura do projeto">BASE-01</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A aplicação abre no web e em aparelhos Android e iOS. É possível percorrer a estrutura inicial e identificar os estados de carregamento, indisponibilidade e acesso restrito.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-07" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-07 — Validar o modelo com amostras anonimizadas"></label>
+  <details>
+    <summary><span class="task-code">BASE-07</span><span class="task-title">Validar o modelo com amostras anonimizadas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Obtenha do TeamMove uma amostra anonimizada por área: usuários, associados e contatos, atividades e checklists, títulos e, quando houver fonte, compras. Use as amostras só para conferir chaves, relacionamentos e formatos, fora de homologação, e documente o contrato de dados de cada área.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada área tem amostra e contrato de dados documentados. Nenhum dado real entra no ambiente de desenvolvimento.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="BASE-08" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-08 — Montar a base fictícia de referência"></label>
+  <details>
+    <summary><span class="task-code">BASE-08</span><span class="task-title">Montar a base fictícia de referência</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie dados fictícios reproduzíveis para perfis, usuários, associados, contatos, atividades, checklists, títulos e compras. Reproduza os casos difíceis vistos no inventário e nas amostras: CNPJ repetido, IDs de API duplicados, tipos de atividade homônimos, usuários e unidades inativos, pessoa ligada a mais de uma unidade, título renegociado e pago em parte. Amplie a base a cada módulo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-07" title="Etapa 1 — Validar o modelo com amostras anonimizadas" aria-label="Etapa 1, BASE-07 — Validar o modelo com amostras anonimizadas">BASE-07</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A base sobe do zero com um comando e cobre cada caso difícil listado. Os testes de todas as telas usam essa base.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="login" aria-labelledby="login-title">
+  <header class="workstream-heading">
+    <h2 id="login-title">Login e sessões</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>Acesso comum para web e mobile, com identidade estável, recuperação e revogação.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="LOGIN-01" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-01 — Definir o provedor de identidade"></label>
+  <details>
+    <summary><span class="task-code">LOGIN-01</span><span class="task-title">Definir o provedor de identidade</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Verifique se o provedor corporativo atende ao web e ao mobile. Defina o identificador estável da identidade, o vínculo com o usuário interno, o convite ou ativação inicial, a recuperação e as regras de acesso para uma conta ainda sem vínculo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um ambiente de teste permite autenticar uma identidade conhecida, reproduzir o caso sem vínculo e documentar quem opera a ativação e a recuperação.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="LOGIN-02" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-02 — Implementar login e logout no web"></label>
+  <details>
+    <summary><span class="task-code">LOGIN-02</span><span class="task-title">Implementar login e logout no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Conecte a tela de entrada ao provedor. Proteja as rotas autenticadas, trate o retorno após o login e encerre a sessão tanto no cliente quanto no servidor ou provedor, conforme o contrato escolhido.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#BASE-06" title="Etapa 1 — Preparar as interfaces iniciais" aria-label="Etapa 1, BASE-06 — Preparar as interfaces iniciais">BASE-06</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Entrar a partir de uma rota protegida abre o destino quando autorizado. Sair encerra a sessão, e reabrir a rota exige autenticação.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="LOGIN-03" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-03 — Implementar login e logout no mobile"></label>
+  <details>
+    <summary><span class="task-code">LOGIN-03</span><span class="task-title">Implementar login e logout no mobile</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Use o fluxo apropriado para apps nativos, autentique pelo navegador do sistema quando exigido pelo provedor e armazene as credenciais de sessão no armazenamento seguro da plataforma. Cuide do retorno ao app e da reabertura com sessão válida ou expirada.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#BASE-06" title="Etapa 1 — Preparar as interfaces iniciais" aria-label="Etapa 1, BASE-06 — Preparar as interfaces iniciais">BASE-06</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Login, retorno ao app, reabertura e logout são testados em Android e iOS, incluindo cancelamento e perda de conexão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="LOGIN-04" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-04 — Validar sessão na API"></label>
+  <details>
+    <summary><span class="task-code">LOGIN-04</span><span class="task-title">Validar sessão na API</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Valide a identidade em cada requisição protegida. Resolva o usuário interno e seu estado no servidor, padronize sessão ausente ou expirada e devolva acesso negado para identidade válida sem autorização à ação.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a> <a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A API aceita apenas sessões válidas de usuários habilitados. Sessão ausente ou expirada recebe 401. Uma sessão válida com ação indisponível recebe 403.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="LOGIN-05" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-05 — Operar ativação, recuperação e revogação"></label>
+  <details>
+    <summary><span class="task-code">LOGIN-05</span><span class="task-title">Operar ativação, recuperação e revogação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente convite ou ativação e recuperação pelo provedor definido. Documente reativação, desligamento, encerramento de sessões e resposta a um dispositivo perdido. Registre os eventos administrativos sem guardar segredos nos logs.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#LOGIN-02" title="Etapa 1 — Implementar login e logout no web" aria-label="Etapa 1, LOGIN-02 — Implementar login e logout no web">LOGIN-02</a> <a href="#LOGIN-03" title="Etapa 1 — Implementar login e logout no mobile" aria-label="Etapa 1, LOGIN-03 — Implementar login e logout no mobile">LOGIN-03</a> <a href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">USR-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma conta de teste pode ser ativada, recuperar acesso e ter a sessão revogada. Após desligamento ou revogação, web e app deixam de acessar a API conforme a política aprovada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="LOGIN-06" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-06 — Homologar os cenários de autenticação"></label>
+  <details>
+    <summary><span class="task-code">LOGIN-06</span><span class="task-title">Homologar os cenários de autenticação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Monte uma matriz com sessão válida, expirada e revogada, conta desativada, identidade sem vínculo, cancelamento do login e tentativa de abertura por link direto. Execute as verificações em web, Android e iOS.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#LOGIN-05" title="Etapa 1 — Operar ativação, recuperação e revogação" aria-label="Etapa 1, LOGIN-05 — Operar ativação, recuperação e revogação">LOGIN-05</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Todos os cenários da matriz têm resultado esperado e evidência em homologação. Nenhum cliente exibe conteúdo protegido antes da autorização.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="usuarios" aria-labelledby="usuarios-title">
+  <header class="workstream-heading">
+    <h2 id="usuarios-title">Usuários</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>Cadastro administrativo, ciclo de vida e correspondência com as identidades do legado.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="USR-01" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-01 — Modelar usuário e identificadores"></label>
+  <details>
+    <summary><span class="task-code">USR-01</span><span class="task-title">Modelar usuário e identificadores</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele usuário interno, identidade autenticada, nome, e-mail de contato, estado e responsável quando aplicável. Preserve a correspondência entre ID interno, ID do TeamMove e ID externo com a respectiva origem. Defina como tratar duplicidades e identidades ainda sem vínculo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os usuários mantêm uma chave interna estável. Casos de identificação ambígua são registrados para conciliação e não unem contas por e-mail ou nome de forma automática.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USR-02" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-02 — Criar a listagem e a ficha administrativa"></label>
+  <details>
+    <summary><span class="task-code">USR-02</span><span class="task-title">Criar a listagem e a ficha administrativa</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Entregue busca, filtros por situação, perfil e unidade, paginação e ficha administrativa. Exiba responsável, perfis, unidades e estado conforme o escopo do operador. Use dados fictícios com perfis e unidades distintos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A listagem e a ficha exibem os campos essenciais. Usuário sem permissão deixa de consultar a tela e o registro pela API e por endereço direto após a integração com ACL.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USR-03" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-03 — Implementar cadastro, edição e desativação"></label>
+  <details>
+    <summary><span class="task-code">USR-03</span><span class="task-title">Implementar cadastro, edição e desativação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Permita cadastrar e alterar dados autorizados, ativar e desativar. Preserve vínculos históricos quando a pessoa sair da operação. Registre quem fez a mudança, quando e em qual registro.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A conta desativada permanece disponível nas consultas históricas autorizadas. A mudança administrativa gera auditoria e o login passa a recusar acesso conforme LOGIN-05.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USR-04" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-04 — Vincular perfis, unidades e responsáveis"></label>
+  <details>
+    <summary><span class="task-code">USR-04</span><span class="task-title">Vincular perfis, unidades e responsáveis</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele a associação entre usuário, perfil e unidade ou equipe. Associe responsável onde houver hierarquia operacional. Valide que o operador só possa atribuir os perfis e unidades abrangidos pelo próprio escopo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">USR-03</a> <a href="#PERF-02" title="Etapa 1 — Criar a administração de perfis" aria-label="Etapa 1, PERF-02 — Criar a administração de perfis">PERF-02</a> <a href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um operador autorizado pode associar e remover vínculos. Uma atribuição fora do seu escopo é rejeitada no servidor. A alteração aparece na auditoria.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USR-05" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-05 — Testar os controles administrativos"></label>
+  <details>
+    <summary><span class="task-code">USR-05</span><span class="task-title">Testar os controles administrativos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Teste leitura, edição, desativação, reativação e troca de vínculos com operadores de escopos diferentes. Verifique auditoria e acesso por URL direta ou chamada à API após a troca de perfil ou unidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USR-02" title="Etapa 1 — Criar a listagem e a ficha administrativa" aria-label="Etapa 1, USR-02 — Criar a listagem e a ficha administrativa">USR-02</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a> <a href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">ACL-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A lista e a API chegam às mesmas decisões de acesso. A perda de um vínculo deixa de permitir a operação associada, e as ações administrativas ficam rastreáveis.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="perfis" aria-labelledby="perfis-title">
+  <header class="workstream-heading">
+    <h2 id="perfis-title">Perfis</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>Catálogo e hierarquia dos perfis já cadastrados no TeamMove.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="PERF-01" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-01 — Modelar o catálogo e a hierarquia"></label>
+  <details>
+    <summary><span class="task-code">PERF-01</span><span class="task-title">Modelar o catálogo e a hierarquia</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie o catálogo de perfis com identificador interno, identificador do legado, nome, eventual perfil pai e estado. Use os 63 perfis levantados como referência, incluindo regionais e independentes. Represente a relação pai-filho sem assumir que ela concede permissões.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O modelo representa perfis independentes e subordinados. Vínculos circulares são rejeitados, e cada perfil de teste mantém a referência de origem.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="PERF-02" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-02 — Criar a administração de perfis"></label>
+  <details>
+    <summary><span class="task-code">PERF-02</span><span class="task-title">Criar a administração de perfis</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente listagem pesquisável, detalhe, edição de metadados e associação à hierarquia. Registre alterações da hierarquia e mostre quantos usuários estão vinculados antes de uma mudança de estado.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um operador autorizado pode consultar e editar o perfil de teste. Tentativas de criar ciclos ou aplicar mudanças incompatíveis com os vínculos produzem um retorno claro.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="PERF-03" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-03 — Definir as regras de visibilidade do perfil"></label>
+  <details>
+    <summary><span class="task-code">PERF-03</span><span class="task-title">Definir as regras de visibilidade do perfil</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mapeie as diferenças entre hierarquia, menu, cards da Home e restrições do TeamMove. Separe as configurações de interface das decisões de acesso da API. Registre as regras por escopo para os perfis que representam a operação real.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#ACL-01" title="Etapa 1 — Transformar as permissões atuais em uma matriz" aria-label="Etapa 1, ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A equipe identifica o que controla a exibição de menus e cards e o que controla a autorização no servidor. Itens sem evidência ficam identificados para homologação.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="PERF-04" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-04 — Carregar os 63 perfis de referência"></label>
+  <details>
+    <summary><span class="task-code">PERF-04</span><span class="task-title">Carregar os 63 perfis de referência</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Prepare uma carga de perfis que preserve a grafia visível, o vínculo pai-filho verificado, o estado e a origem. Registre divergências de grafia, IDs ou hierarquia antes de associar usuários e permissões.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#PERF-02" title="Etapa 1 — Criar a administração de perfis" aria-label="Etapa 1, PERF-02 — Criar a administração de perfis">PERF-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os 63 perfis são conciliados contra o inventário, com exceções identificadas. Uma execução posterior da mesma carga preserva a hierarquia.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="PERF-05" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-05 — Conferir perfis e vínculos em homologação"></label>
+  <details>
+    <summary><span class="task-code">PERF-05</span><span class="task-title">Conferir perfis e vínculos em homologação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Compare a configuração de pelo menos um perfil de direção, um independente, um supervisor regional e um associado. Inclua casos de homônimos e de mudança de hierarquia para conferir a visibilidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-03" title="Etapa 1 — Definir as regras de visibilidade do perfil" aria-label="Etapa 1, PERF-03 — Definir as regras de visibilidade do perfil">PERF-03</a> <a href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">PERF-04</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">ACL-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada amostra está vinculada aos usuários e unidades esperados, e as diferenças entre os perfis ficam demonstradas sem ampliar acessos por efeito da hierarquia.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="permissoes" aria-labelledby="permissoes-title">
+  <header class="workstream-heading">
+    <h2 id="permissoes-title">Permissões</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>Permissão por ação e por unidade, aplicada na API e refletida nas interfaces.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="ACL-01" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-01 — Transformar as permissões atuais em uma matriz"></label>
+  <details>
+    <summary><span class="task-code">ACL-01</span><span class="task-title">Transformar as permissões atuais em uma matriz</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Use o anexo do roadmap como origem de referência para as marcações dos 137 itens da aba Permissões e para Visualizar e Inserir nos 46 tipos de atividade. Identifique ações da fundação e dependências das fases seguintes. Preserve os estados de grupo e ação como valores distintos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada item mapeado tem nome de origem, módulo e comportamento a validar. Subações marcadas sob grupo desmarcado e tipos com nomes iguais estão destacados para reconciliação.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="ACL-02" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-02 — Definir o modelo de autorização"></label>
+  <details>
+    <summary><span class="task-code">ACL-02</span><span class="task-title">Definir o modelo de autorização</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Especifique como a API combina identidade, perfil, ação, unidade, equipe e escopo organizacional. Defina o comportamento para múltiplos vínculos, ausência de regra e revogação. Para liberar uma ação, exija regra explícita e escopo correspondente ao registro.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#ACL-01" title="Etapa 1 — Transformar as permissões atuais em uma matriz" aria-label="Etapa 1, ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A matriz de decisões cobre a própria unidade, outra unidade, perfil sem regra, escopos sobrepostos e vínculo revogado. A operação aprova os resultados esperados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="ACL-03" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-03 — Migrar marcações e validar a regra efetiva"></label>
+  <details>
+    <summary><span class="task-code">ACL-03</span><span class="task-title">Migrar marcações e validar a regra efetiva</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Importe as marcações dos perfis de forma auditável. Preserve o estado original e valide o acesso efetivo nos casos em que grupo e subação divergem. Mantenha separadas as decisões de Visualizar e Inserir atividades, com chaves próprias para opções homônimas.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#ACL-01" title="Etapa 1 — Transformar as permissões atuais em uma matriz" aria-label="Etapa 1, ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a> <a href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">PERF-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>As marcações ficam conciliadas por perfil e por item. Nenhuma concessão nova é derivada de uma configuração ambígua. A decisão aprovada para cada exceção fica registrada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="ACL-04" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-04 — Aplicar as permissões na API"></label>
+  <details>
+    <summary><span class="task-code">ACL-04</span><span class="task-title">Aplicar as permissões na API</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Centralize a verificação por ação e registro. Filtre listagens pelo escopo autorizado e aplique as mesmas regras a detalhes, alterações, importações e consultas por identificador. Verifique de novo o escopo após mudanças de vínculo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a> <a href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma conta da unidade A não lê nem modifica registros da unidade B alterando um filtro ou ID. As operações autorizadas funcionam no escopo esperado e retornam erros consistentes fora dele.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="ACL-05" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-05 — Refletir as regras no web e no app"></label>
+  <details>
+    <summary><span class="task-code">ACL-05</span><span class="task-title">Refletir as regras no web e no app</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mostre páginas e ações de acordo com as capacidades que a API informar. Trate respostas de acesso negado em links diretos e sessões com permissões atualizadas. Registre alterações de permissões e de vínculos por autor e recurso.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-06" title="Etapa 1 — Preparar as interfaces iniciais" aria-label="Etapa 1, BASE-06 — Preparar as interfaces iniciais">BASE-06</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Menu, botões e rotas web/mobile ficam coerentes com a decisão da API. Alterar um perfil ou vínculo em homologação muda a disponibilidade das ações previstas.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="ACL-06" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-06 — Homologar a matriz de acesso"></label>
+  <details>
+    <summary><span class="task-code">ACL-06</span><span class="task-title">Homologar a matriz de acesso</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Teste administração, supervisão e associado com perfis reais de referência, incluindo ao menos um perfil independente. Cubra leitura, edição, importação, consulta por ID, mudança de unidade, revogação e a distinção de visualizar ou inserir um tipo de atividade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">ACL-03</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a> <a href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">ACL-05</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">UNID-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A homologação registra concessões e bloqueios esperados por perfil, ação e unidade. A equipe resolve divergências antes de habilitar dados operacionais.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="unidades" aria-labelledby="unidades-title">
+  <header class="workstream-heading">
+    <h2 id="unidades-title">Associados e unidades</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>No TeamMove, Lista de Associados e Posição Financeira abrem a mesma ficha pelo ID da unidade. Na V1, um único cadastro de associados servirá de referência para visitas, compras, títulos e controle de acesso.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="UNID-01" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-01 — Modelar o cadastro único de associados"></label>
+  <details>
+    <summary><span class="task-code">UNID-01</span><span class="task-title">Modelar o cadastro único de associados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele um único cadastro de associados. Use unidade como referência a esse cadastro nas demais áreas. Preserve a chave interna da SpaceMaster, o ID da unidade no TeamMove, o identificador operacional, o CNPJ quando aplicável, o tipo de unidade, o agrupador, a situação e a localização. Associe os contatos à mesma ficha.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A lista e a ficha usam a mesma chave que será referenciada pelos outros módulos. É possível preservar registros ativos e inativos e distinguir associados com CNPJ repetido pelos seus identificadores de origem.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="UNID-02" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-02 — Criar a listagem e a ficha de associados"></label>
+  <details>
+    <summary><span class="task-code">UNID-02</span><span class="task-title">Criar a listagem e a ficha de associados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente busca, filtros por agrupador, UF e situação, criação e edição do cadastro de associados. Mostre identificadores, tipo de unidade e contatos conforme a permissão. Use a mesma ficha para receber os vínculos com histórico de visitas e posição financeira.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>É possível cadastrar, editar e consultar um associado autorizado na mesma ficha. A lista reflete a situação do cadastro e mostra um aviso em caso de conflito de identificador.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="UNID-03" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-03 — Vincular contas às unidades do cadastro"></label>
+  <details>
+    <summary><span class="task-code">UNID-03</span><span class="task-title">Vincular contas às unidades do cadastro</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Vincule cada conta de usuário à chave interna do associado para definir seu escopo de unidade. Registre o papel no vínculo quando aplicável, a origem e a situação do acesso. Preveja pessoas vinculadas a mais de uma unidade e o encerramento de cada vínculo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A mesma pessoa pode ter os vínculos previstos com duas unidades. A API consegue distinguir os recursos de cada uma e desconsidera vínculos encerrados na autorização.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="UNID-04" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-04 — Testar o acesso entre unidades"></label>
+  <details>
+    <summary><span class="task-code">UNID-04</span><span class="task-title">Testar o acesso entre unidades</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Verifique listagem, ficha, busca e edição em dois cadastros de associados com usuários de escopos diferentes. Cubra troca de escopo, unidade inativa, consulta por ID e pessoa com mais de um vínculo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#UNID-02" title="Etapa 1 — Criar a listagem e a ficha de associados" aria-label="Etapa 1, UNID-02 — Criar a listagem e a ficha de associados">UNID-02</a> <a href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada perfil acessa apenas os registros autorizados em web, app e API. Os registros e o histórico continuam íntegros após alterar o escopo de uma conta de teste.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="UNID-05" data-stage="1">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-05 — Homologar a fundação integrada"></label>
+  <details>
+    <summary><span class="task-code">UNID-05</span><span class="task-title">Homologar a fundação integrada</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Faça o percurso completo em homologação. Ative uma conta, vincule perfil e unidade, entre pelo web e app, consulte uma unidade autorizada e confira o bloqueio em outra unidade. Verifique o log administrativo e a recuperação do ambiente.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-05" title="Etapa 1 — Configurar publicação e recuperação" aria-label="Etapa 1, BASE-05 — Configurar publicação e recuperação">BASE-05</a> <a href="#LOGIN-06" title="Etapa 1 — Homologar os cenários de autenticação" aria-label="Etapa 1, LOGIN-06 — Homologar os cenários de autenticação">LOGIN-06</a> <a href="#USR-05" title="Etapa 1 — Testar os controles administrativos" aria-label="Etapa 1, USR-05 — Testar os controles administrativos">USR-05</a> <a href="#PERF-05" title="Etapa 1 — Conferir perfis e vínculos em homologação" aria-label="Etapa 1, PERF-05 — Conferir perfis e vínculos em homologação">PERF-05</a> <a href="#ACL-06" title="Etapa 1 — Homologar a matriz de acesso" aria-label="Etapa 1, ACL-06 — Homologar a matriz de acesso">ACL-06</a> <a href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">UNID-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A equipe demonstra o fluxo completo, registra as exceções e aprova o cadastro único como base para visitas, compras, inadimplência, Negócios e dashboard.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="gate" id="aceite-1" aria-labelledby="gate-1-title">
+  <h2 id="gate-1-title">Critérios de saída da Etapa 1</h2>
+  <ul><li>Web e app autenticam e encerram sessões em homologação, no Android e no iOS.</li><li>Uma conta pode ser vinculada a um perfil e ao cadastro do associado que representa sua unidade, com auditoria da mudança.</li><li>Uma conta autorizada consulta sua unidade. A API bloqueia o acesso a outra unidade em lista, ficha e ação de edição.</li><li>Perfis, permissões e tipos de atividade foram conciliados. As exceções têm decisão registrada.</li><li>A base fictícia cobre os casos do legado, e a restauração do banco foi testada.</li></ul>
+</section>
+</div>
+<div class="stage" id="etapa-2" data-stage-block="2">
+<header class="stage-head" aria-labelledby="etapa-2-title">
+  <span class="stage-num" aria-hidden="true">2</span>
+  <div>
+    <span class="stage-kicker">Etapa 2 · <span data-stage-count="2">33 tarefas</span></span>
+    <h2 id="etapa-2-title">Módulos da V1</h2>
+    <p>Da ficha completa do associado à lógica de Negócios. Visitas, inadimplência, compras e indicadores construídos sobre a base fictícia.</p>
+  </div>
+</header>
+
+<section class="workstream" id="cadastros" aria-labelledby="cadastros-title">
+  <header class="workstream-heading">
+    <h2 id="cadastros-title">Usuários e associados</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>A Etapa 1 entrega o cadastro e o acesso por unidade. Aqui entram os catálogos, a ficha consolidada e o uso em campo. A carga completa fica na Etapa 4.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="CAD-01" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-01 — Migrar os catálogos e campos do associado"></label>
+  <details>
+    <summary><span class="task-code">CAD-01</span><span class="task-title">Migrar os catálogos e campos do associado</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue tipos de unidade, naturezas, agrupadores, tipos de agrupamento e classificações de contatos. Leve apenas os campos personalizados usados pelos fluxos da V1, com tipo, visibilidade e onde aparecem. Documente a regra de folga se ela afetar visitas.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">E1 · UNID-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada campo levado à V1 tem uso confirmado por um fluxo. Campos ocultos e catálogos inativos referenciados permanecem consultáveis no histórico.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAD-02" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-02 — Tratar IDs de API duplicados"></label>
+  <details>
+    <summary><span class="task-code">CAD-02</span><span class="task-title">Tratar IDs de API duplicados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Use as tabelas de ID API duplicado de Usuários e de Associados para identificar o sistema emissor de cada código. Defina a decisão para cada duplicidade e impeça que ID API ou nome sirvam como chave global sem fonte validada.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">E1 · USR-01</a> <a class="prev" href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">E1 · UNID-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Há uma regra aprovada para cada tipo de duplicidade do legado. A importação rejeita um novo conflito com motivo identificável, sem unir registros automaticamente.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAD-03" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-03 — Consolidar a ficha do associado"></label>
+  <details>
+    <summary><span class="task-code">CAD-03</span><span class="task-title">Consolidar a ficha do associado</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Organize a ficha em cadastro, endereço e mapa, pessoas, histórico de visitas, posição financeira e compras. Cada área aparece conforme a permissão e se preenche à medida que o módulo correspondente é entregue. Mostre a data de atualização das informações vindas de carga.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#UNID-02" title="Etapa 1 — Criar a listagem e a ficha de associados" aria-label="Etapa 1, UNID-02 — Criar a listagem e a ficha de associados">E1 · UNID-02</a> <a class="prev" href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">E1 · ACL-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A ficha abre pelo mesmo ID a partir da lista, da posição financeira e da agenda. Um perfil sem permissão financeira não recebe esses dados na tela nem pela API.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAD-04" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-04 — Levar a busca e a ficha ao app"></label>
+  <details>
+    <summary><span class="task-code">CAD-04</span><span class="task-title">Levar a busca e a ficha ao app</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Entregue no app a busca de associados do escopo do usuário e uma ficha resumida para a visita: identificação, endereço, contatos, últimas visitas e alertas que a operação definir. Trate falha de conexão com mensagem clara.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">CAD-03</a> <a class="prev" href="#LOGIN-03" title="Etapa 1 — Implementar login e logout no mobile" aria-label="Etapa 1, LOGIN-03 — Implementar login e logout no mobile">E1 · LOGIN-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um supervisor encontra no Android e no iOS apenas os associados do próprio escopo. A ficha do app corresponde à do web para os campos levados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAD-05" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-05 — Aplicar a hierarquia de responsável"></label>
+  <details>
+    <summary><span class="task-code">CAD-05</span><span class="task-title">Aplicar a hierarquia de responsável</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Defina onde o responsável amplia a visibilidade, como em Visualizar atividades de todos os usuários e no acompanhamento de equipe. Aplique a regra no servidor para listas de usuários, agenda e indicadores, sem herdar permissões pela hierarquia de perfis.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">E1 · USR-04</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um gestor vê as atividades da própria equipe e não vê as de outra equipe. Trocar o responsável de um usuário muda a visibilidade na consulta seguinte.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="visitas" aria-labelledby="visitas-title">
+  <header class="workstream-heading">
+    <h2 id="visitas-title">Visitas</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>Agenda no web e execução no app, com os tipos e checklists usados no dia a dia. Sincronização com calendários, check-in, clusters e Gestão da Agenda ficam para a Etapa 3.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="VIS-01" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-01 — Fechar os tipos de atividade da V1"></label>
+  <details>
+    <summary><span class="task-code">VIS-01</span><span class="task-title">Fechar os tipos de atividade da V1</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Selecione entre os 46 tipos aqueles usados no dia a dia da operação. Para cada tipo, registre campos obrigatórios, duração, vínculo com associado, checklist e permissões de Visualizar e Inserir. Concilie homônimos como Tarefa Simples e PLANO DE AÇÃO CRM pelo ID de catálogo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">E1 · ACL-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A operação aprova a lista de tipos da V1. Cada tipo tem chave própria, e os inativos referenciados pelo histórico continuam carregáveis.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VIS-02" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-02 — Modelar atividades e estados"></label>
+  <details>
+    <summary><span class="task-code">VIS-02</span><span class="task-title">Modelar atividades e estados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele atividade com tipo, associado, responsável, datas, fuso e estado. Cubra agendada, atrasada, concluída, cancelada e reaberta, com autoria de cada mudança. Defina reagendamento e cancelamento no recorte acordado e deixe recorrência fora da V1, salvo decisão contrária.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">VIS-01</a> <a class="prev" href="#BASE-08" title="Etapa 1 — Montar a base fictícia de referência" aria-label="Etapa 1, BASE-08 — Montar a base fictícia de referência">E1 · BASE-08</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>As transições permitidas são validadas no servidor. Uma visita concluída ou cancelada mantém o histórico de mudanças e aparece na ficha do associado.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VIS-03" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-03 — Implementar checklists com versão"></label>
+  <details>
+    <summary><span class="task-code">VIS-03</span><span class="task-title">Implementar checklists com versão</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Migre templates, perguntas, alternativas, ordem e tipo de resposta dos checklists usados pelos tipos da V1. Grave em cada resposta a versão do questionário. Inclua aprovação de checklists e a faixa de pontuação quando o tipo exigir.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">VIS-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma resposta antiga continua legível depois da edição do template. A aprovação respeita a permissão do perfil e fica registrada com autor e data.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VIS-04" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-04 — Entregar a agenda no web"></label>
+  <details>
+    <summary><span class="task-code">VIS-04</span><span class="task-title">Entregar a agenda no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mostre atividades atrasadas, de hoje, de amanhã, agendadas, concluídas e canceladas. Filtre por responsável, unidade, período, tipo e situação. Permita agendar, reagendar, cancelar e reabrir, com seleção em lote quando a operação confirmar o uso.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">CAD-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A agenda de um gestor mostra a equipe conforme a hierarquia. Os totais por situação conferem com a consulta da API para o mesmo filtro.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VIS-05" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-05 — Executar visitas no app"></label>
+  <details>
+    <summary><span class="task-code">VIS-05</span><span class="task-title">Executar visitas no app</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Liste as visitas do usuário, abra a ficha, registre uma visita Agora ou Agendar e conclua com o checklist do tipo. Envie com identificador de idempotência para que uma nova tentativa após falha de conexão não duplique a visita.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">VIS-03</a> <a href="#CAD-04" title="Etapa 2 — Levar a busca e a ficha ao app" aria-label="Etapa 2, CAD-04 — Levar a busca e a ficha ao app">CAD-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>No Android e no iOS, uma visita imediata e uma agendada são concluídas com checklist. Reenviar após perda de conexão gera um único registro.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VIS-06" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-06 — Homologar o fluxo de visitas"></label>
+  <details>
+    <summary><span class="task-code">VIS-06</span><span class="task-title">Homologar o fluxo de visitas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Teste a visita imediata, a agendada, o reagendamento, o cancelamento e a perda de conexão antes do envio. Inclua perfis com Somente visualizar e Somente inserir e confira a ficha, a agenda e a API.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">VIS-04</a> <a href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">VIS-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada visita fica vinculada à unidade e ao responsável, respeita os campos obrigatórios do tipo e aparece na ficha e na agenda. As permissões por tipo se comportam como na matriz.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="inadimplencia" aria-labelledby="inadimplencia-title">
+  <header class="workstream-heading">
+    <h2 id="inadimplencia-title">Inadimplência das unidades</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>Posição financeira por unidade, com títulos vencidos e a vencer, data de atualização e importação reaplicável.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="FIN-01" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-01 — Confirmar a fonte da posição financeira"></label>
+  <details>
+    <summary><span class="task-code">FIN-01</span><span class="task-title">Confirmar a fonte da posição financeira</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Identifique a origem oficial dos títulos, o dono do processo e o que faz o Atualizar planilha do TeamMove. Obtenha um arquivo anonimizado e documente layout, periodicidade, chave por unidade, data de referência e a origem do boleto.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>O financeiro aprova o contrato de dados com layout, chaves e frequência. Fica decidido se o boleto entra na primeira operação.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="FIN-02" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-02 — Modelar títulos e posição"></label>
+  <details>
+    <summary><span class="task-code">FIN-02</span><span class="task-title">Modelar títulos e posição</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele título com referência de origem, unidade, documento, vencimento, valor, saldo, situação e data de referência. Represente pagamento parcial, baixa e renegociação sem sobrescrever o histórico da posição.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-01" title="Etapa 2 — Confirmar a fonte da posição financeira" aria-label="Etapa 2, FIN-01 — Confirmar a fonte da posição financeira">FIN-01</a> <a class="prev" href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">E1 · UNID-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os casos de vencimento no dia, pagamento parcial, baixa e renegociação têm representação definida e aprovada pelo financeiro.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="FIN-03" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-03 — Implementar a importação de títulos"></label>
+  <details>
+    <summary><span class="task-code">FIN-03</span><span class="task-title">Implementar a importação de títulos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente a importação recorrente no layout confirmado, por identificador de origem e unidade, com registro da execução, recorte, contagens e linhas rejeitadas. Trate CNPJ repetido pela chave do associado e impeça duplicidade de referência na mesma data. Teste com arquivos fictícios no layout real.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-02" title="Etapa 2 — Modelar títulos e posição" aria-label="Etapa 2, FIN-02 — Modelar títulos e posição">FIN-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Repetir a mesma carga preserva quantidade e valores. As rejeições ficam auditáveis com motivo, e uma carga com erro não substitui a posição válida anterior.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="FIN-04" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-04 — Entregar a posição financeira no web"></label>
+  <details>
+    <summary><span class="task-code">FIN-04</span><span class="task-title">Entregar a posição financeira no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Liste associados com identificador, nome, CNPJ, agrupador, vencido e a vencer. Mostre indicadores de adimplência, busca, filtros por agrupador, UF e tipo de associado e o recorte entre todos em aberto e inadimplentes. Exiba a data de atualização.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-03" title="Etapa 2 — Implementar a importação de títulos" aria-label="Etapa 2, FIN-03 — Implementar a importação de títulos">FIN-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os totais da tela conferem com a soma dos títulos para o mesmo filtro. Um perfil sem Visualizar Posição Financeira não recebe os dados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="FIN-05" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-05 — Mostrar os títulos na ficha"></label>
+  <details>
+    <summary><span class="task-code">FIN-05</span><span class="task-title">Mostrar os títulos na ficha</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Abra a lista de títulos com abas Todos, Vencidos e A vencer, busca e colunas de vencimento, documento e valor. Inclua o acesso ao boleto apenas se a origem foi validada em FIN-01.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-04" title="Etapa 2 — Entregar a posição financeira no web" aria-label="Etapa 2, FIN-04 — Entregar a posição financeira no web">FIN-04</a> <a href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">CAD-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A lista da ficha e a posição financeira mostram os mesmos títulos para a unidade. Títulos sem boleto aparecem sem ação quebrada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="FIN-06" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-06 — Validar a posição com casos de teste"></label>
+  <details>
+    <summary><span class="task-code">FIN-06</span><span class="task-title">Validar a posição com casos de teste</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Monte arquivos fictícios com vencimento no dia, pagamento parcial, baixa, renegociação, referência duplicada e importação repetida. Confira a posição, os totais e os títulos resultantes.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-05" title="Etapa 2 — Mostrar os títulos na ficha" aria-label="Etapa 2, FIN-05 — Mostrar os títulos na ficha">FIN-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O financeiro aprova o comportamento de cada caso de teste. A conciliação com a origem fica para a Etapa 4.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="compras" aria-labelledby="compras-title">
+  <header class="workstream-heading">
+    <h2 id="compras-title">Compras</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>Sem evidência no inventário. A frente começa definindo o que a operação chama de Compra e só depois implementa a consulta.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="COMP-01" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-01 — Levantar o fluxo real de Compras"></label>
+  <details>
+    <summary><span class="task-code">COMP-01</span><span class="task-title">Levantar o fluxo real de Compras</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Identifique o ponto de entrada usado pela operação, a entidade de origem e o dono. Confirme se a V1 apenas consulta compras ou também cria pedidos e aprova. Esclareça a relação com Pedidos, Histórico de Vendas e os itens de permissão ligados a eles.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>Há uma tela ou exportação de referência com exemplos reais, e a operação aprova por escrito o escopo da V1.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="COMP-02" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-02 — Definir o contrato de dados de Compras"></label>
+  <details>
+    <summary><span class="task-code">COMP-02</span><span class="task-title">Definir o contrato de dados de Compras</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Documente campos, status, datas, valores, itens e a chave por unidade. Decida entre importação por arquivo e integração considerando volume e frequência. Se houver pedidos ou aprovação, descreva estados e responsáveis.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-01" title="Etapa 2 — Levantar o fluxo real de Compras" aria-label="Etapa 2, COMP-01 — Levantar o fluxo real de Compras">COMP-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O contrato tem layout, chaves, frequência e regras de duplicidade aprovados. O volume esperado cabe na forma de carga escolhida.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="COMP-03" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-03 — Modelar e importar compras"></label>
+  <details>
+    <summary><span class="task-code">COMP-03</span><span class="task-title">Modelar e importar compras</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele compra e, se confirmado, itens vinculados ao associado. Implemente a importação reaplicável com execução, recorte, contagens e rejeições, no mesmo padrão dos títulos, e teste com arquivos fictícios no layout real.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-02" title="Etapa 2 — Definir o contrato de dados de Compras" aria-label="Etapa 2, COMP-02 — Definir o contrato de dados de Compras">COMP-02</a> <a class="prev" href="#BASE-08" title="Etapa 1 — Montar a base fictícia de referência" aria-label="Etapa 1, BASE-08 — Montar a base fictícia de referência">E1 · BASE-08</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Repetir a importação não duplica compras. Cada registro está vinculado a um associado ou aparece como rejeitado com motivo.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="COMP-04" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-04 — Entregar a consulta de compras"></label>
+  <details>
+    <summary><span class="task-code">COMP-04</span><span class="task-title">Entregar a consulta de compras</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente no web a consulta por unidade e período, com detalhe e filtros por status. Leve as compras à ficha do associado. Implemente pedidos ou aprovação somente se COMP-01 confirmar a necessidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-03" title="Etapa 2 — Modelar e importar compras" aria-label="Etapa 2, COMP-03 — Modelar e importar compras">COMP-03</a> <a href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">CAD-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um usuário vê apenas compras das unidades do próprio escopo. A ficha e a consulta mostram os mesmos registros para a unidade.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="COMP-05" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-05 — Homologar o fluxo de Compras"></label>
+  <details>
+    <summary><span class="task-code">COMP-05</span><span class="task-title">Homologar o fluxo de Compras</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Teste consulta, detalhe, filtros e a ficha com os casos da base fictícia. Se a V1 tiver pedidos ou aprovação, homologue cada estado, aprovação e integração.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-04" title="Etapa 2 — Entregar a consulta de compras" aria-label="Etapa 2, COMP-04 — Entregar a consulta de compras">COMP-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O responsável por Compras aprova o funcionamento com os casos de teste. A conferência com a origem fica para a Etapa 4.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="dashboard" aria-labelledby="dashboard-title">
+  <header class="workstream-heading">
+    <h2 id="dashboard-title">Indicadores da dashboard inicial</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>Cada card entra com dono, fórmula e fonte aprovados. Os cards dependem dos dados de visitas, inadimplência e compras.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="DASH-01" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-01 — Fechar o catálogo de cards"></label>
+  <details>
+    <summary><span class="task-code">DASH-01</span><span class="task-title">Fechar o catálogo de cards</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Liste os cards usados pela operação por perfil, partindo das opções de HOME em Perfil de Usuários, como Agenda, Resultados, Pedido, Transações, Resumo de atividades, Funil - Vendas e Incentivo mensal de adimplência. Atribua um dono de negócio a cada card.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>A operação aprova a lista de cards da V1 e indica quais perfis veem cada um. Os demais ficam registrados como fora da V1.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="DASH-02" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-02 — Especificar cada indicador"></label>
+  <details>
+    <summary><span class="task-code">DASH-02</span><span class="task-title">Especificar cada indicador</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Para cada card, registre nome, população, fórmula, fonte oficial, unidade, período, exclusões, tratamento de vazios, frequência, filtro padrão e destino do clique. Mapeie a Importação de Repasse e ligue o arquivo apenas aos cards em que a regra estiver comprovada.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-01" title="Etapa 2 — Fechar o catálogo de cards" aria-label="Etapa 2, DASH-01 — Fechar o catálogo de cards">DASH-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada card tem uma ficha aprovada pelo dono, com um exemplo de cálculo feito à mão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="DASH-03" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-03 — Calcular os indicadores no servidor"></label>
+  <details>
+    <summary><span class="task-code">DASH-03</span><span class="task-title">Calcular os indicadores no servidor</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente os cálculos na API com o mesmo escopo de unidade e equipe das consultas. Registre a data de atualização por fonte e implemente a importação de repasse se aprovada.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-02" title="Etapa 2 — Especificar cada indicador" aria-label="Etapa 2, DASH-02 — Especificar cada indicador">DASH-02</a> <a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#FIN-03" title="Etapa 2 — Implementar a importação de títulos" aria-label="Etapa 2, FIN-03 — Implementar a importação de títulos">FIN-03</a> <a href="#COMP-03" title="Etapa 2 — Modelar e importar compras" aria-label="Etapa 2, COMP-03 — Modelar e importar compras">COMP-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um usuário recebe apenas valores das unidades do próprio escopo. Cada valor informa sua data de atualização.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="DASH-04" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-04 — Entregar a dashboard no web"></label>
+  <details>
+    <summary><span class="task-code">DASH-04</span><span class="task-title">Entregar a dashboard no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mostre os cards por perfil, com filtros, data de atualização e detalhamento até a lista de origem. Leve um resumo ao app somente se o papel de campo precisar dele.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-03" title="Etapa 2 — Calcular os indicadores no servidor" aria-label="Etapa 2, DASH-03 — Calcular os indicadores no servidor">DASH-03</a> <a class="prev" href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">E1 · ACL-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O detalhamento de cada card leva a uma lista cuja contagem ou soma confere com o número do card.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="DASH-05" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-05 — Validar os cálculos com casos de teste"></label>
+  <details>
+    <summary><span class="task-code">DASH-05</span><span class="task-title">Validar os cálculos com casos de teste</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Monte na base fictícia casos com resultado conhecido para cada card, incluindo vazios, exclusões e mudança de período. Confira o cálculo, o filtro e o detalhamento.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-04" title="Etapa 2 — Entregar a dashboard no web" aria-label="Etapa 2, DASH-04 — Entregar a dashboard no web">DASH-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada card acerta os casos de teste, e o dono aprova o resultado. A comparação com o TeamMove fica para a Etapa 4.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="negocios" aria-labelledby="negocios-title">
+  <header class="workstream-heading">
+    <h2 id="negocios-title">Lógica da tela de Negócios</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>A rota, as etapas e os efeitos de Negócios ainda precisam de evidência. O fluxo é implementado a partir de casos reais aprovados.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="NEG-01" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-01 — Localizar a tela e reunir casos reais"></label>
+  <details>
+    <summary><span class="task-code">NEG-01</span><span class="task-title">Localizar a tela e reunir casos reais</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Obtenha o menu ou a rota usada pela operação e fichas de exemplo. Esclareça a relação com Funil - Vendas, Histórico de Vendas, Campanha de vendas e o perfil Negócios. Grave uma demonstração com início, mudanças de estado, encerramento e exceções.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>Há uma demonstração validada pela operação com pelo menos um caso de ponta a ponta e um caso de exceção.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="NEG-02" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-02 — Documentar estados e transições"></label>
+  <details>
+    <summary><span class="task-code">NEG-02</span><span class="task-title">Documentar estados e transições</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Descreva criação, etapas, transições permitidas, responsáveis, campos obrigatórios por etapa, permissões, efeitos, encerramento, reabertura e ações em lote. Confirme os vínculos com unidade, visita, compra e indicadores antes de implementá-los.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-01" title="Etapa 2 — Localizar a tela e reunir casos reais" aria-label="Etapa 2, NEG-01 — Localizar a tela e reunir casos reais">NEG-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A operação aprova o documento de transições com responsáveis e efeitos. Itens sem evidência ficam fora da V1 ou com decisão registrada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="NEG-03" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-03 — Modelar o negócio e o histórico"></label>
+  <details>
+    <summary><span class="task-code">NEG-03</span><span class="task-title">Modelar o negócio e o histórico</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele negócio, etapa, vínculos aprovados e trilha de alterações com autor, data, valor anterior e novo. Represente as transições como regra no servidor.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-02" title="Etapa 2 — Documentar estados e transições" aria-label="Etapa 2, NEG-02 — Documentar estados e transições">NEG-02</a> <a class="prev" href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">E1 · ACL-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O modelo rejeita transições não previstas. Toda mudança relevante gera uma entrada no histórico.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="NEG-04" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-04 — Implementar as transições na API"></label>
+  <details>
+    <summary><span class="task-code">NEG-04</span><span class="task-title">Implementar as transições na API</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Exponha criação, consulta e cada transição como ação autorizada por perfil, etapa e unidade. Execute os efeitos documentados na mesma transação ou de forma reprocessável.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-03" title="Etapa 2 — Modelar o negócio e o histórico" aria-label="Etapa 2, NEG-03 — Modelar o negócio e o histórico">NEG-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma transição sem permissão recebe 403. Uma transição repetida por falha de rede não duplica efeitos.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="NEG-05" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-05 — Entregar lista, detalhe e histórico"></label>
+  <details>
+    <summary><span class="task-code">NEG-05</span><span class="task-title">Entregar lista, detalhe e histórico</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente no web a lista com filtros, o detalhe, as ações por etapa e o histórico. Leve ao app apenas as ações que o perfil de campo precisa executar na V1.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-04" title="Etapa 2 — Implementar as transições na API" aria-label="Etapa 2, NEG-04 — Implementar as transições na API">NEG-04</a> <a class="prev" href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">E1 · ACL-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os botões de cada etapa seguem as capacidades informadas pela API. O histórico mostra a sequência completa do caso de demonstração.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="NEG-06" data-stage="2">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-06 — Homologar cada transição"></label>
+  <details>
+    <summary><span class="task-code">NEG-06</span><span class="task-title">Homologar cada transição</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Recrie na base fictícia os casos reais de NEG-01 e execute-os com o perfil de referência. Teste campos, permissões, efeitos, exceções e trilha de alteração de cada transição.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-05" title="Etapa 2 — Entregar lista, detalhe e histórico" aria-label="Etapa 2, NEG-05 — Entregar lista, detalhe e histórico">NEG-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada transição do documento tem evidência em homologação. Os casos recriados seguem as etapas e os efeitos documentados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="gate" id="aceite-2" aria-labelledby="gate-2-title">
+  <h2 id="gate-2-title">Critérios de saída da Etapa 2</h2>
+  <ul><li>Visitas funcionam no web e no app, com checklists versionados e permissões por tipo.</li><li>A posição financeira e as compras funcionam com os casos de teste aprovados pelo financeiro e por Compras.</li><li>Cada card da dashboard tem ficha aprovada e acerta os casos de teste.</li><li>As transições de Negócios foram homologadas com os casos reais recriados e trilha de alteração.</li><li>As importações recorrentes podem ser reaplicadas sem duplicar registros.</li></ul>
+</section>
+</div>
+<div class="stage" id="etapa-3" data-stage-block="3">
+<header class="stage-head" aria-labelledby="etapa-3-title">
+  <span class="stage-num" aria-hidden="true">3</span>
+  <div>
+    <span class="stage-kicker">Etapa 3 · <span data-stage-count="3">33 tarefas</span></span>
+    <h2 id="etapa-3-title">Expansão por domínio</h2>
+    <p>Os demais módulos do TeamMove, liberados em ondas sobre os cadastros, as permissões e a operação da V1. Ordem das ondas: 1 Atendimento e TI, 2 Campo e gestão, 3 Comunicação e treinamento.</p>
+  </div>
+</header>
+<p class="notice"><strong>Antes de começar.</strong> Cada frente é desenvolvida e homologada sobre a base fictícia, e os dados reais entram na Etapa 4. Os conectores externos entram apenas com o fluxo correspondente homologado.</p>
+<section class="workstream" id="chamados" aria-labelledby="chamados-title">
+  <header class="workstream-heading">
+    <h2 id="chamados-title">Chamados e TI</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>Onda 1. Tickets, conversa, anexos, workspace de TI com Kanban e métricas de atendimento.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="CHA-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-01 — Implementar as configurações de Chamados"></label>
+  <details>
+    <summary><span class="task-code">CHA-01</span><span class="task-title">Implementar as configurações de Chamados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie os cadastros de departamentos e categorias, parâmetros gerais e de bloqueio, classificações, tipos de valor, produtos e workspaces. Inclua horários, dias de fechamento e feriados usados no prazo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">E1 · BASE-03</a> <a class="prev" href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">E1 · ACL-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os catálogos guardam ordem, status e referência de origem. Regras de bloqueio e horários se reproduzem em casos de teste.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CHA-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-02 — Modelar ticket, conversa e anexos"></label>
+  <details>
+    <summary><span class="task-code">CHA-02</span><span class="task-title">Modelar ticket, conversa e anexos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Modele ticket com ID legado, autoria, participantes, associado, categoria, responsável, prazo, estado e classificação. Inclua mensagens, anexos, produtos vinculados, briefing, observação do Financeiro e observação restrita.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-01" title="Etapa 3 — Implementar as configurações de Chamados" aria-label="Etapa 3, CHA-01 — Implementar as configurações de Chamados">CHA-01</a> <a class="prev" href="#UNID-02" title="Etapa 1 — Criar a listagem e a ficha de associados" aria-label="Etapa 1, UNID-02 — Criar a listagem e a ficha de associados">E1 · UNID-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um ticket de teste mostra conversa, anexos e histórico de classificação. A observação restrita só chega a quem tem a permissão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CHA-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-03 — Definir prazo, SLA e transições"></label>
+  <details>
+    <summary><span class="task-code">CHA-03</span><span class="task-title">Definir prazo, SLA e transições</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Documente o calendário aplicado ao prazo, a alteração de prazo, a geração de pendência, a resolução, a avaliação e a reabertura. Implemente as transições no servidor com as permissões do grupo Chamados.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-02" title="Etapa 3 — Modelar ticket, conversa e anexos" aria-label="Etapa 3, CHA-02 — Modelar ticket, conversa e anexos">CHA-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Casos com entrega antecipada, no prazo, atrasada e pausada produzem o prazo esperado. Ações como alterar categoria ou responsável respeitam o perfil.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CHA-04" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-04 — Entregar lista, ficha e ações de tickets"></label>
+  <details>
+    <summary><span class="task-code">CHA-04</span><span class="task-title">Entregar lista, ficha e ações de tickets</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente abertura, Meus Tickets, pendentes e filtros por data, criador, associado, categoria, responsável, perfil, status, avaliação, classificação e UF. Mostre os chamados na ficha do associado e implemente o envio de e-mail do chamado se confirmado.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-03" title="Etapa 3 — Definir prazo, SLA e transições" aria-label="Etapa 3, CHA-03 — Definir prazo, SLA e transições">CHA-03</a> <a class="prev" href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">E2 · CAD-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um associado vê apenas os próprios chamados. A ficha do associado e a lista mostram os mesmos tickets da unidade.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CHA-05" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-05 — Montar o workspace de TI"></label>
+  <details>
+    <summary><span class="task-code">CHA-05</span><span class="task-title">Montar o workspace de TI</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente a visão de solicitação e a bancada de atendimento com Kanban. Migre colunas, ordem, critérios de entrada e permissões por equipe. Confirme com o dono do processo se existe troca automatizada com o SIP.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-04" title="Etapa 3 — Entregar lista, ficha e ações de tickets" aria-label="Etapa 3, CHA-04 — Entregar lista, ficha e ações de tickets">CHA-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Mover um cartão altera classificação, status e histórico como documentado. A mesma demanda aparece de forma coerente nas duas visões.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CHA-06" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-06 — Entregar a dashboard de Chamados"></label>
+  <details>
+    <summary><span class="task-code">CHA-06</span><span class="task-title">Entregar a dashboard de Chamados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente evolução, entregas no prazo, satisfação, classificações e rankings, com filtros e exportação. Fixe a regra de cada agregação e o denominador.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-04" title="Etapa 3 — Entregar lista, ficha e ações de tickets" aria-label="Etapa 3, CHA-04 — Entregar lista, ficha e ações de tickets">CHA-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Casos de teste com tickets antecipados, no prazo, atrasados, em aberto e avaliados produzem os totais esperados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="campo" aria-labelledby="campo-title">
+  <header class="workstream-heading">
+    <h2 id="campo-title">Carteira e campo</h2>
+    <span class="section-count">7 tarefas</span>
+    <p>Onda 2. Clusters, jornada e aproveitamento, gestão da equipe em campo, campanhas de atividade e agendas externas.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="CAR-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-01 — Implementar o Cluster de Associados"></label>
+  <details>
+    <summary><span class="task-code">CAR-01</span><span class="task-title">Implementar o Cluster de Associados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente clusters, vigências, membros e frequência. Defina as faixas de Ok, Alerta, Crítico e Sem Histórico e qual atividade conta como válida. Trate mudança de cluster, visita cancelada, unidade nova e mais de uma visita no intervalo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">E2 · VIS-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A situação de cada unidade de teste segue as faixas aprovadas. Unidades sem cluster aparecem destacadas.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-02 — Cadastrar jornadas de trabalho"></label>
+  <details>
+    <summary><span class="task-code">CAR-02</span><span class="task-title">Cadastrar jornadas de trabalho</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Cadastre horários por dia, fuso, intervalos e exceções, com vínculo ao perfil. Defina o tratamento de feriados e dias sem escala.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">E1 · PERF-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma jornada parcial e um dia sem escala têm comportamento definido e aprovado.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-03 — Entregar a Gestão da Agenda"></label>
+  <details>
+    <summary><span class="task-code">CAR-03</span><span class="task-title">Entregar a Gestão da Agenda</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Calcule o aproveitamento mensal com realizado, planejado e tempo sem registro. Defina unidade de tempo, efeitos de cancelamento e retroatividade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CAR-02" title="Etapa 3 — Cadastrar jornadas de trabalho" aria-label="Etapa 3, CAR-02 — Cadastrar jornadas de trabalho">CAR-02</a> <a class="prev" href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">E2 · VIS-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O percentual de três usuários de teste confere com o cálculo feito à mão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-04" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-04 — Registrar check-in e acompanhar a equipe"></label>
+  <details>
+    <summary><span class="task-code">CAR-04</span><span class="task-title">Registrar check-in e acompanhar a equipe</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Defina quais eventos registram localização, com consentimento, retenção e quem consulta por equipe ou unidade. Implemente a visão por período com check-ins e pessoas sem registro.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">E2 · VIS-05</a> <a class="prev" href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">E2 · CAD-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um gestor vê apenas a própria equipe. A retenção e o consentimento estão aprovados antes da coleta.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-05" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-05 — Implementar Campanhas de Atividade"></label>
+  <details>
+    <summary><span class="task-code">CAR-05</span><span class="task-title">Implementar Campanhas de Atividade</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Separe campanha, períodos publicados e ocorrências. Implemente cadastro, inativação, audiência e a visualização com progresso por unidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">E2 · VIS-01</a> <a class="prev" href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">E2 · VIS-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma campanha com mais de um período mostra o progresso correto em cada um. Inativar a campanha não apaga atividades existentes.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-06" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-06 — Sincronizar com Outlook e Google Agenda"></label>
+  <details>
+    <summary><span class="task-code">CAR-06</span><span class="task-title">Sincronizar com Outlook e Google Agenda</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Envie atividades ao calendário do usuário, na direção SpaceMaster para calendário. Cubra consentimento, reautorização, mudança de horário, cancelamento, fuso e reenvio sem duplicidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Criar, reagendar e cancelar uma visita reflete no calendário de teste uma única vez.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-07" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-07 — Ampliar tipos e checklists"></label>
+  <details>
+    <summary><span class="task-code">CAR-07</span><span class="task-title">Ampliar tipos e checklists</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Leve os tipos de atividade e checklists que ficaram fora da V1, a faixa de pontuação e a exportação de respostas em Excel com seleção de colunas.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A exportação coincide em colunas com o arquivo de referência do legado para a mesma amostra.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="vendas" aria-labelledby="vendas-title">
+  <header class="workstream-heading">
+    <h2 id="vendas-title">Campanhas de vendas</h2>
+    <span class="section-count">4 tarefas</span>
+    <p>Onda 2. Entra quando houver fonte de apuração e público definidos.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="VEN-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-01 — Implementar tipos e agrupadores"></label>
+  <details>
+    <summary><span class="task-code">VEN-01</span><span class="task-title">Implementar tipos e agrupadores</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie os tipos de campanha e os agrupadores de perfis. Defina o comportamento de agrupadores sobrepostos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">E1 · PERF-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A regra de sobreposição está aprovada e coberta por casos de teste.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VEN-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-02 — Definir a regra de apuração"></label>
+  <details>
+    <summary><span class="task-code">VEN-02</span><span class="task-title">Definir a regra de apuração</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Confirme o evento que conta como venda, a meta, a fonte (compras, pedidos ou ERP) e a unidade de medida. Reaproveite o contrato de Compras quando a fonte for a mesma.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#COMP-02" title="Etapa 2 — Definir o contrato de dados de Compras" aria-label="Etapa 2, COMP-02 — Definir o contrato de dados de Compras">E2 · COMP-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A área comercial aprova a regra com um exemplo calculado à mão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VEN-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-03 — Entregar o cadastro de campanhas"></label>
+  <details>
+    <summary><span class="task-code">VEN-03</span><span class="task-title">Entregar o cadastro de campanhas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente criação, vigência, público, metas, estados, inativação e reativação, com histórico por vigência.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VEN-01" title="Etapa 3 — Implementar tipos e agrupadores" aria-label="Etapa 3, VEN-01 — Implementar tipos e agrupadores">VEN-01</a> <a href="#VEN-02" title="Etapa 3 — Definir a regra de apuração" aria-label="Etapa 3, VEN-02 — Definir a regra de apuração">VEN-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Encerrar e reativar uma campanha preserva o histórico e não altera resultados fechados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="VEN-04" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-04 — Entregar os resultados"></label>
+  <details>
+    <summary><span class="task-code">VEN-04</span><span class="task-title">Entregar os resultados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mostre campanhas vigentes e encerradas, com importação de resultados e valores conforme a permissão Visualizar valores.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VEN-03" title="Etapa 3 — Entregar o cadastro de campanhas" aria-label="Etapa 3, VEN-03 — Entregar o cadastro de campanhas">VEN-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O resultado de uma campanha de teste confere com o cálculo feito à mão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="conteudos" aria-labelledby="conteudos-title">
+  <header class="workstream-heading">
+    <h2 id="conteudos-title">Conteúdos e comunicados</h2>
+    <span class="section-count">5 tarefas</span>
+    <p>Onda 3. Biblioteca, listas de produtos, listas de transmissão, comunicados e audiência.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="CONT-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-01 — Implementar a biblioteca de conteúdos"></label>
+  <details>
+    <summary><span class="task-code">CONT-01</span><span class="task-title">Implementar a biblioteca de conteúdos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie a árvore de pastas com ACL por pasta, tipos, anexos, links externos e favoritos. Defina como os links antigos serão preservados ou redirecionados na migração.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Permissões herdadas seguem a regra aprovada em casos de teste. Abrir um conteúdo registra leitura apenas conforme a regra definida.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONT-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-02 — Importar listas de produtos"></label>
+  <details>
+    <summary><span class="task-code">CONT-02</span><span class="task-title">Importar listas de produtos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente a importação com colunas PRODUTO, PREÇO e ORDEM, uma lista por aba com o sufixo configurado. Defina sobrescrita, formatos monetários e duplicidade.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONT-01" title="Etapa 3 — Implementar a biblioteca de conteúdos" aria-label="Etapa 3, CONT-01 — Implementar a biblioteca de conteúdos">CONT-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma planilha de teste gera as listas esperadas, e reimportá-la segue a regra aprovada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONT-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-03 — Implementar listas de transmissão"></label>
+  <details>
+    <summary><span class="task-code">CONT-03</span><span class="task-title">Implementar listas de transmissão</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mapeie composição, critérios por perfil, usuário e unidade e regra de atualização. Defina se o envio usa uma cópia dos destinatários na data.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">E1 · USR-04</a> <a class="prev" href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">E1 · UNID-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A lista de teste resolve os destinatários esperados antes e depois de uma mudança de vínculo.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONT-04" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-04 — Implementar comunicados e grupos"></label>
+  <details>
+    <summary><span class="task-code">CONT-04</span><span class="task-title">Implementar comunicados e grupos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie grupos com código, audiência e estado e o feed com assunto, corpo, data, grupo, anexos e autoria.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONT-03" title="Etapa 3 — Implementar listas de transmissão" aria-label="Etapa 3, CONT-03 — Implementar listas de transmissão">CONT-03</a> <a href="#CONTA-02" title="Etapa 3 — Montar a matriz de notificações" aria-label="Etapa 3, CONTA-02 — Montar a matriz de notificações">CONTA-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O feed respeita grupos e audiência, inclusive de grupos inativos, e uma publicação dispara apenas os avisos previstos na matriz.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONT-05" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-05 — Entregar a dashboard de audiência"></label>
+  <details>
+    <summary><span class="task-code">CONT-05</span><span class="task-title">Entregar a dashboard de audiência</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Defina deduplicação por pessoa, sessão e conteúdo, retenção e a diferença entre acesso e leitura. Implemente Top 10 Categorias, ranking e linha do tempo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONT-01" title="Etapa 3 — Implementar a biblioteca de conteúdos" aria-label="Etapa 3, CONT-01 — Implementar a biblioteca de conteúdos">CONT-01</a> <a href="#CONT-04" title="Etapa 3 — Implementar comunicados e grupos" aria-label="Etapa 3, CONT-04 — Implementar comunicados e grupos">CONT-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A contagem de uma amostra de eventos confere com a regra aprovada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="ead" aria-labelledby="ead-title">
+  <header class="workstream-heading">
+    <h2 id="ead-title">EAD</h2>
+    <span class="section-count">3 tarefas</span>
+    <p>Onda 3. Cursos, trilhas, catálogo do aluno e progresso.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="EAD-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-01 — Implementar cursos"></label>
+  <details>
+    <summary><span class="task-code">EAD-01</span><span class="task-title">Implementar cursos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie cursos com módulos, aulas, capa, avaliações e quem pode ver. Confirme a origem dos vídeos e os formatos de avaliação.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um curso de teste mostra a estrutura e a audiência configuradas.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="EAD-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-02 — Implementar as trilhas"></label>
+  <details>
+    <summary><span class="task-code">EAD-02</span><span class="task-title">Implementar as trilhas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Crie trilhas com ordem dos itens, precedência e público.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#EAD-01" title="Etapa 3 — Implementar cursos" aria-label="Etapa 3, EAD-01 — Implementar cursos">EAD-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A ordem e a precedência de uma trilha de teste funcionam como configuradas.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="EAD-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-03 — Entregar o catálogo do aluno"></label>
+  <details>
+    <summary><span class="task-code">EAD-03</span><span class="task-title">Entregar o catálogo do aluno</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente catálogo, matrícula, retomada, conclusão e certificados, conforme confirmado. Defina o efeito de editar um curso com alunos em andamento.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#EAD-02" title="Etapa 3 — Implementar as trilhas" aria-label="Etapa 3, EAD-02 — Implementar as trilhas">EAD-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um usuário com acesso conclui um curso de teste, e outro sem acesso não o encontra.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="uso" aria-labelledby="uso-title">
+  <header class="workstream-heading">
+    <h2 id="uso-title">Uso e acessos</h2>
+    <span class="section-count">4 tarefas</span>
+    <p>Onda 2. Histórico de acessos, report semanal e dispositivos conectados.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="USO-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-01 — Registrar eventos de acesso"></label>
+  <details>
+    <summary><span class="task-code">USO-01</span><span class="task-title">Registrar eventos de acesso</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Defina o que conta como acesso no web e no app, a diferença entre sessão e evento e a retenção. Registre os eventos com usuário, canal e horário.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">E1 · LOGIN-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um login no web e outro no app geram os eventos esperados, sem duplicar renovações de sessão.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USO-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-02 — Entregar o histórico de acessos"></label>
+  <details>
+    <summary><span class="task-code">USO-02</span><span class="task-title">Entregar o histórico de acessos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mostre resumo, mapa diário e visões Todos, Web e App para a equipe acompanhada, com seleção de período.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USO-01" title="Etapa 3 — Registrar eventos de acesso" aria-label="Etapa 3, USO-01 — Registrar eventos de acesso">USO-01</a> <a class="prev" href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">E2 · CAD-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O mapa e a lista conferem entre si no mesmo período e escopo.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USO-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-03 — Entregar o report semanal"></label>
+  <details>
+    <summary><span class="task-code">USO-03</span><span class="task-title">Entregar o report semanal</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Calcule usuários ativos, taxa de uso e percentuais diários, com perfis excluídos configuráveis. Defina dias considerados, semana de referência e denominador.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USO-02" title="Etapa 3 — Entregar o histórico de acessos" aria-label="Etapa 3, USO-02 — Entregar o histórico de acessos">USO-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Semanas com feriado, usuário desativado e sem eventos produzem o resultado aprovado.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="USO-04" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-04 — Mostrar dispositivos conectados"></label>
+  <details>
+    <summary><span class="task-code">USO-04</span><span class="task-title">Mostrar dispositivos conectados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Liste sessões ativas e último uso, com encerramento de uma sessão ou de todas as outras.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#LOGIN-05" title="Etapa 1 — Operar ativação, recuperação e revogação" aria-label="Etapa 1, LOGIN-05 — Operar ativação, recuperação e revogação">E1 · LOGIN-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Encerrar uma sessão no web interrompe o acesso daquele aparelho na requisição seguinte.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="conta" aria-labelledby="conta-title">
+  <header class="workstream-heading">
+    <h2 id="conta-title">Conta, notificações e integrações</h2>
+    <span class="section-count">4 tarefas</span>
+    <p>Acompanha as ondas. As notificações precisam existir antes das cargas históricas dos módulos que avisam usuários.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="CONTA-01" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-01 — Entregar perfil e preferências"></label>
+  <details>
+    <summary><span class="task-code">CONTA-01</span><span class="task-title">Entregar perfil e preferências</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Implemente identificação, contatos, aniversário, assinatura de e-mail, Não perturbe e preferências por módulo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">E1 · USR-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>As preferências de um usuário de teste valem no web e no app.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONTA-02" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-02 — Montar a matriz de notificações"></label>
+  <details>
+    <summary><span class="task-code">CONTA-02</span><span class="task-title">Montar a matriz de notificações</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Documente evento, canal e destinatário por módulo, incluindo push no navegador e resumo diário por e-mail. Garanta que cargas históricas nunca disparem avisos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONTA-01" title="Etapa 3 — Entregar perfil e preferências" aria-label="Etapa 3, CONTA-01 — Entregar perfil e preferências">CONTA-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada evento tem canal e destinatário aprovados. Uma carga de teste não gera nenhum envio.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONTA-03" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-03 — Enviar e-mail pelo Outlook"></label>
+  <details>
+    <summary><span class="task-code">CONTA-03</span><span class="task-title">Enviar e-mail pelo Outlook</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Confirme o fluxo efetivo de envio pelo Outlook ou Microsoft 365, a assinatura e os perfis habilitados. Implemente com consentimento, auditoria e cópia em Enviados.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONTA-01" title="Etapa 3 — Entregar perfil e preferências" aria-label="Etapa 3, CONTA-01 — Entregar perfil e preferências">CONTA-01</a> <a class="prev" href="#NEG-06" title="Etapa 2 — Homologar cada transição" aria-label="Etapa 2, NEG-06 — Homologar cada transição">E2 · NEG-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um e-mail de teste sai pela conta do usuário, fica em Enviados e aparece na auditoria.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CONTA-04" data-stage="3">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-04 — Decidir Novidades e Agentes de IA"></label>
+  <details>
+    <summary><span class="task-code">CONTA-04</span><span class="task-title">Decidir Novidades e Agentes de IA</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Verifique se há conteúdo interno em Novidades que precise ser preservado. Levante o que a seção Agentes de IA faz hoje e quem usa.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>Há uma decisão registrada para cada item: migrar, substituir ou descontinuar.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="gate" id="aceite-3" aria-labelledby="gate-3-title">
+  <h2 id="gate-3-title">Critérios de saída de cada onda da Etapa 3</h2>
+  <ul><li>O módulo foi homologado com perfis reais e acesso por unidade em web, app e API.</li><li>O módulo funciona sobre a base fictícia, que cobre os casos do legado.</li><li>Importações e cargas do módulo não disparam notificações.</li><li>Cada conector externo foi homologado com contas de teste antes de ser ativado.</li><li>A operação aprova o funcionamento do módulo antes da migração.</li></ul>
+</section>
+</div>
+<div class="stage" id="etapa-4" data-stage-block="4">
+<header class="stage-head" aria-labelledby="etapa-4-title">
+  <span class="stage-num" aria-hidden="true">4</span>
+  <div>
+    <span class="stage-kicker">Etapa 4 · <span data-stage-count="4">22 tarefas</span></span>
+    <h2 id="etapa-4-title">Migração e homologação</h2>
+    <p>Com as telas prontas, os dados reais do TeamMove entram tela por tela, na ordem das dependências, com conferência contra o legado e aceite da operação.</p>
+  </div>
+</header>
+
+<section class="workstream" id="preparo" aria-labelledby="preparo-title">
+  <header class="workstream-heading">
+    <h2 id="preparo-title">Preparação da migração</h2>
+    <span class="section-count">3 tarefas</span>
+    <p>Escopo, extrações, processo de carga e bloqueio de avisos antes de mover qualquer dado real.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="MIG-01" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-01 — Definir escopo e responsáveis"></label>
+  <details>
+    <summary><span class="task-code">MIG-01</span><span class="task-title">Definir escopo e responsáveis</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Defina a janela histórica por entidade, o responsável por cada domínio, a fonte oficial de cada módulo e a retenção de anexos, inativos e eventos de acesso.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>Janela histórica, responsáveis, fontes oficiais e retenção estão aprovados e registrados.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-02" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-02 — Preparar extrações e o processo de carga"></label>
+  <details>
+    <summary><span class="task-code">MIG-02</span><span class="task-title">Preparar extrações e o processo de carga</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Obtenha extrações completas por domínio e monte um ambiente de ensaio separado. Padronize o relatório de cada carga com origem, recorte, contagens, importados, ignorados, rejeitados e conflitos de chave.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-01" title="Etapa 4 — Definir escopo e responsáveis" aria-label="Etapa 4, MIG-01 — Definir escopo e responsáveis">MIG-01</a> <a class="prev" href="#BASE-05" title="Etapa 1 — Configurar publicação e recuperação" aria-label="Etapa 1, BASE-05 — Configurar publicação e recuperação">E1 · BASE-05</a> <a class="prev" href="#BASE-07" title="Etapa 1 — Validar o modelo com amostras anonimizadas" aria-label="Etapa 1, BASE-07 — Validar o modelo com amostras anonimizadas">E1 · BASE-07</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma carga de ensaio gera o relatório padrão e pode ser repetida sem duplicar registros.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-03" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-03 — Bloquear avisos e integrações durante a carga"></label>
+  <details>
+    <summary><span class="task-code">MIG-03</span><span class="task-title">Bloquear avisos e integrações durante a carga</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Garanta que dados históricos não disparem notificações, e-mails, push ou sincronização de agenda. Tire do fluxo de carga qualquer automação de envio ou publicação.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#CONTA-02" title="Etapa 3 — Montar a matriz de notificações" aria-label="Etapa 3, CONTA-02 — Montar a matriz de notificações">E3 · CONTA-02</a> <a class="prev" href="#CAR-06" title="Etapa 3 — Sincronizar com Outlook e Google Agenda" aria-label="Etapa 3, CAR-06 — Sincronizar com Outlook e Google Agenda">E3 · CAR-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Uma carga completa de ensaio não gera nenhum envio nem evento de calendário.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="mig-cadastros" aria-labelledby="mig-cadastros-title">
+  <header class="workstream-heading">
+    <h2 id="mig-cadastros-title">Acesso e cadastros</h2>
+    <span class="section-count">4 tarefas</span>
+    <p>Perfis, usuários e associados primeiro, porque todas as outras telas dependem deles.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="MIG-04" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-04 — Perfis e permissões"></label>
+  <details>
+    <summary><span class="task-code">MIG-04</span><span class="task-title">Perfis e permissões</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Confira os 63 perfis, as marcações da aba Permissões e as atividades permitidas com o estado do TeamMove na data da extração. Aplique as mudanças feitas no legado desde a Etapa 1.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-02" title="Etapa 4 — Preparar extrações e o processo de carga" aria-label="Etapa 4, MIG-02 — Preparar extrações e o processo de carga">MIG-02</a> <a class="prev" href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">E1 · PERF-04</a> <a class="prev" href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">E1 · ACL-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Perfis, marcações e atividades permitidas conferem com o TeamMove na data da extração.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-05" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-05 — Usuários"></label>
+  <details>
+    <summary><span class="task-code">MIG-05</span><span class="task-title">Usuários</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mapeie os campos da extração para o cadastro novo. Preserve inativos referenciados e IDs de origem e vincule perfis e responsáveis. Classifique conflitos e linhas rejeitadas e prepare o convite dos usuários para a virada.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-04" title="Etapa 4 — Perfis e permissões" aria-label="Etapa 4, MIG-04 — Perfis e permissões">MIG-04</a> <a class="prev" href="#USR-05" title="Etapa 1 — Testar os controles administrativos" aria-label="Etapa 1, USR-05 — Testar os controles administrativos">E1 · USR-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Contagens e vínculos conferem com a origem. Reexecutar a carga preserva contas e vínculos, e nenhum usuário recebe convite antes da virada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-06" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-06 — Associados e contatos"></label>
+  <details>
+    <summary><span class="task-code">MIG-06</span><span class="task-title">Associados e contatos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue a base completa de associados com ID da unidade, origem, catálogos, campos personalizados, contatos e inativos. Aplique as regras de duplicidade definidas na Etapa 2 e vincule usuários às unidades.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">E1 · UNID-04</a> <a class="prev" href="#CAD-01" title="Etapa 2 — Migrar os catálogos e campos do associado" aria-label="Etapa 2, CAD-01 — Migrar os catálogos e campos do associado">E2 · CAD-01</a> <a class="prev" href="#CAD-02" title="Etapa 2 — Tratar IDs de API duplicados" aria-label="Etapa 2, CAD-02 — Tratar IDs de API duplicados">E2 · CAD-02</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Contagens e vínculos reconciliam com a origem. A Lista de Associados e a Posição Financeira resolvem o mesmo registro nos casos conferidos.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-07" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-07 — Conferir o acesso com dados reais"></label>
+  <details>
+    <summary><span class="task-code">MIG-07</span><span class="task-title">Conferir o acesso com dados reais</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Repita os cenários principais da matriz de acesso com usuários e unidades migrados: própria unidade, outra unidade, perfil independente, revogação e acesso por ID.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#ACL-06" title="Etapa 1 — Homologar a matriz de acesso" aria-label="Etapa 1, ACL-06 — Homologar a matriz de acesso">E1 · ACL-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cada perfil de referência acessa apenas as unidades e ações previstas, como no TeamMove.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="mig-v1" aria-labelledby="mig-v1-title">
+  <header class="workstream-heading">
+    <h2 id="mig-v1-title">Telas da V1</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>Visitas, financeiro, compras, Negócios e dashboard, cada tela com carga, segunda execução e conferência com o TeamMove.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="MIG-08" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-08 — Agenda e visitas"></label>
+  <details>
+    <summary><span class="task-code">MIG-08</span><span class="task-title">Agenda e visitas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue atividades, estados, cancelamentos e reaberturas dentro da janela histórica, preservando tipos e usuários inativos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Contagens por unidade, tipo, período e estado reconciliam com a origem. A agenda de três usuários confere com o TeamMove.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-09" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-09 — Checklists e respostas"></label>
+  <details>
+    <summary><span class="task-code">MIG-09</span><span class="task-title">Checklists e respostas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue templates com suas versões, respostas e aprovações, mantendo em cada resposta a versão do questionário usada.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-08" title="Etapa 4 — Agenda e visitas" aria-label="Etapa 4, MIG-08 — Agenda e visitas">MIG-08</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A exportação de respostas do TeamMove e a da SpaceMaster coincidem para a mesma amostra.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-10" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-10 — Posição financeira e títulos"></label>
+  <details>
+    <summary><span class="task-code">MIG-10</span><span class="task-title">Posição financeira e títulos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Faça a carga inicial pela importação da Etapa 2 e concilie quantidade e valores por unidade e situação na mesma data de referência.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#FIN-06" title="Etapa 2 — Validar a posição com casos de teste" aria-label="Etapa 2, FIN-06 — Validar a posição com casos de teste">E2 · FIN-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O financeiro assina a conciliação. Cada divergência tem causa e decisão registradas.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-11" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-11 — Compras"></label>
+  <details>
+    <summary><span class="task-code">MIG-11</span><span class="task-title">Compras</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Faça a carga inicial de compras e, se houver, de pedidos e aprovações em andamento. Confronte origem, unidade, status, data e valores em três recortes.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#COMP-05" title="Etapa 2 — Homologar o fluxo de Compras" aria-label="Etapa 2, COMP-05 — Homologar o fluxo de Compras">E2 · COMP-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os três recortes conferem com a origem, e o responsável por Compras aprova a tela.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-12" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-12 — Negócios"></label>
+  <details>
+    <summary><span class="task-code">MIG-12</span><span class="task-title">Negócios</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue os negócios em andamento na etapa atual e o histórico que a operação decidir preservar, com seus vínculos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#NEG-06" title="Etapa 2 — Homologar cada transição" aria-label="Etapa 2, NEG-06 — Homologar cada transição">E2 · NEG-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os negócios em andamento aparecem na etapa correta, e os casos conferidos têm o mesmo histórico do legado.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-13" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-13 — Dashboard inicial"></label>
+  <details>
+    <summary><span class="task-code">MIG-13</span><span class="task-title">Dashboard inicial</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Compare cada card com o TeamMove ou com a referência oficial em três recortes: um período, uma unidade e um recorte filtrado. Separe divergência de dado de divergência de regra.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-08" title="Etapa 4 — Agenda e visitas" aria-label="Etapa 4, MIG-08 — Agenda e visitas">MIG-08</a> <a href="#MIG-10" title="Etapa 4 — Posição financeira e títulos" aria-label="Etapa 4, MIG-10 — Posição financeira e títulos">MIG-10</a> <a href="#MIG-11" title="Etapa 4 — Compras" aria-label="Etapa 4, MIG-11 — Compras">MIG-11</a> <a class="prev" href="#DASH-05" title="Etapa 2 — Validar os cálculos com casos de teste" aria-label="Etapa 2, DASH-05 — Validar os cálculos com casos de teste">E2 · DASH-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Os três recortes conferem para cada card, ou a divergência tem causa e decisão do dono registradas.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="mig-modulos" aria-labelledby="mig-modulos-title">
+  <header class="workstream-heading">
+    <h2 id="mig-modulos-title">Demais módulos</h2>
+    <span class="section-count">6 tarefas</span>
+    <p>As telas da Etapa 3, na mesma ordem das ondas.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="MIG-14" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-14 — Chamados e TI"></label>
+  <details>
+    <summary><span class="task-code">MIG-14</span><span class="task-title">Chamados e TI</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue as configurações antes dos tickets. Depois carregue tickets, mensagens, anexos conforme a retenção, avaliações, prazos e a posição no Kanban.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-03" title="Etapa 4 — Bloquear avisos e integrações durante a carga" aria-label="Etapa 4, MIG-03 — Bloquear avisos e integrações durante a carga">MIG-03</a> <a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#CHA-06" title="Etapa 3 — Entregar a dashboard de Chamados" aria-label="Etapa 3, CHA-06 — Entregar a dashboard de Chamados">E3 · CHA-06</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Contagens por status, categoria e unidade reconciliam, e a dashboard de Chamados confere com o TeamMove nos mesmos filtros.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-15" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-15 — Carteira e campo"></label>
+  <details>
+    <summary><span class="task-code">MIG-15</span><span class="task-title">Carteira e campo</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue clusters e vigências, jornadas e campanhas de atividade com seus períodos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-08" title="Etapa 4 — Agenda e visitas" aria-label="Etapa 4, MIG-08 — Agenda e visitas">MIG-08</a> <a class="prev" href="#CAR-03" title="Etapa 3 — Entregar a Gestão da Agenda" aria-label="Etapa 3, CAR-03 — Entregar a Gestão da Agenda">E3 · CAR-03</a> <a class="prev" href="#CAR-05" title="Etapa 3 — Implementar Campanhas de Atividade" aria-label="Etapa 3, CAR-05 — Implementar Campanhas de Atividade">E3 · CAR-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A situação das unidades no cluster e o aproveitamento de três usuários conferem com o TeamMove no mesmo mês.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-16" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-16 — Campanhas de vendas"></label>
+  <details>
+    <summary><span class="task-code">MIG-16</span><span class="task-title">Campanhas de vendas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue tipos, agrupadores, campanhas, metas e resultados históricos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-04" title="Etapa 4 — Perfis e permissões" aria-label="Etapa 4, MIG-04 — Perfis e permissões">MIG-04</a> <a class="prev" href="#VEN-04" title="Etapa 3 — Entregar os resultados" aria-label="Etapa 3, VEN-04 — Entregar os resultados">E3 · VEN-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O resultado de uma campanha encerrada confere com o TeamMove no mesmo período.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-17" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-17 — Conteúdos e comunicados"></label>
+  <details>
+    <summary><span class="task-code">MIG-17</span><span class="task-title">Conteúdos e comunicados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue pastas antes dos arquivos, preserve ou redirecione links antigos e carregue listas de produtos, listas de transmissão, grupos, comunicados e os eventos de audiência que permanecem.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-03" title="Etapa 4 — Bloquear avisos e integrações durante a carga" aria-label="Etapa 4, MIG-03 — Bloquear avisos e integrações durante a carga">MIG-03</a> <a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#CONT-05" title="Etapa 3 — Entregar a dashboard de audiência" aria-label="Etapa 3, CONT-05 — Entregar a dashboard de audiência">E3 · CONT-05</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Permissões por pasta e o feed conferem com o TeamMove, e a carga não gera avisos nem eventos de leitura.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-18" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-18 — EAD"></label>
+  <details>
+    <summary><span class="task-code">MIG-18</span><span class="task-title">EAD</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue cursos, trilhas, matrículas, progresso e conclusões sem gerar eventos novos.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#EAD-03" title="Etapa 3 — Entregar o catálogo do aluno" aria-label="Etapa 3, EAD-03 — Entregar o catálogo do aluno">E3 · EAD-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O progresso de uma amostra de alunos confere com o TeamMove.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-19" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-19 — Acessos, uso e conta"></label>
+  <details>
+    <summary><span class="task-code">MIG-19</span><span class="task-title">Acessos, uso e conta</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Carregue o histórico de acessos conforme a retenção decidida, os perfis excluídos do report semanal e as preferências dos usuários.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#USO-03" title="Etapa 3 — Entregar o report semanal" aria-label="Etapa 3, USO-03 — Entregar o report semanal">E3 · USO-03</a> <a class="prev" href="#CONTA-01" title="Etapa 3 — Entregar perfil e preferências" aria-label="Etapa 3, CONTA-01 — Entregar perfil e preferências">E3 · CONTA-01</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O report de uma semana migrada confere com o TeamMove, e as preferências de uma amostra de usuários conferem.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="workstream" id="virada" aria-labelledby="virada-title">
+  <header class="workstream-heading">
+    <h2 id="virada-title">Ensaio geral e virada</h2>
+    <span class="section-count">3 tarefas</span>
+    <p>Migração completa ensaiada, plano de corte e retorno e a entrada em operação.</p>
+  </header>
+  <div class="task-list">
+<article class="task" id="MIG-20" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-20 — Fazer o ensaio geral"></label>
+  <details>
+    <summary><span class="task-code">MIG-20</span><span class="task-title">Fazer o ensaio geral</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Execute a migração completa na ordem das telas, duas vezes, em ambiente de ensaio. Meça o tempo total e publique o relatório consolidado.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-07" title="Etapa 4 — Conferir o acesso com dados reais" aria-label="Etapa 4, MIG-07 — Conferir o acesso com dados reais">MIG-07</a> <a href="#MIG-09" title="Etapa 4 — Checklists e respostas" aria-label="Etapa 4, MIG-09 — Checklists e respostas">MIG-09</a> <a href="#MIG-12" title="Etapa 4 — Negócios" aria-label="Etapa 4, MIG-12 — Negócios">MIG-12</a> <a href="#MIG-13" title="Etapa 4 — Dashboard inicial" aria-label="Etapa 4, MIG-13 — Dashboard inicial">MIG-13</a> <a href="#MIG-14" title="Etapa 4 — Chamados e TI" aria-label="Etapa 4, MIG-14 — Chamados e TI">MIG-14</a> <a href="#MIG-15" title="Etapa 4 — Carteira e campo" aria-label="Etapa 4, MIG-15 — Carteira e campo">MIG-15</a> <a href="#MIG-16" title="Etapa 4 — Campanhas de vendas" aria-label="Etapa 4, MIG-16 — Campanhas de vendas">MIG-16</a> <a href="#MIG-17" title="Etapa 4 — Conteúdos e comunicados" aria-label="Etapa 4, MIG-17 — Conteúdos e comunicados">MIG-17</a> <a href="#MIG-18" title="Etapa 4 — EAD" aria-label="Etapa 4, MIG-18 — EAD">MIG-18</a> <a href="#MIG-19" title="Etapa 4 — Acessos, uso e conta" aria-label="Etapa 4, MIG-19 — Acessos, uso e conta">MIG-19</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A segunda execução não altera contagens, vínculos nem somas, e o tempo total cabe na janela de corte.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-21" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-21 — Planejar o corte e o retorno"></label>
+  <details>
+    <summary><span class="task-code">MIG-21</span><span class="task-title">Planejar o corte e o retorno</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Defina o ponto de corte, a carga complementar, o critério de retorno, quem decide e como reconciliar lançamentos feitos após o corte. Impeça que duas origens gravem o mesmo fluxo ao mesmo tempo.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-20" title="Etapa 4 — Fazer o ensaio geral" aria-label="Etapa 4, MIG-20 — Fazer o ensaio geral">MIG-20</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O plano, incluindo o retorno, foi ensaiado em homologação, e a restauração do banco foi verificada.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="MIG-22" data-stage="4">
+  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-22 — Virar e acompanhar"></label>
+  <details>
+    <summary><span class="task-code">MIG-22</span><span class="task-title">Virar e acompanhar</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Aplique a carga final, envie os convites e libere os usuários. Acompanhe diariamente acessos, visitas, importações e divergências financeiras até a estabilização.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-21" title="Etapa 4 — Planejar o corte e o retorno" aria-label="Etapa 4, MIG-21 — Planejar o corte e o retorno">MIG-21</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A operação usa a SpaceMaster sem divergência aberta de severidade alta e aprova o encerramento do TeamMove.</dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+  </div>
+</section>
+<section class="gate" id="aceite-4" aria-labelledby="gate-4-title">
+  <h2 id="gate-4-title">Critérios de saída da Etapa 4</h2>
+  <ul><li>Cada tela migrada reconcilia com o TeamMove em contagens, vínculos e valores.</li><li>As cargas foram reaplicadas sem duplicar registros e sem disparar avisos.</li><li>Cada divergência tem causa e decisão registradas pelo responsável do domínio.</li><li>O corte e o retorno foram ensaiados, e a restauração do banco foi testada.</li><li>A operação aprova a virada e o encerramento do TeamMove.</li></ul>
+</section>
+</div>
+      </div>
+    </div>
+  </main>
+  <script>
+(() => {
+  "use strict";
+  const key = "spacemaster.roadmap.concluidas.v2";
+  const legacy = [];
+  const tasks = [...document.querySelectorAll(".task")];
+  const sections = [...document.querySelectorAll(".workstream")];
+  const stages = [...document.querySelectorAll("[data-stage-block]")];
+  const links = [...document.querySelectorAll("[data-section-link]")];
+  const track = document.querySelector("#progress");
+  const progressText = document.querySelector("#progress-text");
+  const storageNote = document.querySelector("#storage-note");
+  const search = document.querySelector("#task-search");
+  const statusButtons = [...document.querySelectorAll("[data-filter]")];
+  const stageButtons = [...document.querySelectorAll("[data-stage-filter]")];
+  const empty = document.querySelector("#no-results");
+  const status = document.querySelector("#results-status");
+  const normalize = text => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const searchIndex = new Map(tasks.map(task => [task.id, normalize(task.textContent)]));
+
+  let complete = new Set();
+  let activeFilter = "all";
+  let activeStage = "all";
+
+  const save = () => {
+    try { localStorage.setItem(key, JSON.stringify([...complete])); }
+    catch { storageNote.textContent = "O navegador não permite salvar o progresso neste momento."; }
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+    if (Array.isArray(saved)) complete = new Set(saved.filter(id => searchIndex.has(id)));
+    else for (const old of legacy) {
+      const list = JSON.parse(localStorage.getItem(old) ?? "[]");
+      if (Array.isArray(list)) for (const id of list) if (searchIndex.has(id)) complete.add(id);
+    }
+    save();
+  } catch {
+    storageNote.textContent = "O navegador não permite salvar o progresso neste momento.";
+  }
+
+  const plural = n => n === 1 ? "1 tarefa" : n + " tarefas";
+
+  const refresh = () => {
+    const query = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const task of tasks) {
+      const done = complete.has(task.id);
+      const text = searchIndex.get(task.id);
+      const okText = query.every(term => text.includes(term));
+      const okStatus = activeFilter === "all" || (activeFilter === "done" ? done : !done);
+      const okStage = activeStage === "all" || task.dataset.stage === activeStage;
+      task.hidden = !(okText && okStatus && okStage);
+      task.classList.toggle("is-complete", done);
+      task.querySelector("input").checked = done;
+      if (!task.hidden) visible++;
+    }
+    for (const section of sections) {
+      const shown = [...section.querySelectorAll(".task")].filter(t => !t.hidden).length;
+      section.hidden = shown === 0;
+      section.querySelector(".section-count").textContent = plural(shown);
+    }
+    for (const stage of stages) {
+      const n = stage.dataset.stageBlock;
+      const list = tasks.filter(t => t.dataset.stage === n);
+      const shown = list.filter(t => !t.hidden).length;
+      const done = list.filter(t => complete.has(t.id)).length;
+      stage.hidden = shown === 0;
+      stage.querySelector("[data-stage-count]").textContent = shown === list.length ? plural(list.length) : shown + " de " + list.length + " tarefas";
+      document.querySelector('[data-stage-progress="' + n + '"]').textContent = done + " / " + list.length;
+    }
+    for (const b of statusButtons) b.setAttribute("aria-pressed", String(b.dataset.filter === activeFilter));
+    for (const b of stageButtons) b.setAttribute("aria-pressed", String(b.dataset.stageFilter === activeStage));
+    track.value = complete.size;
+    progressText.textContent = complete.size + " / " + tasks.length;
+    empty.hidden = visible !== 0;
+    status.textContent = visible + " de " + tasks.length + " tarefas visíveis. " + complete.size + " concluídas.";
+  };
+
+  for (const task of tasks) {
+    const control = task.querySelector("input");
+    task.querySelector(".task-check").hidden = false;
+    control.addEventListener("change", () => {
+      if (control.checked) complete.add(task.id); else complete.delete(task.id);
+      save();
+      refresh();
+      if (task.hidden) document.querySelector('[data-filter="' + activeFilter + '"]').focus();
+    });
+  }
+  for (const b of statusButtons) b.addEventListener("click", () => { activeFilter = b.dataset.filter; refresh(); });
+  for (const b of stageButtons) b.addEventListener("click", () => { activeStage = b.dataset.stageFilter; refresh(); });
+  search.addEventListener("input", refresh);
+
+  const reveal = hash => {
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const block = target.closest("[data-stage-block]");
+    const hiddenUp = el => { for (let p = el; p; p = p.parentElement) if (p.hidden) return true; return false; };
+    if (hiddenUp(target)) {
+      search.value = "";
+      activeFilter = "all";
+      if (block && activeStage !== "all" && activeStage !== block.dataset.stageBlock) activeStage = "all";
+      refresh();
+      if (hiddenUp(target)) { activeStage = "all"; refresh(); }
+    }
+    if (target.classList.contains("task")) target.querySelector("details").open = true;
+    const group = target.closest(".workstream");
+    for (const link of links) {
+      if (group && link.dataset.sectionLink === group.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) reveal(anchor.hash);
+  });
+  window.addEventListener("hashchange", () => reveal(location.hash));
+
+  let closedForPrint = [];
+  window.addEventListener("beforeprint", () => {
+    closedForPrint = [...document.querySelectorAll("details:not([open])")];
+    for (const d of closedForPrint) d.open = true;
+  });
+  window.addEventListener("afterprint", () => {
+    for (const d of closedForPrint) d.open = false;
+    closedForPrint = [];
+  });
+
+  document.querySelector(".toolbar").hidden = false;
+  document.querySelector(".progress-card").hidden = false;
+  refresh();
+  if (location.hash) reveal(location.hash);
+})();
+</script>
+</body>
+</html>
