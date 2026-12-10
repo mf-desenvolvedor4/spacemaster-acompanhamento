@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Roadmap da SpaceMaster em quatro etapas, com tarefas, dependências e critérios de aceite.">
+  <meta name="description" content="Roadmap da SpaceMaster e dados para a migração do TeamMove.">
   <title>Roadmap da SpaceMaster — Etapas 1 a 4</title>
   <meta name="claude:search" content="Roadmap da SpaceMaster em uma página, dividido em quatro etapas: fundação do sistema, módulos da V1, expansão por domínio e migração e homologação. Cada tarefa tem descrição, dependências e critério de aceite, com busca, filtros por etapa e por situação e marcação de concluídas com progresso por etapa. Funciona como um checklist de projeto ou backlog.">
   <style>
@@ -248,6 +248,81 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   .stage[hidden], .gate[hidden] { display: block !important; }
   .stage-num { color: black; background: white; border: 1px solid #000; }
 }
+
+.api-overview {
+  margin: 0 0 30px;
+  padding: clamp(16px, 3vw, 25px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 20px;
+}
+.api-overview h2 { margin: 0 0 6px; font-size: 27px; line-height: 1.15; letter-spacing: -.035em; }
+.api-overview > p { margin: 8px 0; }
+.api-overview p, .data-panel { font-size: 14px; }
+.api-overview details { margin-top: 14px; border-top: 1px solid var(--line); }
+.api-overview summary { padding: 10px 0 2px; cursor: pointer; font-weight: 670; }
+.api-overview ul { margin: 8px 0 0; padding-left: 20px; color: var(--secondary); }
+.api-overview li + li { margin-top: 6px; }
+.data-jumps { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 13px; font-size: 13px; font-weight: 620; }
+.data-panel { margin: 0 0 12px; background: #f8f8f8; border: 1px solid #cecece; border-radius: 9px; scroll-margin-top: 20px; }
+.data-panel:target { outline: 2px solid #535353; outline-offset: 3px; }
+.data-panel summary { padding: 11px 13px; cursor: pointer; font-weight: 700; }
+.data-status { display: inline-block; margin-inline-start: 10px; font-size: 12px; font-weight: 560; color: var(--secondary); }
+.data-panel[open] summary { background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.data-content { padding: 14px; overflow-wrap: anywhere; }
+.data-content > p { margin: 0; color: var(--secondary); }
+.data-content h3 { margin: 15px 0 5px; font-size: 14px; line-height: 1.35; }
+.data-content h3:first-child { margin-top: 0; }
+.data-content dl { margin: 0; }
+.data-content dl > div { padding: 7px 0; }
+.data-content dl > div + div { border-top: 1px solid var(--line); }
+.data-content dt { font-weight: 680; }
+.data-content dd { margin: 2px 0 0; color: var(--secondary); }
+.data-content code { font: 650 12px/1.5 ui-monospace, Consolas, monospace; }
+@media (max-width: 480px) {
+  .data-status { display: block; margin-inline-start: 15px; }
+}
+@media print {
+  .api-overview, .data-panel { background: white; }
+  .data-content dl > div { break-inside: avoid; }
+  .data-content h3 { break-after: avoid; }
+}
+
+.postman-overview {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.postman-overview h3 { margin: 0 0 8px; font-size: 18px; }
+.postman-overview p { margin: 8px 0 0; color: var(--secondary); }
+.postman-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.postman-metrics > div { padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--background); }
+.postman-metrics dt { color: var(--secondary); font-size: 12px; line-height: 1.35; }
+.postman-metrics dd { margin: 2px 0 0; font-size: 22px; font-weight: 710; line-height: 1.1; }
+.postman-result {
+  display: inline-block;
+  margin-inline-start: 7px;
+  padding: 1px 6px;
+  border: 1px solid #c5c5c5;
+  border-radius: 4px;
+  background: white;
+  color: #333;
+  font-size: 11px;
+  font-weight: 650;
+}
+.postman-result[data-result="ok"] { background: #e9e9e9; }
+.postman-result[data-result="error"] { border-color: #4c4c4c; }
+.postman-note { padding-left: 11px; border-left: 2px solid #b7b7b7; }
+@media print {
+  .postman-overview { break-inside: avoid; }
+}
   </style>
 </head>
 <body id="inicio">
@@ -267,6 +342,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
           <p class="hero-intro">Telas construídas sobre dados fictícios nas Etapas 1 a 3. Os dados reais do TeamMove entram na Etapa 4, tela por tela.</p>
           <div class="hero-links">
             <a class="primary-link" href="#tarefas">Ver 123 tarefas <span aria-hidden="true">↓</span></a>
+            <a class="secondary-link" href="#api-dados">API e dados da migração</a>
             <a class="secondary-link" href="#aceite-2">Critérios de saída da V1</a>
           </div>
         </div>
@@ -291,6 +367,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         </div>
         <nav class="section-nav" aria-labelledby="workstreams-title">
           <h2 id="workstreams-title">Frentes de trabalho</h2>
+          <a href="#api-dados">API e dados da migração</a>
           <h3 class="nav-stage"><a href="#etapa-1">Etapa 1 · Fundação do sistema</a></h3>
 <a href="#base" data-section-link="base">Base do sistema <span aria-label="8 tarefas">8</span></a>
 <a href="#login" data-section-link="login">Login e sessões <span aria-label="6 tarefas">6</span></a>
@@ -350,6 +427,45 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
           Tente outro termo ou selecione “Todas as etapas” e “Todas”.
         </div>
         <noscript><p>As tarefas continuam disponíveis. A busca, os filtros e as marcações precisam de JavaScript.</p></noscript>
+
+        <section class="api-overview" id="api-dados" aria-labelledby="api-dados-title">
+          <h2 id="api-dados-title">API do TeamMove e dados da migração</h2>
+          <p>As Etapas 1 a 3 usam os modelos propostos abaixo para construir as telas com dados fictícios. Na Etapa 4, cada carga usa as rotas de leitura documentadas e as exportações complementares validadas por módulo. Abra <strong>API e estrutura de dados</strong> no início de cada frente.</p>
+          <p><a href="https://api.teammove.app/docs/">Documentação oficial do TeamMove</a> · <a href="https://api.teammove.app/docs/swagger-ui-init.js">Contrato OpenAPI publicado</a></p>
+          <div class="data-jumps" aria-label="Atalhos de dados">
+            <a href="#dados-unidades">Associados</a>
+            <a href="#dados-visitas">Visitas</a>
+            <a href="#dados-inadimplencia">Inadimplência</a>
+            <a href="#dados-compras">Compras</a>
+            <a href="#dados-dashboard">Dashboard</a>
+            <a href="#dados-negocios">Negócios</a>
+            <a href="#dados-preparo">Preparação da carga</a>
+            <a href="#postman-v1">Resultados no Postman</a>
+          </div>
+          <details>
+            <summary>Como usar os contratos na migração</summary>
+            <ul>
+              <li><strong>Campos.</strong> Os trechos em “Leitura no TeamMove” vêm do Swagger. A seção “Modelo proposto na SpaceMaster” descreve os contratos do destino. Onde o Swagger só descreve a operação, confirmar chaves, tipos, nulabilidade e cobertura em amostra autorizada.</li>
+              <li><strong>Acesso.</strong> Confirmar com o TeamMove a base de produção, a credencial e o escopo do tenant. O servidor da especificação é de desenvolvimento. As rotas documentam autenticação de forma desigual, incluindo cabeçalhos <code>key</code> e <code>token</code> em algumas consultas. Executar o adaptador no servidor, com segredos fora do HTML e dos clientes.</li>
+              <li><strong>Cobertura.</strong> Conferir permissões, ativos e inativos, filtros e janela histórica. Implementar a paginação indicada em cada rota e registrar a contagem distinta por ID. Pedir ao responsável uma exportação autorizada para relacionamentos, campos e períodos não cobertos.</li>
+              <li><strong>Carga.</strong> Preservar a chave de origem, converter os tipos sem perder precisão e registrar divergências. Usar o identificador legado por entidade e organização para repetir a carga com segurança. Aplicar as conferências detalhadas na Etapa 4.</li>
+            </ul>
+          </details>
+
+          <section class="postman-overview" id="postman-v1" aria-labelledby="postman-v1-title">
+            <h3 id="postman-v1-title">Resultados no Postman</h3>
+            <dl class="postman-metrics">
+              <div><dt>GETs documentados</dt><dd>155</dd></div>
+              <div><dt>GETs com resposta HTTP</dt><dd>119</dd></div>
+              <div><dt>HTTP 200 no formato esperado</dt><dd>90</dd></div>
+              <div><dt>HTTP 200 com formato divergente</dt><dd>1</dd></div>
+              <div><dt>Respostas HTTP 4xx ou 5xx</dt><dd>28</dd></div>
+            </dl>
+            <p>Os totais cobrem toda a API documentada. Entre as rotas sem execução, 21 precisavam de IDs ou filtros válidos e 15 ficaram fora da consulta de leitura. O reteste usou uma unidade obtida pela API. Os resultados refletem o perfil, os filtros e as amostras usados no Postman.</p>
+            <p>Na V1, cada rota exibe o retorno observado. Um <strong>200 com lista vazia</strong> confirma a resposta no recorte, com a cobertura dos dados ainda pendente. As pendências de cada frente alimentam a <a href="#dados-mig-v1">homologação da carga</a>.</p>
+            <p><strong>Rodada complementar das telas V1.</strong> A coleção TeamMove - Consultas das telas V1 reuniu 24 consultas. Vinte retornaram HTTP 200 no Postman, considerando a renovação da sessão, e quatro dependeram de um contato ou de IDs de funil e oportunidade que a amostra não forneceu. A lista de associados, os títulos em aberto e os checklists tiveram dados de amostra. A tela de Compras e o quadro de Negócios ainda precisam de homologação com o perfil da operação.</p>
+          </section>
+        </section>
 <div class="stage" id="etapa-1" data-stage-block="1">
 <header class="stage-head" aria-labelledby="etapa-1-title">
   <span class="stage-num" aria-hidden="true">1</span>
@@ -366,6 +482,42 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">8 tarefas</span>
     <p>Repositório, ambientes, banco, contrato da API e a base fictícia sobre a qual todas as telas são construídas.</p>
   </header>
+<details class="data-panel" id="dados-base">
+  <summary>API e estrutura de dados <span class="data-status">Desenvolvimento interno</span></summary>
+  <div class="data-content">
+    <p>O web e o app usam os contratos da SpaceMaster. O Swagger do TeamMove serve de referência para amostras fictícias na Etapa 1 e para montar o adaptador de leitura da Etapa 4.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/nomenclatures</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Lista {tela, nomenclatura, plural?, artigo?}. Pode ajudar a conferir os rótulos adotados pelo tenant.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/logo</code><span class="postman-result" data-result="ok">HTTP 200 · resposta JSON</span></dt>
+        <dd>Consulta do logo único. A resposta precisa ser conferida em amostra autorizada, caso a marca entre na carga.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Organização e origem</dt>
+        <dd>Organizacao(id, codigo, nome); CorrespondenciaLegado(organizacaoId, origem, entidade, idOrigem, idInterno). Identificador externo em texto para preservar zeros à esquerda e tipos mistos.</dd>
+      </div>
+      <div>
+        <dt>Contratos e auditoria</dt>
+        <dd>Pagina(items[], total?, proximaPagina?); Erro(codigo, mensagem, campos?); EventoAuditoria(id, atorId?, entidade, entidadeId, acao, ocorridoEm, loteId?). Valores financeiros em decimal de precisão fixa, datas civis separadas de instantes com fuso.</dd>
+      </div>
+      <div>
+        <dt>Arquivos e identidade visual</dt>
+        <dd>Arquivo(id, chaveInterna, nomeOriginal, tipoMime, tamanhoBytes, checksum). Marca e nomes de tela podem servir de referência para reproduzir rótulos e configuração.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">Nomenclaturas e logo responderam. Usar esse resultado para conferir identidade visual e rótulos do ambiente. As tabelas e eventos internos da SpaceMaster seguem os contratos do destino.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Criar base fictícia com dois escopos, CNPJ repetido, unidade inativa, usuário sem acesso e registros dependentes. Validar que a mesma identidade de origem resulta no mesmo ID interno.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="BASE-01" data-stage="1">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-01 — Criar a estrutura do projeto"></label>
@@ -479,6 +631,34 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>Acesso comum para web e mobile, com identidade estável, recuperação e revogação.</p>
   </header>
+<details class="data-panel" id="dados-login">
+  <summary>API e estrutura de dados <span class="data-status">Acesso próprio</span></summary>
+  <div class="data-content">
+    <p>As contas da origem serão vinculadas à identidade interna. A operação de consulta abaixo descreve informações de login e não define o fluxo de autenticação da SpaceMaster.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/user-login</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Consulta informações de login. O Swagger não especifica o corpo de resposta nem um fluxo de autenticação utilizável para o novo sistema.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Entrada e ativação</dt>
+        <dd>Identidade(usuarioId, provedor, subject, status, ativadoEm?). O web e o app recebem o usuário autenticado, seus escopos e as ações permitidas.</dd>
+      </div>
+      <div>
+        <dt>Sessões e recuperação</dt>
+        <dd>Sessao(id, usuarioId, canal, criadaEm, expiraEm, revogadaEm?); ConviteOuRecuperacao(usuarioId, finalidade, expiraEm, usadoEm?). Segredos e sessões emitidos no destino.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">O POST /rest/login/v2 do cliente web passou nos testes do Postman. A consulta autenticada GET /api/users retornou dados. Validar a credencial de integração, o escopo por ambiente e o tratamento de expiração antes da carga. As contas da SpaceMaster usam o provedor de identidade escolhido para o sistema interno.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Migrar somente a identidade administrativa e vínculos. Validar ativação ou vínculo no provedor escolhido, revogação e isolamento por unidade. Senhas, tokens e sessões da origem ficam fora da carga.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="LOGIN-01" data-stage="1">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-01 — Definir o provedor de identidade"></label>
@@ -566,6 +746,42 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>Cadastro administrativo, ciclo de vida e correspondência com as identidades do legado.</p>
   </header>
+<details class="data-panel" id="dados-usuarios">
+  <summary>API e estrutura de dados <span class="data-status">Leitura documentada · escopo por hierarquia</span></summary>
+  <div class="data-content">
+    <p>A lista retorna os usuários visíveis ao usuário informado. A cobertura dos perfis, responsáveis e unidades precisa ser comprovada com uma conta de migração autorizada.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/users</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Obrigatório loggedUserId. Retorna {message, total, data[]}; data traz cd_usuario, nm_usuario, email, id_admin, avatar_url, id_api, id_perfil, tipo, cargo e vendedor. Paginação não especificada.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/user/hierarchy</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Consulta hierarquia. Campos e cobertura do retorno não especificados.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/perfil/{cdUsuario}</code><span class="postman-result" data-result="ok">HTTP 200 · resposta JSON</span></dt>
+        <dd>Recebe o código do usuário. Retorna cdUsuario, nome, email, novidades e avatar. Complementa a ficha, sem representar a matriz de permissões.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Lista e ficha</dt>
+        <dd>Usuario(id, idOrigem, nome, email, avatarArquivoId?, codigoExterno?, cargo?, tipo?, vendedor?, status). Perfil e responsável são relações. O estado ativo/inativo precisa de amostra ou fonte complementar.</dd>
+      </div>
+      <div>
+        <dt>Escopos</dt>
+        <dd>UsuarioUnidade(usuarioId, unidadeId); UsuarioPerfil(usuarioId, perfilId); HierarquiaUsuario(usuarioId, responsavelId). A cardinalidade de perfil e o significado de id_admin dependem de validação.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">Lista, hierarquia e ficha responderam com JSON no perfil testado. Comparar com a administração do TeamMove para medir a cobertura de usuários ativos e inativos e conferir vínculos com perfis, responsáveis e unidades. Validar se o total da lista corresponde ao escopo autorizado para migração.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Mapear cd_usuario → idOrigem e id_perfil → referência ao perfil legado. Conciliar responsáveis, contas desativadas, escopos por unidade e múltiplos usuários com o mesmo e-mail antes de ativar as contas.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="USR-01" data-stage="1">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-01 — Modelar usuário e identificadores"></label>
@@ -640,6 +856,37 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>Catálogo e hierarquia dos perfis já cadastrados no TeamMove.</p>
   </header>
+<details class="data-panel" id="dados-perfis">
+  <summary>API e estrutura de dados <span class="data-status">Leitura documentada · amostra necessária</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/profile</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Lista perfis. O Swagger não detalha os campos da resposta.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/profile/register</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Aceita profileId. A descrição indica tipos de atividade, permissões e os dados do perfil quando o ID é informado. Sem esquema de resposta.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Cadastro e lista</dt>
+        <dd>Perfil(id, idOrigem, nome, ativo, perfilPaiId?); RegraVisibilidade(perfilId, recurso, escopo, efeito). Hierarquia e estado entram quando confirmados no cadastro.</dd>
+      </div>
+      <div>
+        <dt>Edição</dt>
+        <dd>Ficha com nome, vínculos, visibilidades e permissões do perfil. O catálogo e os escopos ficam separados das contas.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">As consultas do catálogo e de configuração responderam. Comparar os perfis da operação e obter uma amostra por perfil com dados de hierarquia, regras de visibilidade, restrições e estado.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Confrontar a lista da origem com os 63 perfis de referência do roadmap. Identificar perfis adicionais, ausentes ou renomeados e confrontar seus vínculos e visibilidades.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="PERF-01" data-stage="1">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-01 — Modelar o catálogo e a hierarquia"></label>
@@ -714,6 +961,44 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>Permissão por ação e por unidade, aplicada na API e refletida nas interfaces.</p>
   </header>
+<details class="data-panel" id="dados-permissoes">
+  <summary>API e estrutura de dados <span class="data-status">Leitura parcial · matriz complementar</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/profile/register</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Com profileId, consultar os tipos de atividade e as permissões descritos no Swagger. Confirmar em amostra quais marcações e restrições a rota realmente expõe.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/activitiesKinds</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Usa o cabeçalho key e loggedUser. Aceita goalsAllowed, limit e offset. O esquema de resposta e a cobertura do catálogo completo não estão descritos.</dd>
+      </div>
+    </dl>
+    <h3>Consultas identificadas nas telas ou no cliente web</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/user/{userId}/permissions</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd><strong>Rede e código do cliente web.</strong> Consulta as permissões efetivas de um usuário. O objeto retornado inclui permissoes. O teste usou o usuário autenticado.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Matriz geral</dt>
+        <dd>Permissao(id, chave, modulo, acao, permissaoPaiId?); PerfilPermissao(perfilId, permissaoId, marcado); RestricaoPerfil(perfilId, recurso, escopo, condicao, efeito). Preservar as marcações dos níveis de menu e de ação.</dd>
+      </div>
+      <div>
+        <dt>Matriz por atividade</dt>
+        <dd>PerfilTipoAtividade(perfilId, tipoAtividadeId, visualizar, inserir). O servidor resolve permissão efetiva usando ação, perfil, hierarquia e unidade, e a UI consome o resultado.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">A leitura das permissões efetivas respondeu com o perfil usado no teste. Conciliar a matriz por perfil, regras de visibilidade, autorizações por tipo de atividade e vínculos de usuários e unidades antes de migrar o controle de acesso.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Cruzar as marcações com o inventário, incluindo os 137 itens gerais e a matriz Visualizar/Inserir para 46 tipos de atividade. Pedir exportação das restrições e vínculos faltantes. Testar filho marcado com pai desmarcado e bloqueio entre unidades.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="ACL-01" data-stage="1">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-01 — Transformar as permissões atuais em uma matriz"></label>
@@ -801,6 +1086,81 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>No TeamMove, Lista de Associados e Posição Financeira abrem a mesma ficha pelo ID da unidade. Na V1, um único cadastro de associados servirá de referência para visitas, compras, títulos e controle de acesso.</p>
   </header>
+<details class="data-panel" id="dados-unidades">
+  <summary>API e estrutura de dados <span class="data-status">Listagem e ficha confirmadas · contatos a homologar</span></summary>
+  <div class="data-content">
+    <p>O TeamMove expõe a ficha como empresa na API. Na navegação inspecionada, Lista de Associados e Posição Financeira abriam a mesma ficha da unidade. Na SpaceMaster, um cadastro abastece ambas as telas.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/companiesWithClusterStatus</code><span class="postman-result" data-result="error">HTTP 500</span></dt>
+        <dd>Lista paginada no escopo de loggedUser, com cabeçalho key, limit/offset, busca e filtros de cluster, grupo e tipo. O Swagger não tipa o corpo da listagem.</dd>
+      </div>
+      <div>
+        <dt><code>GET /integration/companies</code><span class="postman-result" data-result="error">HTTP 400</span></dt>
+        <dd>Lista empresas. O contrato não informa os campos, a paginação ou a abrangência efetiva da extração.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/{idCompany}</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Cabeçalho key e idCompany inteiro. Retorna id, identifier, name, fullName, email, cnpj, active e clusters. useOtherFields=true acrescenta customFields, dynamicFieldDefinitions e apiIds.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/contactClassification</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Retorna id e name das classificações de contato. Os contatos podem ser consultados por unidade na rota identificada no cliente web. Confirmar a cobertura dos vínculos e dos contatos inativos.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/unidades-com-responsavel</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>A consulta de campanhas de atividade forneceu uma unidade de amostra para o reteste da ficha por ID. O escopo do recurso é o público-alvo das campanhas.</dd>
+      </div>
+    </dl>
+    <h3>Consultas identificadas nas telas ou no cliente web</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/companies/score</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede da Lista de Associados.</strong> Consulta com loggedUser, getWholeList, limit, orderByField, orderByDirection, count, getClusterSituation e grupos. Retornou companies, total e groups. A amostra de unidade incluiu id, identifier, name, fullName, cnpj e active.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/contacts</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia</span></dt>
+        <dd><strong>Código do cliente web.</strong> Consulta por idCompany, com includeInactive opcional. A amostra não continha contatos.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/types</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede da Lista de Associados.</strong> Catálogo de tipos de unidade. A amostra retornou id e name.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/groups</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede da Lista de Associados.</strong> Catálogo de agrupadores de unidades.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/group-types</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede da Lista de Associados.</strong> Catálogo de tipos de agrupador. A amostra retornou id, name e active.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/dynamic/fields</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede da Lista de Associados.</strong> Definições de campos dinâmicos.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/custom/fields</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede da Lista de Associados.</strong> Definições de campos personalizados.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Lista e ficha</dt>
+        <dd>Unidade(id, idOrigem, codigo, nome, razaoSocial?, cnpj?, email?, ativa, tipoId?, grupoId?, responsavelId?, endereco?, latitude?, longitude?). Referências por identificador estável da origem.</dd>
+      </div>
+      <div>
+        <dt>Pessoas e classificações</dt>
+        <dd>Contato(id, unidadeId, nome, email?, telefone?, classificacaoId?); UnidadeCluster(unidadeId, clusterId); CampoPersonalizadoUnidade(unidadeId, definicaoId, valor); CodigoExternoUnidade(unidadeId, sistema, valor). Contato é distinto da conta com login.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">A lista usada pela tela retornou dados em /api/companies/score. A ficha por ID também respondeu. Os erros das duas listagens alternativas continuam registrados na rodada do Swagger. Para a carga integral, validar paginação, ativos e inativos e a reconciliação do total por escopo. Repetir a consulta de pessoas com uma unidade que tenha contatos ativos e inativos.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Reconciliar a listagem e a ficha pelo ID da unidade. Confirmar que as consultas com tipos, agrupadores, campos personalizados e contatos têm cobertura suficiente, incluindo inativos e relacionamentos.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="UNID-01" data-stage="1">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-01 — Modelar o cadastro único de associados"></label>
@@ -890,6 +1250,28 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>A Etapa 1 entrega o cadastro e o acesso por unidade. Aqui entram os catálogos, a ficha consolidada e o uso em campo. A carga completa fica na Etapa 4.</p>
   </header>
+<details class="data-panel" id="dados-cadastros">
+  <summary>API e estrutura de dados <span class="data-status">Aproveita as consultas da Etapa 1</span></summary>
+  <div class="data-content">
+    <p>A administração web e a consulta mobile usam a mesma identidade de usuário e associado. A ficha integra dados de origem diferentes pelo ID interno da unidade.</p>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Lista web e mobile</dt>
+        <dd>UnidadeResumo(id, codigo, nome, cidade?, uf?, tipo?, ativa, responsavel?) e UsuarioResumo(id, nome, perfil, ativo, unidades[]). Filtros por texto, situação, tipo, grupo ou responsável conforme o inventário.</dd>
+      </div>
+      <div>
+        <dt>Ficha integrada</dt>
+        <dd>UnidadeDetalhe(unidade, contatos[], responsaveis[], camposPersonalizados[], resumoAtividades?, resumoFinanceiro?). Histórico, títulos e ações consultados separadamente e sujeitos ao escopo.</dd>
+      </div>
+    </dl>
+    <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-unidades">Cadastro de associados</a> <a href="#dados-usuarios">Cadastro de usuários</a> <a href="#dados-permissoes">Matriz de acesso</a></div>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">Usuários e ficha da unidade retornaram dados. Para homologar a carga, comparar os vínculos com perfis e unidades e comprovar a cobertura da listagem usada para extrair o cadastro. A navegação da SpaceMaster pode usar o cadastro interno assim que os vínculos forem reconciliados.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Conferir que ficha, lista e financeiro abrem o mesmo ID interno nos dois canais. Comparar registros visíveis de administração, campo e financeiro.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="CAD-01" data-stage="2">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-01 — Migrar os catálogos e campos do associado"></label>
@@ -964,6 +1346,73 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>Agenda no web e execução no app, com os tipos e checklists usados no dia a dia. Sincronização com calendários, check-in, clusters e Gestão da Agenda ficam para a Etapa 3.</p>
   </header>
+<details class="data-panel" id="dados-visitas">
+  <summary>API e estrutura de dados <span class="data-status">Agenda e checklists com dados · histórico a homologar</span></summary>
+  <div class="data-content">
+    <p>A origem agrupa visitas dentro de atividades. Selecionar os tipos de visita homologados e carregar cada visita com seu tipo, associado e responsável.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/activities/list</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Cabeçalhos key e token, loggedUser obrigatório. Filtros start/end, typesActivities, companiesString, usersString, statusString, limit/offset e ordenação. Retorna {activities, total}. A atividade traz id, name, description, systemControlled, creationDate, plannedFinishDate, status, activityType, company, assignedUser e activityStatus. Campos dos objetos aninhados e data efetiva de conclusão precisam de validação.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/activitiesKinds</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Consulta os tipos visíveis por loggedUser. Confirmar os IDs dos tipos de visita e os campos do catálogo.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklistTemplates</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Retorna a lista de templateId e templateName.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklistTemplate/{id}</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Detalha o template por ID. O Swagger não formaliza versão, perguntas ou opções na resposta.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklist</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Lista checklists. O reteste com loggedUser, searchWithPhotosOnly=false e limit retornou registros. Confirmar a chave de ligação com activity.id, a paginação e os tipos de atividade cobertos.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklist/filling/{id}</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd>Consulta checklist preenchido por ID. Tipos de resposta, anexos e autoria precisam de amostra.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklist/result/{id}</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd>Consulta resultado por ID.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklist/answers/historic</code><span class="postman-result" data-result="pending">Sem teste com ID ou filtro válido</span></dt>
+        <dd>Cabeçalho key, question e checklist obrigatórios, limit opcional. Confirmar se o retorno atende ao histórico completo.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/checklist-export-pdf</code><span class="postman-result" data-result="unexpected">HTTP 200 · formato divergente</span></dt>
+        <dd>A descrição menciona PDF, mas o schema 200 anuncia JSON {checklist, total} com answers. Validar o formato real e se serve como extração estruturada.</dd>
+      </div>
+    </dl>
+    <h3>Consultas identificadas nas telas ou no cliente web</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/checklist/count</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd><strong>Rede da tela de Checklists.</strong> Reteste com loggedUser e searchWithPhotosOnly=false. Usar o mesmo recorte do GET /api/checklist para comparar a contagem.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Agenda web e execução mobile</dt>
+        <dd>TipoAtividade(id, idOrigem, nome, ativo, templateId?); Visita(id, idOrigem, tipoId, unidadeId, responsavelId?, titulo, descricao?, status, criadaEm, agendadaInicio?, agendadaFim?, finalizadaEm?, observacoes?).</dd>
+      </div>
+      <div>
+        <dt>Preenchimento e histórico</dt>
+        <dd>TemplateChecklistVersao(id, idOrigem, versao, perguntas[]); ChecklistAplicado(id, idOrigem, visitaId, templateVersaoId, status, respondidoPor?, respondidoEm?); Resposta(perguntaId, valor, opcaoId?, anexos[]); EventoVisita(visitaId, estadoDe?, estadoPara, atorId?, ocorridoEm).</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">O reteste da agenda usou loggedUser, includeCancelled=false e limit, sem o recorte anterior de datas. A rota retornou activities com id, idCompany e status, além de total. O GET /api/checklist respondeu ao enviar loggedUser, searchWithPhotosOnly=false e limit, conforme a tela. A lista retornou checklistId e companyId e permitiu consultar preenchimento e resultado, ambos com groups. Falta conferir conclusão, vínculo exato com a atividade, versão do template, anexos e resposta histórica com question e checklist reais.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Comparar atividade concluída e checklist respondido na tela, na resposta de leitura e na base migrada. Validar a extração do histórico com pergunta e checklist reais, além de anexos, versão do template e ligação com a atividade.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="VIS-01" data-stage="2">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-01 — Fechar os tipos de atividade da V1"></label>
@@ -1051,6 +1500,53 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>Posição financeira por unidade, com títulos vencidos e a vencer, data de atualização e importação reaplicável.</p>
   </header>
+<details class="data-panel" id="dados-inadimplencia">
+  <summary>API e estrutura de dados <span class="data-status">Posição e títulos em aberto confirmados · baixas a validar</span></summary>
+  <div class="data-content">
+    <p>A Posição Financeira do TeamMove expõe o resumo por unidade e a consulta de títulos em aberto. O histórico de vendas é uma fonte complementar do domínio comercial.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/sales/orders</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Histórico de vendas por companyId, com startDate/endDate, limit e ordenação. A descrição fala em datas obrigatórias, embora os parâmetros não tenham essa marcação. data[] contém invoice_number, due_date, total_value, total_weight, total_volume, total_quantity e days_since_due.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/sales/orders-complete</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Histórico de vendas por companyId, startDate, endDate e limit. Retorna invoice_number, due_date, total_value e days_since_due. Valor do pedido e dias do vencimento não demonstram saldo pendente ou pagamento.</dd>
+      </div>
+    </dl>
+    <h3>Consultas identificadas nas telas ou no cliente web</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/companies/delinquents/totals</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd><strong>Rede da Posição Financeira.</strong> A lista financeira chama a rota com loggedUser e limit. A tabela do cliente usa delinquency.numberOfExpiredTitles, expiredTitlesTotal, numberOfUnexpiredTitles e unexpiredTitlesTotal para exibir vencidos e a vencer.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/{idCompany}/financial-position</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd><strong>Código do cliente web.</strong> Resumo financeiro de uma unidade. Retornou overdue, upcoming, total, lastSyncedAt e status. O teste usou a consulta padrão da ficha, sem solicitar atualização.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/{idCompany}/financial-position/titles</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd><strong>Rede de Ver títulos.</strong> Detalhe usado pela tela. Retornou titles, total e lastSyncedAt. A amostra de título incluiu id, bucket e dueDate. A tela exibe documento, vencimento e valor.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Títulos e parcelas</dt>
+        <dd>TituloFinanceiro(id, idOrigem, unidadeId, numero, parcela?, documento?, emissaoEm?, venceEm, valorOriginal, saldoAberto, moeda, status, atualizadoNaOrigemEm?). BaixaFinanceira(tituloId, idOrigem?, baixadaEm, valor, estorno?). Chave e status homologados com a origem.</dd>
+      </div>
+      <div>
+        <dt>Posição e ficha</dt>
+        <dd>PosicaoFinanceira(unidadeId, dataBase, totalVencido, totalAVencer, quantidadeEmAberto, ultimaImportacaoEm). Gerar a visão a partir de saldos por parcela e data base, com tratamento homologado de baixa parcial, cancelamento e renegociação.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">A lista financeira, o resumo e os títulos por unidade responderam no Postman. Conciliar o saldo por unidade com os títulos em aberto e a data de sincronização. Falta comprovar a fonte do histórico de baixas, pagamentos, estornos e renegociações e definir como serão reconciliados os saldos parciais.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Conferir vencidos e a vencer por unidade, os títulos em aberto e a data de sincronização. Para dados históricos, validar a fonte de baixas, estornos e pagamentos e conciliar valor original, saldo e parcela.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="FIN-01" data-stage="2">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-01 — Confirmar a fonte da posição financeira"></label>
@@ -1138,6 +1634,61 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>Sem evidência no inventário. A frente começa definindo o que a operação chama de Compra e só depois implementa a consulta.</p>
   </header>
+<details class="data-panel" id="dados-compras">
+  <summary>API e estrutura de dados <span class="data-status">Fontes comerciais responderam vazias · aderência a confirmar</span></summary>
+  <div class="data-content">
+    <p>O cliente web tem consultas de últimas compras e histórico comercial. A tela específica chamada Compras pela operação não apareceu no menu do perfil testado, então a correspondência com os pedidos ou a carteira precisa ser homologada.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/order/list</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Cabeçalhos key e token, loggedUser obrigatório. Filtros de empresa, período, status, tipo de nota, produto e lote, limit/offset. Retorna {orders, total} com id, createdAt, dueDate, invoiceNumber, itemsQuantity, unitValue e totalValue no schema. Confirmar relações e itens no detalhe.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/order/:id/detailed</code><span class="postman-result" data-result="pending">Sem teste com ID ou filtro válido</span></dt>
+        <dd>Detalhe por id numérico e cabeçalho key. A grafia :id segue o Swagger. O corpo da resposta não está especificado.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/products</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>Catálogo com cabeçalho key e limit. Retorna data[] com id, name, price, description, picture, reference_code, weight, active, created_at e updated_at.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/products/by-company</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>No reteste por unidade, retornou produtos para a amostra. Validar se a tabela de preços corresponde à usada no fluxo de Compras.</dd>
+      </div>
+    </dl>
+    <h3>Consultas identificadas nas telas ou no cliente web</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/companies/last-purchases</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia</span></dt>
+        <dd><strong>Código do cliente web.</strong> Consulta de últimas compras. Respondeu com lista vazia no escopo testado.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/sales/orders</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia</span></dt>
+        <dd><strong>Swagger e código do cliente web.</strong> O histórico da ficha consulta companyId e limit. No reteste sem datas, retornou orders e total, com lista vazia para a unidade amostrada.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/contacts/{idContato}/portfolio/purchases</code><span class="postman-result" data-result="pending">Pendente de ID ou acesso à tela</span></dt>
+        <dd><strong>Código do cliente web.</strong> Histórico de compras por contato, com offset, limit e filtros opcionais search e companyId. A unidade amostrada não retornou contatos para esse teste.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Lista e filtros</dt>
+        <dd>Compra(id, idOrigem, unidadeId, fornecedorId?, numero, status, dataPedido, dataEntregaPrevista?, valorTotal, moeda, documentoFiscal?). Fornecedor(id, idOrigem, nome, documento?) se o fluxo pedir.</dd>
+      </div>
+      <div>
+        <dt>Ficha e itens</dt>
+        <dd>ItemCompra(id, compraId, produtoId?, codigoExterno?, descricao, quantidade, unidadeMedida?, valorUnitario, valorTotal); EventoCompra(compraId, statusDe?, statusPara, ocorridoEm, usuarioId?). Aprovações apenas se fizerem parte do fluxo confirmado.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">As consultas de últimas compras, pedidos e histórico de vendas responderam com listas vazias nas amostras testadas. Usar uma compra conhecida para definir a fonte da tela e conferir unidade, fornecedor, documento, itens, valores e status. O detalhe de pedido e o histórico por contato dependem de IDs reais.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Comparar uma compra conhecida com os resultados da consulta de histórico. Verificar a fonte de cabeçalho, itens, notas, fornecedor, estados e valores antes de fechar o contrato de migração.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="COMP-01" data-stage="2">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-01 — Levantar o fluxo real de Compras"></label>
@@ -1212,6 +1763,38 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>Cada card entra com dono, fórmula e fonte aprovados. Os cards dependem dos dados de visitas, inadimplência e compras.</p>
   </header>
+<details class="data-panel" id="dados-dashboard">
+  <summary>API e estrutura de dados <span class="data-status">Consulta documentada · fórmula a homologar</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/indicators/dashboard</code><span class="postman-result" data-result="ok">HTTP 200 · dados retornados</span></dt>
+        <dd>A rota é descrita como fonte de dados do dashboard de indicadores. A documentação não define filtros, conjunto de cards, fórmulas nem esquema 200.</dd>
+      </div>
+      <div>
+        <dt><code>GET /dash/infoOrder</code><span class="postman-result" data-result="error">HTTP 500</span></dt>
+        <dd>Requer cabeçalho key, initialDate, typePeriod e dashType. É um agregado comercial cuja correspondência com algum card da home precisa ser demonstrada.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Configuração dos cards</dt>
+        <dd>DefinicaoIndicador(chave, titulo, unidadeMedida, formulaVersao, fonte, granularidade, dimensoes[], regraEscopo). Fechar numerador, denominador, estados, tratamento de zero e filtros de cada card.</dd>
+      </div>
+      <div>
+        <dt>Consulta e apresentação</dt>
+        <dd>ConsultaIndicadores(inicio, fim, unidadeIds?, responsavelIds?); ResultadoIndicador(chave, valor?, numerador?, denominador?, dataReferencia, atualizadoEm, serie[]). Distinguir zero, evidência ausente e carga desatualizada.</dd>
+      </div>
+    </dl>
+    <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-visitas">Fonte de visitas</a> <a href="#dados-inadimplencia">Fonte de inadimplência</a> <a href="#dados-compras">Fonte de compras</a></div>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">A rota de indicadores retornou JSON com dados. O agregado de pedidos em /dash/infoOrder retornou HTTP 500 no recorte testado. Homologar os cards efetivamente usados, fórmulas, filtros por período e unidade e visibilidade por perfil. Recalcular os totais a partir da base migrada.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Consultar uma amostra autorizada da dashboard do legado por período, unidade e perfil. Recalcular os cards a partir dos dados migrados e comparar numeradores, denominadores, recortes e totais.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="DASH-01" data-stage="2">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-01 — Fechar o catálogo de cards"></label>
@@ -1286,6 +1869,73 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>A rota, as etapas e os efeitos de Negócios ainda precisam de evidência. O fluxo é implementado a partir de casos reais aprovados.</p>
   </header>
+<details class="data-panel" id="dados-negocios">
+  <summary>API e estrutura de dados <span class="data-status">Funil localizado · listas vazias no perfil testado</span></summary>
+  <div class="data-content">
+    <p>O cliente web contém o Funil de Vendas, com quadro, fases, oportunidades e linha do tempo. O menu do perfil testado não exibiu essa tela. Confirmar se esse é o fluxo que a operação chama de Negócios.</p>
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/configuration/sales-workspaces</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Lista ID e título, conforme descrição. Sem esquema 200.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/configuration/sales-workspaces/user</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Filtra os workspaces para idPerfil obrigatório.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/configuration/sales-workspaces/{id}</code><span class="postman-result" data-result="pending">Sem teste com ID ou filtro válido</span></dt>
+        <dd>Detalha configuração do workspace por ID. Sem esquema 200.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/configuration/proposal-templates</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia na amostra</span></dt>
+        <dd>Lista templates, com filtro salesWorkspaceId. Trata de configuração de proposta.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/configuration/proposal-templates/{id}</code><span class="postman-result" data-result="pending">Sem teste com ID ou filtro válido</span></dt>
+        <dd>Consulta o template por ID. Confirmar se esse artefato é usado na tela de Negócios da operação.</dd>
+      </div>
+    </dl>
+    <h3>Consultas identificadas nas telas ou no cliente web</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/funil-vendas/permissoes</code><span class="postman-result" data-result="ok">HTTP 200 · objeto JSON</span></dt>
+        <dd><strong>Código do cliente web.</strong> Consulta o acesso ao Funil de Vendas com userId. Retornou um objeto após renovar a sessão do Postman.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/funil-vendas/funis</code><span class="postman-result" data-result="empty">HTTP 200 · lista vazia</span></dt>
+        <dd><strong>Código do cliente web.</strong> Lista os funis visíveis para userId. Após renovar a sessão, retornou lista vazia no perfil testado.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/funil-vendas/funis/{idFunil}</code><span class="postman-result" data-result="pending">Pendente de ID ou acesso à tela</span></dt>
+        <dd><strong>Código do cliente web.</strong> Consulta o quadro e as fases de um funil acessível. Aceita userId, responsavel e tags. Pendente de ID retornado pela listagem.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/funil-vendas/oportunidades/{idOportunidade}</code><span class="postman-result" data-result="pending">Pendente de ID ou acesso à tela</span></dt>
+        <dd><strong>Código do cliente web.</strong> Detalhe da oportunidade com userId. Pendente de oportunidade retornada por um funil acessível.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/funil-vendas/oportunidades/{idOportunidade}/linha-do-tempo</code><span class="postman-result" data-result="pending">Pendente de ID ou acesso à tela</span></dt>
+        <dd><strong>Código do cliente web.</strong> Consulta o histórico com userId e filtros tipo, limite e antesDe. Pendente de oportunidade acessível.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Lista, quadro e detalhe</dt>
+        <dd>WorkspaceComercial(id, idOrigem, titulo); EtapaNegocio(id, workspaceId, nome, ordem, ativa); Negocio(id, idOrigem, workspaceId?, etapaId, unidadeId?, responsavelId?, titulo, origem?, valor?, moeda?, criadoEm, fechadoEm?, motivoPerda?).</dd>
+      </div>
+      <div>
+        <dt>Fluxo e proposta</dt>
+        <dd>TransicaoPermitida(etapaOrigemId, etapaDestinoId, permissao, camposObrigatorios[]); HistoricoNegocio(negocioId, etapaOrigemId?, etapaDestinoId, atorId?, ocorridoEm, motivo?); Proposta(id, negocioId, templateId?, versao, valor, status, arquivoId?). Campos e efeitos dependem dos casos aprovados.</dd>
+      </div>
+    </dl>
+    <h3>Teste no Postman e pendências</h3>
+    <p class="postman-note">Permissões e lista de funis passaram de HTTP 401 para HTTP 200 depois da renovação da sessão. A lista retornou vazia, por isso o quadro, o detalhe e a linha do tempo ficaram sem IDs de amostra. Homologar com um perfil que veja um funil e comparar oportunidades, fases, histórico, propostas e transições com a operação.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Confirmar com a operação que a tela usa o Funil de Vendas e testar um funil acessível pelo perfil homologado. Validar a correspondência do quadro, detalhe e linha do tempo com as propostas, responsáveis e transições reais.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="NEG-01" data-stage="2">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-01 — Localizar a tela e reunir casos reais"></label>
@@ -1388,6 +2038,59 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>Onda 1. Tickets, conversa, anexos, workspace de TI com Kanban e métricas de atendimento.</p>
   </header>
+<details class="data-panel" id="dados-chamados">
+  <summary>API e estrutura de dados <span class="data-status">Leitura documentada · detalhe a amostrar</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/categories</code></dt>
+        <dd>Cabeçalho key. A lista hierárquica inclui dados de categoria e pode trazer etapas, perfis, classificações e questionários. somenteArvore reduz o retorno.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/tickets</code></dt>
+        <dd>Cabeçalhos key/token e idUsuario. Filtros de status, unidade, categoria, responsável e período, com limit/skip. O schema da listagem precisa de amostra.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/ticket/{ticketId}</code></dt>
+        <dd>Cabeçalhos key/token, ticketId e userId opcional. Descreve histórico, questionários e relações pai/filho.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/ticket-classification/chamados/{ticketId}</code></dt>
+        <dd>Classificações e opção escolhida, com flags de preenchimento e encerramento.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/ticket-product/ticket/{ticketId}</code></dt>
+        <dd>Produtos do chamado com lote, quantidade, valor, nota fiscal e pedido quando disponíveis.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/configuration/workspaces</code></dt>
+        <dd>Catálogo de workspaces. Confirmar associação com o quadro de TI e suas colunas.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/tickets/dashboard/status</code></dt>
+        <dd>Retorna chamados[] com id, descricao, cor, total, totalFechadoNoPrazo e totalFechadoForaPrazo.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/tickets/dashboard/category-ranking</code></dt>
+        <dd>Ranking por categorias e subcategorias.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Configuração e Kanban de TI</dt>
+        <dd>Categoria(id, paiId?, titulo, tipo, ativo, etapas[], questionarios[], perfis[], classificacoes[]); Workspace(id, titulo, escopos[], colunas[]); RegraSLA(categoriaId, calendarioId, condicoes).</dd>
+      </div>
+      <div>
+        <dt>Ficha, conversa e métricas</dt>
+        <dd>Ticket(id, idOrigem, unidadeId?, categoriaId, responsavelId?, criadoPor, paiId?, titulo, status, criadoEm, encerradoEm?, venceEm?, posicaoKanban?, classificacoes[]); EventoTicket, MensagemTicket, RespostaQuestionario, AnexoTicket, AvaliacaoTicket e ProdutoTicket vinculados por ticketId.</dd>
+      </div>
+    </dl>
+    <h3>Conferência para a migração</h3>
+    <p>Carregar configurações antes de tickets, depois relações, posições, restrições, mensagens e anexos. Conferir escopo de observações restritas, totais do Kanban, mudanças de status e SLA.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="CHA-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-01 — Implementar as configurações de Chamados"></label>
@@ -1475,6 +2178,56 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">7 tarefas</span>
     <p>Onda 2. Clusters, jornada e aproveitamento, gestão da equipe em campo, campanhas de atividade e agendas externas.</p>
   </header>
+<details class="data-panel" id="dados-campo">
+  <summary>API e estrutura de dados <span class="data-status">Leitura de clusters e campanhas · outras fontes a confirmar</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/companies/clusterGroups/dash</code></dt>
+        <dd>Cabeçalho key e loggedUser. Resumo de grupos com busca, grupos/tipos de empresa e ordenação.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/companies/clusterGroups/{clusterGroupId}/yearDash</code></dt>
+        <dd>Recebe grupo e loggedUser, com ano e filtros opcionais. O schema traz quantidades e percentuais ok, warning, critical e noData.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/pai</code></dt>
+        <dd>Lista agrupadores ativos.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/pai/{id}</code></dt>
+        <dd>Detalha ciclos e campanhas.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/campanha/{id}/estrutura</code></dt>
+        <dd>Público com grupos, usuários e unidades.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/sync</code></dt>
+        <dd>Pull com idAtualizacao. A janela documentada inclui campanhas não automáticas com fim a partir do primeiro dia do mês anterior, inclusive com cursor inicial zero. Confirmar fonte fora dessa janela.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/acompanhamento/usuario/{idUsuario}</code></dt>
+        <dd>Consulta campanhas e totais por usuário.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Carteira e equipe</dt>
+        <dd>GrupoCluster, Cluster, UnidadeCluster e HistoricoClassificacaoUnidade; JornadaUsuario(usuarioId, regraSemanal, fuso, excecoes[]); CheckIn(atividadeId, usuarioId, ocorridoEm, latitude?, longitude?, precisao?).</dd>
+      </div>
+      <div>
+        <dt>Agenda e campanhas</dt>
+        <dd>EventoAgendaExterna(provedor, idExterno, usuarioId, atividadeId?, estadoSync); CampanhaAtividade(id, agrupadorId, cicloId, tipoAtividadeId, materialId?, estado, inicio, fim); PublicoCampanha(campanhaId, grupoId, usuarioId, unidadeId?).</dd>
+      </div>
+    </dl>
+    <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-visitas">Atividades e checklists da V1</a></div>
+    <h3>Conferência para a migração</h3>
+    <p>Validar histórico de cluster, responsável por carteira e vínculos de campanhas. Jornadas e check-ins precisam de extração confirmada. Reconectar Outlook e Google Agenda no destino e conciliar IDs de eventos sem gerar convites duplicados.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="CAR-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-01 — Implementar o Cluster de Associados"></label>
@@ -1575,6 +2328,43 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">4 tarefas</span>
     <p>Onda 2. Entra quando houver fonte de apuração e público definidos.</p>
   </header>
+<details class="data-panel" id="dados-vendas">
+  <summary>API e estrutura de dados <span class="data-status">Leitura de campanhas e rankings</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /selling-campaign</code></dt>
+        <dd>Lista campanhas de vendas ativas. Sem schema de resposta.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campaigns/all</code></dt>
+        <dd>Cabeçalho key. Lista ativas e inativas {campaigns, total}. Aceita userId, userCustomId, visualizeAll e visualizeValues.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campaigns/v2</code></dt>
+        <dd>Campanhas ativas, com tipos SALE/POS e formatos MONEY/INTEGER, datas e ranking do usuário quando incluído.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campaign-ranking/{externalId}</code></dt>
+        <dd>Usa ID externo da campanha. Retorna campaign, roles e relatedCampaigns. Confirmar distribuição dos resultados na amostra.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Cadastro</dt>
+        <dd>CampanhaVenda(id, idOrigem, nome, descricao?, tipo, formato, ativa, inicio, fim, regraApuracaoId?); PublicoCampanhaVenda(campanhaId, perfilId?, usuarioId?, unidadeId?).</dd>
+      </div>
+      <div>
+        <dt>Apuração e ranking</dt>
+        <dd>ResultadoCampanha(campanhaId, participanteId, periodo, valor, posicao?, meta?, carregadoEm). Preservar fonte, filtros, regra de empates e máscara de valores por perfil.</dd>
+      </div>
+    </dl>
+    <h3>Conferência para a migração</h3>
+    <p>Conciliar campanhas ativas e inativas, participantes, resultados e totais por período. Confirmar a fonte da apuração e se o histórico completo está disponível.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="VEN-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-01 — Implementar tipos e agrupadores"></label>
@@ -1636,6 +2426,43 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">5 tarefas</span>
     <p>Onda 3. Biblioteca, listas de produtos, listas de transmissão, comunicados e audiência.</p>
   </header>
+<details class="data-panel" id="dados-conteudos">
+  <summary>API e estrutura de dados <span class="data-status">Catálogo de produtos · demais fontes a confirmar</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/products</code></dt>
+        <dd>Catálogo de produtos com reference_code, categoria/família por consulta complementar.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/products-by-categories-and-families</code></dt>
+        <dd>Retorna categorias com families[] e products[], preservando relações.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/campanhas-atividade/conteudos</code></dt>
+        <dd>Lista PDFs ativos e publicados elegíveis como material de apoio de campanha, com id, titulo, pasta, arquivo e imagem segundo a descrição. A cobertura é desse recorte.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/s3/presigned-url</code></dt>
+        <dd>Para arquivos existentes com fileName conhecido e autorização. Retorna presignedUrl, fileName, folder e expiresIn. A URL temporária serve para transferir o arquivo.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Biblioteca e produtos</dt>
+        <dd>Conteudo(id, idOrigem, pastaId?, titulo, tipo, estado, arquivoId?, publicadoEm?); CategoriaProduto, FamiliaProduto, Produto e referências das listas.</dd>
+      </div>
+      <div>
+        <dt>Comunicação e audiência</dt>
+        <dd>ListaTransmissao(id, nome, grupoIds[], destinatarios[]); Comunicado(id, idOrigem, titulo, corpo, publico, anexos[], publicadoEm?, estado); EventoAudiencia(conteudoId, usuarioId?, evento, ocorridoEm).</dd>
+      </div>
+    </dl>
+    <h3>Conferência para a migração</h3>
+    <p>Obter catálogo completo, anexos, público histórico, listas e eventos de audiência por exportação a confirmar. Carregar só referências autorizadas, evitar reenviar comunicados históricos e conciliar arquivos por checksum.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="CONT-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-01 — Implementar a biblioteca de conteúdos"></label>
@@ -1710,6 +2537,25 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">3 tarefas</span>
     <p>Onda 3. Cursos, trilhas, catálogo do aluno e progresso.</p>
   </header>
+<details class="data-panel" id="dados-ead">
+  <summary>API e estrutura de dados <span class="data-status">Exportação a confirmar</span></summary>
+  <div class="data-content">
+    <p>Nenhuma consulta de cursos, trilhas, matrículas ou progresso foi identificada no Swagger público consultado.</p>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Administração e catálogo</dt>
+        <dd>Curso(id, idOrigem, titulo, descricao?, status, publico, modulos[]); Aula(id, cursoId, ordem, titulo, arquivoId?, duracao?); Trilha(id, idOrigem, titulo, cursosOrdenados[]).</dd>
+      </div>
+      <div>
+        <dt>Aluno e progresso</dt>
+        <dd>Matricula(id, usuarioId, cursoId ou trilhaId, status, matriculadaEm); Progresso(matriculaId, aulaId, percentual, atualizadoEm, concluidoEm?); Certificado(matriculaId, arquivoId?, emitidoEm?) se disponível.</dd>
+      </div>
+    </dl>
+    <h3>Conferência para a migração</h3>
+    <p>Solicitar exportação que preserve ordem, público, vínculos aluno–curso–aula e histórico concluído. Validar direitos de uso das mídias e conciliar matrículas e conclusões.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="EAD-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-01 — Implementar cursos"></label>
@@ -1758,6 +2604,31 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">4 tarefas</span>
     <p>Onda 2. Histórico de acessos, report semanal e dispositivos conectados.</p>
   </header>
+<details class="data-panel" id="dados-uso">
+  <summary>API e estrutura de dados <span class="data-status">Report semanal documentado · eventos a confirmar</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/weekly-report</code></dt>
+        <dd>Cabeçalho key, start, end, userId e tenantId obrigatórios. Retorna totalUsers, totalUsersPercentage, days[] e profiles[] com usuários e dados diários. É um relatório agregado.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Histórico e dispositivos</dt>
+        <dd>EventoAcesso(id, idOrigem?, usuarioId, canal, tipo, ocorridoEm); Dispositivo(id, usuarioId, plataforma, registradoEm, ultimoAcessoEm?, revogadoEm?). Registrar dispositivos novamente no destino.</dd>
+      </div>
+      <div>
+        <dt>Report semanal</dt>
+        <dd>ResumoAcesso(inicio, fim, totalUsuarios, dias[], perfis[]), com usuário, hierarquia, contagem diária, percentuais e denominadores definidos.</dd>
+      </div>
+    </dl>
+    <h3>Conferência para a migração</h3>
+    <p>Comparar totais por perfil/dia e verificar com o TeamMove a disponibilidade da exportação dos eventos brutos e histórico de dispositivos, caso precisem ser retidos. Se só houver agregados, manter o histórico como relatório.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="USO-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-01 — Registrar eventos de acesso"></label>
@@ -1819,6 +2690,39 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">4 tarefas</span>
     <p>Acompanha as ondas. As notificações precisam existir antes das cargas históricas dos módulos que avisam usuários.</p>
   </header>
+<details class="data-panel" id="dados-conta">
+  <summary>API e estrutura de dados <span class="data-status">Preferências e notificações documentadas</span></summary>
+  <div class="data-content">
+    <h3>Leitura no TeamMove</h3>
+    <dl>
+      <div>
+        <dt><code>GET /api/perfil/{cdUsuario}</code></dt>
+        <dd>Dados básicos de conta com nome, e-mail, avatar e flag novidades.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/notifications</code></dt>
+        <dd>Cabeçalho key. Lista do usuário logado com success e data[] contendo id, titulo, mensagem, lida e dataHora.</dd>
+      </div>
+      <div>
+        <dt><code>GET /api/notifications/preferencias</code></dt>
+        <dd>Preferências do usuário logado com catálogo, módulos e sons. Confirmar esquema e modo de extração autorizado por usuário.</dd>
+      </div>
+    </dl>
+    <h3>Modelo proposto na SpaceMaster</h3>
+    <dl>
+      <div>
+        <dt>Perfil e preferências</dt>
+        <dd>PreferenciaUsuario(usuarioId, idioma?, fuso?, novidades?, avatarArquivoId?); PreferenciaNotificacao(usuarioId, evento, canal, habilitado, fixo?); Notificacao(id, usuarioId, titulo, mensagem, lidaEm?, enviadaEm, destino?). Se a origem só der booleana, preservar o estado de leitura.</dd>
+      </div>
+      <div>
+        <dt>Integrações</dt>
+        <dd>ConexaoExterna(usuarioId, provedor, contaExternaId?, escopos[], estado, reconectadaEm?). Gerar credenciais e vínculo Outlook no destino. Salvar configurações de Novidades e Agentes de IA apenas se entrarem no escopo.</dd>
+      </div>
+    </dl>
+    <h3>Conferência para a migração</h3>
+    <p>Separar preferências de notificações históricas e testar preferências por canal. Reautorizar integrações no destino, verificar os escopos da conta e testar envio controlado após a carga.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="CONTA-01" data-stage="3">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-01 — Entregar perfil e preferências"></label>
@@ -1895,6 +2799,26 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">3 tarefas</span>
     <p>Escopo, extrações, processo de carga e bloqueio de avisos antes de mover qualquer dado real.</p>
   </header>
+<details class="data-panel" id="dados-preparo">
+  <summary>API e estrutura de dados <span class="data-status">Extração autorizada · carga em ambiente controlado</span></summary>
+  <div class="data-content">
+    <h3>Estrutura e ordem da carga</h3>
+    <dl>
+      <div>
+        <dt>Origem e inventário</dt>
+        <dd>FonteMigracao(entidade, tipoOrigem, operacaoOuLayout, contaAutorizada, escopo, filtros, modoPaginacao, versaoContrato). Para cada fonte, salvar uma amostra anonimizada aprovada e o contrato dos campos obrigatórios, opcionais e desconhecidos.</dd>
+      </div>
+      <div>
+        <dt>Lote reexecutável</dt>
+        <dd>LoteMigracao(id, origem, entidade, escopo, janela, cursor?, iniciadoEm, encerradoEm?, estado, contagens, hashManifesto); RegistroBruto(loteId, idOrigem?, versao?, checksum, payloadProtegido); PendenciaMigracao(loteId, entidade, idOrigem?, motivo, estado).</dd>
+      </div>
+    </dl>
+    <h3>Validação antes da carga</h3>
+    <p class="postman-note">Distinguir Swagger, chamadas observadas no navegador e consultas identificadas no código da tela. Para cada fonte, registrar perfil, filtros, formato e cobertura. As consultas das telas ficaram na coleção TeamMove - Consultas das telas V1. Extrair somente as entidades e os campos homologados.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Usar conta com escopo autorizado e o mecanismo indicado pelo fornecedor. Quando a resposta trouxer total, registrar páginas e comparar contagem distinta por ID. Para endpoints com limit sem cursor/offset documentado, validar o particionamento com o TeamMove. Preservar origem e escopo em cada linha, registrar rejeições e manter notificações e disparos desligados durante a carga.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="MIG-01" data-stage="4">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-01 — Definir escopo e responsáveis"></label>
@@ -1943,6 +2867,27 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">4 tarefas</span>
     <p>Perfis, usuários e associados primeiro, porque todas as outras telas dependem deles.</p>
   </header>
+<details class="data-panel" id="dados-mig-cadastros">
+  <summary>API e estrutura de dados <span class="data-status">Primeira carga · referência para todos os módulos</span></summary>
+  <div class="data-content">
+    <h3>Estrutura e ordem da carga</h3>
+    <dl>
+      <div>
+        <dt>Ordem por dependência</dt>
+        <dd>Perfis, permissões e tipos de atividade → usuários e unidades → hierarquia, vínculos e contatos. Se a referência cruzar duas entidades, criar os registros primeiro e conectar os vínculos na segunda passagem.</dd>
+      </div>
+      <div>
+        <dt>Chaves e reconciliação</dt>
+        <dd>Usar organização + origem + entidade + ID legado como chave de carga. Para campos sem ID estável, acordar chave composta de origem. Tratar conflitos e referências ausentes como pendência, com registro origem/destino e resolução.</dd>
+      </div>
+    </dl>
+    <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-perfis">Lista e ficha de perfis</a> <a href="#dados-permissoes">Matriz e restrições</a> <a href="#dados-usuarios">Usuários e hierarquia</a> <a href="#dados-unidades">Unidades, códigos e contatos</a></div>
+    <h3>Validação antes da carga</h3>
+    <p class="postman-note">Usar a lista da tela em /api/companies/score e a ficha por ID como amostras de cadastro. Homologar paginação, escopo e cobertura de inativos, contatos e permissões. Cruzar os registros de usuários com vínculos por unidade e verificar duplicidade e relações órfãs.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Confrontar ativos e inativos, registros e vínculos por perfil, responsáveis e unidades. Testar usuários homologados nos escopos web e mobile. Repetir o lote e comparar os IDs e as contagens.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="MIG-04" data-stage="4">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-04 — Perfis e permissões"></label>
@@ -2004,6 +2949,27 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>Visitas, financeiro, compras, Negócios e dashboard, cada tela com carga, segunda execução e conferência com o TeamMove.</p>
   </header>
+<details class="data-panel" id="dados-mig-v1">
+  <summary>API e estrutura de dados <span class="data-status">Carga da V1 · lacunas exigem fonte aprovada</span></summary>
+  <div class="data-content">
+    <h3>Estrutura e ordem da carga</h3>
+    <dl>
+      <div>
+        <dt>Dependências operacionais</dt>
+        <dd>Tipos e templates versionados antes de visitas e respostas. Unidades antes de títulos e pedidos. Workspaces, etapas e catálogo antes de negócios e histórico. Indicadores calculados sobre os dados reconciliados.</dd>
+      </div>
+      <div>
+        <dt>Conferência por tela</dt>
+        <dd>Visitas e checklists por estado/período. Financeiro por unidade, parcela e saldo. Compras por documento, itens e valores. Negócios por etapa, responsável e transições. Dashboard por filtros, período e perfil.</dd>
+      </div>
+    </dl>
+    <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-visitas">Agenda e checklists</a> <a href="#dados-inadimplencia">Títulos e baixas</a> <a href="#dados-compras">Compras e itens</a> <a href="#dados-negocios">Negócios e eventos</a> <a href="#dados-dashboard">Indicadores</a></div>
+    <h3>Validação antes da carga</h3>
+    <p class="postman-note">Usar as amostras confirmadas de atividades, checklists e títulos em aberto na homologação. Para Compras, validar o histórico com uma compra conhecida. Para Negócios, confirmar a correspondência com o Funil de Vendas e obter uma oportunidade visível com histórico. Para inadimplência, homologar a origem das baixas e conciliar os saldos. Comparar os indicadores com a dashboard do legado no mesmo recorte.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Combinar consultas oficiais documentadas com extrações complementares autorizadas. Registrar para cada tela a origem dos campos, registros órfãos, soma e contagens por recorte e o aceite do responsável pela operação.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="MIG-08" data-stage="4">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-08 — Agenda e visitas"></label>
@@ -2091,6 +3057,25 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">6 tarefas</span>
     <p>As telas da Etapa 3, na mesma ordem das ondas.</p>
   </header>
+<details class="data-panel" id="dados-mig-modulos">
+  <summary>API e estrutura de dados <span class="data-status">Carga por onda · pais antes de filhos</span></summary>
+  <div class="data-content">
+    <h3>Estrutura e ordem da carga</h3>
+    <dl>
+      <div>
+        <dt>Onda Atendimento e TI</dt>
+        <dd>Configuração → tickets → conversa, questionários, produtos e anexos → posições do quadro e métricas.</dd>
+      </div>
+      <div>
+        <dt>Ondas Campo, Comunicação e Treinamento</dt>
+        <dd>Cluster, equipe e campanhas → públicos e resultados. Pastas → conteúdos → comunicações, destinatários e audiência. Cursos e trilhas → matrículas e progresso. Preferências após a identidade, integrações por reautorização.</dd>
+      </div>
+    </dl>
+    <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-chamados">Chamados e TI</a> <a href="#dados-campo">Carteira e campo</a> <a href="#dados-vendas">Campanhas de vendas</a> <a href="#dados-conteudos">Conteúdos</a> <a href="#dados-ead">EAD</a> <a href="#dados-uso">Uso e acesso</a> <a href="#dados-conta">Conta e integrações</a></div>
+    <h3>Conferência para a migração</h3>
+    <p>Validar cobertura de anexos, períodos e estados inativos. Guardar vínculos e histórico com as permissões de origem e evitar efeitos de publicação ao importar.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="MIG-14" data-stage="4">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-14 — Chamados e TI"></label>
@@ -2178,6 +3163,26 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <span class="section-count">3 tarefas</span>
     <p>Migração completa ensaiada, plano de corte e retorno e a entrada em operação.</p>
   </header>
+<details class="data-panel" id="dados-virada">
+  <summary>API e estrutura de dados <span class="data-status">Ensaio, conferência e aceite</span></summary>
+  <div class="data-content">
+    <h3>Estrutura e ordem da carga</h3>
+    <dl>
+      <div>
+        <dt>Manifesto e diferenças</dt>
+        <dd>Manifesto(loteId, fontes[], versoes[], contagensOrigem, contagensDestino, totaisFinanceiros, rejeitados, checksums); Divergencia(entidade, chave, campo, tipo, estado, resolucao?). Comparar por módulo e escopo.</dd>
+      </div>
+      <div>
+        <dt>Corte e retorno</dt>
+        <dd>PontoDeCorte(fonte, instante, fuso, cursor?); EvidenciaAceite(modulo, responsavel, criterio, resultado). Usar carga incremental onde o cursor for documentado e homologado. Nos demais casos, ensaiar carga final por recorte, com conferência de alterações e exclusões.</dd>
+      </div>
+    </dl>
+    <h3>Validação antes da carga</h3>
+    <p class="postman-note">As respostas de leitura comprovam acesso e formato nas amostras. O aceite da carga integral exige reconciliar os totais por entidade, verificar vínculos órfãos e reproduzir os casos de negócio nas telas, incluindo baixas financeiras e histórico do funil quando fizerem parte da migração.</p>
+    <h3>Conferência para a migração</h3>
+    <p>Executar um ensaio completo, reprocessar com os mesmos dados e confirmar ausência de duplicações. Validar o backup e retorno, comparar a última carga e religar integrações e notificações após aceite.</p>
+  </div>
+</details>
   <div class="task-list">
 <article class="task" id="MIG-20" data-stage="4">
   <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-20 — Fazer o ensaio geral"></label>
@@ -2333,6 +3338,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       if (hiddenUp(target)) { activeStage = "all"; refresh(); }
     }
     if (target.classList.contains("task")) target.querySelector("details").open = true;
+    if (target.classList.contains("data-panel")) target.open = true;
     const group = target.closest(".workstream");
     for (const link of links) {
       if (group && link.dataset.sectionLink === group.id) link.setAttribute("aria-current", "location");
