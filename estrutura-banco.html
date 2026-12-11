@@ -33,6 +33,7 @@
   @media(max-width:650px){.wrap{width:calc(100% - 24px)}.hero{padding:30px 0 24px}.bar-inner{column-gap:10px}.links{gap:7px 11px}.filterbar{position:static}.catalog,.model-card,.task-card{scroll-margin-top:12px}.filterbar label:first-child{flex-basis:100%}}
   @media print{.filterbar,.bar{display:none}.hero{color:#111;background:white;padding:10px 0}.hero p,.stats dt{color:#111}.wrap{width:100%}.model-card,.task-card,.gap-card{break-inside:avoid}}
   </style>
+  <link rel="stylesheet" href="acompanhamento.css">
 </head>
 <body>
   <header class="bar"><div class="wrap bar-inner">
@@ -50,6 +51,10 @@
     </dl>
   </div></section>
   <main class="wrap">
+    <section class="check-progress check-progress-bank" id="catalog-progress" aria-labelledby="catalog-progress-title" hidden>
+      <h2 id="catalog-progress-title">Progresso da estrutura de banco</h2>
+      <div class="check-meters"></div>
+    </section>
     <section class="box" aria-labelledby="review-title">
       <h2 id="review-title">Revisão da modelagem</h2>
       <p>A Etapa 1 já tem base para modelar usuários, perfis, permissões e associados com dados fictícios. A revisão mantém um cadastro por unidade, separa sessão de evento de acesso e preserva o histórico por meio de versões, vigências e eventos.</p>
@@ -64,7 +69,8 @@
     <div class="filterbar" id="filtros" hidden>
       <label>Buscar por tabela, coluna ou tarefa<input id="search" type="search" autocomplete="off" placeholder="Exemplo · unidade ou VIS-03"></label>
       <label>Etapa de uso<select id="stage"><option value="">Todas</option><option value="1">Etapa 1 · Fundação</option><option value="2">Etapa 2 · Módulos da V1</option><option value="3">Etapa 3 · Expansão por domínio</option><option value="4">Etapa 4 · Migração e homologação</option></select></label>
-      <label>Exibir<select id="kind"><option value="">Todos os itens</option><option value="table">Tabelas</option><option value="view">Consultas</option><option value="task">Tarefas</option></select></label>
+      <label>Exibir<select id="kind"><option value="">Todos os itens</option><option value="table">Tabelas</option><option value="view">Consultas</option><option value="task">Tarefas</option><option value="gap">Pontos a validar</option></select></label>
+      <label>Situação<select id="item-status"><option value="">Todas</option><option value="open">Em aberto</option><option value="done">Concluído</option><option value="blocked">Com impedimento</option></select></label>
       <button type="button" id="clear">Limpar filtros</button><output id="result-count" aria-live="polite"></output>
     </div>
     <p class="empty" id="empty" hidden>Nenhum item corresponde aos filtros. Tente outro termo ou limpe os filtros.</p>
@@ -2950,80 +2956,80 @@
 <a class="task-source" href="index.html#MIG-22">Abrir tarefa no roadmap</a>
 </div></details></div></div></section>
     </section>
-    <section class="catalog" id="lacunas" aria-labelledby="gaps-title">
+    <section class="catalog" id="lacunas" data-catalog aria-labelledby="gaps-title">
       <h2 id="gaps-title">O que ainda precisa ser confirmado</h2>
       <p>Use os pontos da Etapa 1 para fechar a fundação. Os demais entram nas entregas de cada domínio e na homologação da carga.</p>
-      <div class="gap-list"><article class="gap-card">
+      <div class="gap-list"><article class="gap-card" id="validacao-identidade-acesso" data-index-item data-kind="gap" data-stages="1">
 <small>Etapa 1 · Fundação</small>
 <h3>Identidade e cardinalidade de acesso</h3><p>O modelo já cobre identidade, perfil e unidade. Ainda falta saber como o provedor corporativo será usado e como o legado combina perfis, equipe e unidade.</p>
 <p><strong>O que buscar.</strong> Escolher o provedor e reunir uma conta ativa, uma conta desativada e uma conta com dois vínculos. Registrar emissor do login, identificador estável, ativação e revogação. Na matriz, homologar grupo desmarcado com subação marcada, Visualizações, Restrições, escopos sobrepostos e perfil independente.</p>
 <ul class="refs"><li><a href="#demanda-LOGIN-01" title="Definir o provedor de identidade">LOGIN-01</a></li><li><a href="#demanda-ACL-01" title="Transformar as permissões atuais em uma matriz">ACL-01</a></li><li><a href="#demanda-ACL-02" title="Definir o modelo de autorização">ACL-02</a></li><li><a href="#demanda-ACL-06" title="Homologar a matriz de acesso">ACL-06</a></li></ul>
 <ul class="refs"><li><a href="#tabela-identidade" title="Tabela proposta">identidade</a></li><li><a href="#tabela-usuario_perfil" title="Tabela proposta">usuario_perfil</a></li><li><a href="#tabela-usuario_unidade" title="Tabela proposta">usuario_unidade</a></li><li><a href="#tabela-restricao_perfil" title="Tabela proposta">restricao_perfil</a></li><li><a href="#consulta-acesso_efetivo" title="Contrato de consulta">Decisão de acesso</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-cadastros-vinculos" data-index-item data-kind="gap" data-stages="1">
 <small>Etapa 1 · Fundação</small>
 <h3>Cobertura de cadastros, contatos e vínculos</h3><p>A lista de unidades e as fichas responderam no Postman. A amostra de contatos estava vazia e a cobertura de inativos e vínculos ainda não foi conciliada.</p>
 <p><strong>O que buscar.</strong> Obter uma exportação ou recorte autorizado com ativos, inativos, contatos, tipos, naturezas, IDs externos duplicados e uma pessoa ligada a mais de uma unidade. Conferir chaves, paginação e contagens com o TeamMove antes de congelar o contrato.</p>
 <ul class="refs"><li><a href="#demanda-BASE-07" title="Validar o modelo com amostras anonimizadas">BASE-07</a></li><li><a href="#demanda-USR-04" title="Vincular perfis, unidades e responsáveis">USR-04</a></li><li><a href="#demanda-UNID-01" title="Modelar o cadastro único de associados">UNID-01</a></li><li><a href="#demanda-CAD-01" title="Migrar os catálogos e campos do associado">CAD-01</a></li><li><a href="#demanda-CAD-02" title="Tratar IDs de API duplicados">CAD-02</a></li><li><a href="#demanda-MIG-06" title="Associados e contatos">MIG-06</a></li></ul>
 <ul class="refs"><li><a href="#tabela-unidade" title="Tabela proposta">unidade</a></li><li><a href="#tabela-contato" title="Tabela proposta">contato</a></li><li><a href="#tabela-usuario_unidade" title="Tabela proposta">usuario_unidade</a></li><li><a href="#tabela-codigo_externo_unidade" title="Tabela proposta">codigo_externo_unidade</a></li><li><a href="#tabela-referencia_legado" title="Tabela proposta">referencia_legado</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-visitas-checklists" data-index-item data-kind="gap" data-stages="2">
 <small>Etapa 2 · Módulos da V1</small>
 <h3>Ligação de visitas com checklists e anexos</h3><p>As listas e o preenchimento responderam. O histórico das respostas, o relacionamento com a visita e a versão usada em cada aplicação ainda precisam ser fechados.</p>
 <p><strong>O que buscar.</strong> Reunir uma atividade concluída com checklist aprovado, uma alteração ou reabertura e uma resposta com anexo. Conferir o ID de atividade, a versão do template, autoria, cardinalidade e exportação de anexos.</p>
 <ul class="refs"><li><a href="#demanda-VIS-02" title="Modelar atividades e estados">VIS-02</a></li><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-08" title="Agenda e visitas">MIG-08</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 <ul class="refs"><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li><li><a href="#tabela-checklist_versao" title="Tabela proposta">checklist_versao</a></li><li><a href="#tabela-checklist_aplicado" title="Tabela proposta">checklist_aplicado</a></li><li><a href="#tabela-checklist_evento" title="Tabela proposta">checklist_evento</a></li><li><a href="#tabela-checklist_resposta_arquivo" title="Tabela proposta">checklist_resposta_arquivo</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-historico-financeiro" data-index-item data-kind="gap" data-stages="2">
 <small>Etapa 2 · Módulos da V1</small>
 <h3>Chave de título, saldo e histórico financeiro</h3><p>A posição e os títulos em aberto foram confirmados na API da tela. A origem de pagamento, baixa, estorno, renegociação e boleto segue pendente.</p>
 <p><strong>O que buscar.</strong> Obter o layout financeiro homologado e uma parcela vista em duas datas de referência. Incluir baixa parcial, quitação, renegociação e estorno. Definir a chave estável e como reconciliar saldo reportado, movimentos e correções.</p>
 <ul class="refs"><li><a href="#demanda-FIN-01" title="Confirmar a fonte da posição financeira">FIN-01</a></li><li><a href="#demanda-FIN-02" title="Modelar títulos e posição">FIN-02</a></li><li><a href="#demanda-FIN-06" title="Validar a posição com casos de teste">FIN-06</a></li><li><a href="#demanda-MIG-10" title="Posição financeira e títulos">MIG-10</a></li></ul>
 <ul class="refs"><li><a href="#tabela-titulo_financeiro" title="Tabela proposta">titulo_financeiro</a></li><li><a href="#tabela-posicao_titulo" title="Tabela proposta">posicao_titulo</a></li><li><a href="#tabela-baixa_financeira" title="Tabela proposta">baixa_financeira</a></li><li><a href="#tabela-renegociacao_titulo" title="Tabela proposta">renegociacao_titulo</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-compras" data-index-item data-kind="gap" data-stages="2">
 <small>Etapa 2 · Módulos da V1</small>
 <h3>Escopo e fonte de Compras</h3><p>A tela não apareceu no menu disponível. As consultas candidatas retornaram listas vazias.</p>
 <p><strong>O que buscar.</strong> Pedir uma compra conhecida com unidade, fornecedor, documento, itens e status. Confirmar se o fluxo é leitura, pedidos ou aprovação e qual fonte representa o documento e seus estados.</p>
 <ul class="refs"><li><a href="#demanda-COMP-01" title="Levantar o fluxo real de Compras">COMP-01</a></li><li><a href="#demanda-COMP-02" title="Definir o contrato de dados de Compras">COMP-02</a></li><li><a href="#demanda-MIG-11" title="Compras">MIG-11</a></li></ul>
 <ul class="refs"><li><a href="#tabela-compra" title="Tabela proposta">compra</a></li><li><a href="#tabela-compra_item" title="Tabela proposta">compra_item</a></li><li><a href="#tabela-fornecedor" title="Tabela proposta">fornecedor</a></li><li><a href="#tabela-evento_compra" title="Tabela proposta">evento_compra</a></li><li><a href="#consulta-compras_unidade" title="Contrato de consulta">Consulta de compras</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-negocios" data-index-item data-kind="gap" data-stages="2">
 <small>Etapa 2 · Módulos da V1</small>
 <h3>Negócios, funil e histórico</h3><p>O cliente web expõe as consultas do funil. O perfil inspecionado não abriu o quadro, e a lista de funis voltou vazia.</p>
 <p><strong>O que buscar.</strong> Usar um perfil autorizado e uma oportunidade real com fases, troca de responsável, ganho ou perda, reabertura e proposta. Verificar se Negócios é o mesmo fluxo e quais vínculos e efeitos entram na V1.</p>
 <ul class="refs"><li><a href="#demanda-NEG-01" title="Localizar a tela e reunir casos reais">NEG-01</a></li><li><a href="#demanda-NEG-02" title="Documentar estados e transições">NEG-02</a></li><li><a href="#demanda-NEG-06" title="Homologar cada transição">NEG-06</a></li><li><a href="#demanda-MIG-12" title="Negócios">MIG-12</a></li></ul>
 <ul class="refs"><li><a href="#tabela-workspace_comercial" title="Tabela proposta">workspace_comercial</a></li><li><a href="#tabela-etapa_negocio" title="Tabela proposta">etapa_negocio</a></li><li><a href="#tabela-negocio" title="Tabela proposta">negocio</a></li><li><a href="#tabela-regra_transicao_negocio" title="Tabela proposta">regra_transicao_negocio</a></li><li><a href="#tabela-evento_negocio" title="Tabela proposta">evento_negocio</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-dashboard" data-index-item data-kind="gap" data-stages="2">
 <small>Etapa 2 · Módulos da V1</small>
 <h3>Cards da Home e importação de repasse</h3><p>A consulta de indicadores retornou dados. A equivalência das fórmulas e filtros ainda depende da operação.</p>
 <p><strong>O que buscar.</strong> Obter dono, fonte, fórmula, população, exclusões, escopo e recorte esperado de cada card. Pedir a amostra de repasse apenas se um card depender dela. Comparar cada resultado com um recorte conhecido.</p>
 <ul class="refs"><li><a href="#demanda-DASH-01" title="Fechar o catálogo de cards">DASH-01</a></li><li><a href="#demanda-DASH-02" title="Especificar cada indicador">DASH-02</a></li><li><a href="#demanda-DASH-05" title="Validar os cálculos com casos de teste">DASH-05</a></li><li><a href="#demanda-MIG-13" title="Dashboard inicial">MIG-13</a></li></ul>
 <ul class="refs"><li><a href="#tabela-definicao_indicador" title="Tabela proposta">definicao_indicador</a></li><li><a href="#tabela-repasse_unidade" title="Tabela proposta">repasse_unidade</a></li><li><a href="#consulta-dashboard_home" title="Contrato de consulta">Cards da dashboard inicial</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-atendimento-campo" data-index-item data-kind="gap" data-stages="3">
 <small>Etapa 3 · Expansão por domínio</small>
 <h3>Atendimento, carteira e integrações de campo</h3><p>Chamados, clusters e campanhas têm rotas de leitura. Conversas restritas, ordem de Kanban, jornadas e a cobertura histórica precisam de validação.</p>
 <p><strong>O que buscar.</strong> Conferir um ticket reaberto com mensagens e anexos, um calendário com exceção, um histórico de classificação da carteira e uma campanha publicada com suas ocorrências. Confirmar se existe vínculo operacional com SIP e como as agendas serão reautorizadas.</p>
 <ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-CAR-01" title="Implementar o Cluster de Associados">CAR-01</a></li><li><a href="#demanda-CAR-02" title="Cadastrar jornadas de trabalho">CAR-02</a></li><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-CAR-06" title="Sincronizar com Outlook e Google Agenda">CAR-06</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 <ul class="refs"><li><a href="#tabela-chamado" title="Tabela proposta">chamado</a></li><li><a href="#tabela-mensagem_chamado" title="Tabela proposta">mensagem_chamado</a></li><li><a href="#tabela-coluna_workspace" title="Tabela proposta">coluna_workspace</a></li><li><a href="#tabela-regra_sla" title="Tabela proposta">regra_sla</a></li><li><a href="#tabela-unidade_cluster" title="Tabela proposta">unidade_cluster</a></li><li><a href="#tabela-jornada" title="Tabela proposta">jornada</a></li><li><a href="#tabela-campanha_atividade" title="Tabela proposta">campanha_atividade</a></li><li><a href="#tabela-evento_agenda_externa" title="Tabela proposta">evento_agenda_externa</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-campanhas-publicos" data-index-item data-kind="gap" data-stages="3">
 <small>Etapa 3 · Expansão por domínio</small>
 <h3>Campanhas, públicos e uso</h3><p>Listas e agregados já aparecem em algumas fontes, com cobertura ainda insuficiente para o histórico detalhado.</p>
 <p><strong>O que buscar.</strong> Confirmar o evento que conta como venda, os agrupadores e metas por vigência. Levantar regras de público e histórico de comunicados, deduplicação de audiência, retenção de acessos e denominador do report semanal.</p>
 <ul class="refs"><li><a href="#demanda-VEN-02" title="Definir a regra de apuração">VEN-02</a></li><li><a href="#demanda-CONT-03" title="Implementar listas de transmissão">CONT-03</a></li><li><a href="#demanda-CONT-05" title="Entregar a dashboard de audiência">CONT-05</a></li><li><a href="#demanda-USO-01" title="Registrar eventos de acesso">USO-01</a></li><li><a href="#demanda-USO-03" title="Entregar o report semanal">USO-03</a></li><li><a href="#demanda-MIG-16" title="Campanhas de vendas">MIG-16</a></li><li><a href="#demanda-MIG-17" title="Conteúdos e comunicados">MIG-17</a></li><li><a href="#demanda-MIG-19" title="Acessos, uso e conta">MIG-19</a></li></ul>
 <ul class="refs"><li><a href="#tabela-vigencia_campanha_venda" title="Tabela proposta">vigencia_campanha_venda</a></li><li><a href="#tabela-resultado_campanha_venda" title="Tabela proposta">resultado_campanha_venda</a></li><li><a href="#tabela-audiencia" title="Tabela proposta">audiencia</a></li><li><a href="#tabela-destinatario_comunicado" title="Tabela proposta">destinatario_comunicado</a></li><li><a href="#tabela-evento_audiencia" title="Tabela proposta">evento_audiencia</a></li><li><a href="#tabela-evento_acesso" title="Tabela proposta">evento_acesso</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-ead-conta" data-index-item data-kind="gap" data-stages="3">
 <small>Etapa 3 · Expansão por domínio</small>
 <h3>EAD, mídia, notificações e conta</h3><p>O EAD carece de fonte confirmada de cursos, matrículas e progresso. Preferências e notificações têm leituras parciais.</p>
 <p><strong>O que buscar.</strong> Obter um curso com versão e matrícula em andamento, localizar os vínculos de mídia e certificados e confirmar se existe exportação do progresso. Definir os canais de notificação, reativação de conexões e a necessidade de persistência para Novidades e Agentes de IA.</p>
 <ul class="refs"><li><a href="#demanda-EAD-01" title="Implementar cursos">EAD-01</a></li><li><a href="#demanda-EAD-03" title="Entregar o catálogo do aluno">EAD-03</a></li><li><a href="#demanda-CONTA-02" title="Montar a matriz de notificações">CONTA-02</a></li><li><a href="#demanda-CONTA-03" title="Enviar e-mail pelo Outlook">CONTA-03</a></li><li><a href="#demanda-CONTA-04" title="Decidir Novidades e Agentes de IA">CONTA-04</a></li><li><a href="#demanda-MIG-18" title="EAD">MIG-18</a></li><li><a href="#demanda-MIG-19" title="Acessos, uso e conta">MIG-19</a></li></ul>
 <ul class="refs"><li><a href="#tabela-curso" title="Tabela proposta">curso</a></li><li><a href="#tabela-versao_curso" title="Tabela proposta">versao_curso</a></li><li><a href="#tabela-matricula" title="Tabela proposta">matricula</a></li><li><a href="#tabela-progresso_aula" title="Tabela proposta">progresso_aula</a></li><li><a href="#tabela-preferencia_notificacao" title="Tabela proposta">preferencia_notificacao</a></li><li><a href="#tabela-conexao_integracao" title="Tabela proposta">conexao_integracao</a></li><li><a href="#tabela-assinatura_push" title="Tabela proposta">assinatura_push</a></li></ul>
 </article>
-<article class="gap-card">
+<article class="gap-card" id="validacao-corte-carga" data-index-item data-kind="gap" data-stages="4">
 <small>Etapa 4 · Migração e homologação</small>
 <h3>Cobertura do corte e da carga integral</h3><p>As respostas HTTP demonstram a amostra. A migração integral precisa de fonte, recorte e regras de reconciliação por entidade.</p>
 <p><strong>O que buscar.</strong> Definir chave, cobertura e paginação por fonte; tratar exclusões e alterações tardias; aprovar política para inativos, arquivos e eventos históricos; repetir o ensaio, conferir contagens, somas, órfãos e efeitos externos e registrar o retorno possível.</p>
@@ -3033,25 +3039,71 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="index.html">Voltar ao roadmap</a></div></footer>
+  <script src="acompanhamento.js"></script>
   <script>
   (() => {
+    const checklist = window.SpaceMasterChecklist;
     const items = [...document.querySelectorAll('[data-index-item]')];
     const groups = [...document.querySelectorAll('[data-group]')];
     const catalogs = [...document.querySelectorAll('[data-catalog]')];
     const input = document.querySelector('#search');
     const stage = document.querySelector('#stage');
     const kind = document.querySelector('#kind');
+    const situation = document.querySelector('#item-status');
     const message = document.querySelector('#result-count');
     const empty = document.querySelector('#empty');
     const searchKey = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const index = new Map(items.map(item => [item, searchKey(item.textContent)]));
+
+    function itemKey(item) {
+      const id = item.id.slice(item.id.indexOf('-') + 1);
+      const type = { table: 'tabela', view: 'consulta', task: 'tarefa', gap: 'validacao' };
+      return type[item.dataset.kind] + ':' + id;
+    }
+
+    const progress = document.querySelector('#catalog-progress');
+    const meters = progress.querySelector('.check-meters');
+    const groupsByKind = [
+      ['table', 'Tabelas'],
+      ['view', 'Contratos de consulta'],
+      ['gap', 'Pontos a validar'],
+      ['task', 'Tarefas do roadmap']
+    ];
+    for (const [type, label] of groupsByKind) {
+      checklist.meter(meters, label, items.filter(item => item.dataset.kind === type).map(itemKey));
+    }
+    checklist.backup(progress);
+
+    for (const stageGroup of document.querySelectorAll('.task-stage')) {
+      const number = stageGroup.id.split('-').at(-1);
+      const title = 'Etapa ' + number;
+      const panel = document.createElement('div');
+      panel.className = 'check-branch';
+      stageGroup.querySelector('h3').after(panel);
+      checklist.track('etapa:' + number, panel, title);
+      const taskKeys = [...stageGroup.querySelectorAll('.task-card')].map(itemKey);
+      checklist.meter(panel, 'Tarefas da ' + title, taskKeys);
+    }
+
+    for (const item of items) {
+      const summary = item.querySelector('summary, h3');
+      const title = summary.textContent.replace(/\s+/g, ' ').trim();
+      let body = item.querySelector('.card-body');
+      if (!body) {
+        body = document.createElement('div');
+        item.append(body);
+      }
+      checklist.track(itemKey(item), body, title, summary);
+    }
+
     function applyFilters() {
       const query = searchKey(input.value.trim()).split(/\s+/).filter(Boolean);
       let visible = 0;
       for (const item of items) {
         const matchesStage = !stage.value || item.dataset.stages.split(',').includes(stage.value);
         const matchesKind = !kind.value || item.dataset.kind === kind.value;
-        item.hidden = !(matchesStage && matchesKind && query.every(term => index.get(item).includes(term)));
+        const matchesStatus = !situation.value || checklist.status(itemKey(item)) === situation.value;
+        item.hidden = !(matchesStage && matchesKind && matchesStatus && query.every(term => index.get(item).includes(term)));
         visible += Number(!item.hidden);
       }
       for (const group of [...groups, ...catalogs]) group.hidden = !group.querySelector('[data-index-item]:not([hidden])');
@@ -3062,6 +3114,7 @@
       input.value = '';
       stage.value = '';
       kind.value = '';
+      situation.value = '';
       applyFilters();
     }
     function reveal(hash) {
@@ -3071,7 +3124,12 @@
       if (target.closest('[hidden]')) resetFilters();
       if (target instanceof HTMLDetailsElement) target.open = true;
     }
-    for (const control of [input, stage, kind]) control.addEventListener('input', applyFilters);
+    for (const control of [input, stage, kind, situation]) control.addEventListener('input', applyFilters);
+    checklist.subscribe(() => {
+      const focused = document.activeElement?.closest('[data-index-item]');
+      applyFilters();
+      if (focused?.hidden) situation.focus();
+    });
     document.querySelector('#clear').addEventListener('click', resetFilters);
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
@@ -3079,6 +3137,7 @@
     });
     window.addEventListener('hashchange', () => reveal(location.hash));
     document.querySelector('#filtros').hidden = false;
+    progress.hidden = false;
     applyFilters();
     reveal(location.hash);
   })();
