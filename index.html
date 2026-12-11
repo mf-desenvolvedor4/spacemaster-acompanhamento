@@ -463,7 +463,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             </dl>
             <p>Os totais cobrem toda a API documentada. Entre as rotas sem execução, 21 precisavam de IDs ou filtros válidos e 15 ficaram fora da consulta de leitura. O reteste usou uma unidade obtida pela API. Os resultados refletem o perfil, os filtros e as amostras usados no Postman.</p>
             <p>Na V1, cada rota exibe o retorno observado. Um <strong>200 com lista vazia</strong> confirma a resposta no recorte, com a cobertura dos dados ainda pendente. As pendências de cada frente alimentam a <a href="#dados-mig-v1">homologação da carga</a>.</p>
-            <p><strong>Rodada complementar das telas V1.</strong> A coleção TeamMove - Consultas das telas V1 reuniu 24 consultas. Vinte retornaram HTTP 200 no Postman, considerando a renovação da sessão, e quatro dependeram de um contato ou de IDs de funil e oportunidade que a amostra não forneceu. A lista de associados, os títulos em aberto e os checklists tiveram dados de amostra. A tela de Compras e o quadro de Negócios ainda precisam de homologação com o perfil da operação.</p>
+            <p><strong>Rodada complementar das telas V1.</strong> A coleção TeamMove - Consultas das telas V1 reuniu 24 consultas. Vinte retornaram HTTP 200 no Postman, considerando a renovação da sessão, e quatro dependeram de um contato ou de IDs de funil e oportunidade que a amostra não forneceu. A lista de associados, os títulos em aberto e os checklists tiveram dados de amostra. Na conferência no navegador, Compras ficou sem tela acessível no menu e o Funil de Vendas exibiu falta de permissão. A validação comercial da carga depende de amostras acessíveis à operação.</p>
           </section>
         </section>
 <div class="stage" id="etapa-1" data-stage-block="1">
@@ -1637,7 +1637,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <details class="data-panel" id="dados-compras">
   <summary>API e estrutura de dados <span class="data-status">Fontes comerciais responderam vazias · aderência a confirmar</span></summary>
   <div class="data-content">
-    <p>O cliente web tem consultas de últimas compras e histórico comercial. A tela específica chamada Compras pela operação não apareceu no menu do perfil testado, então a correspondência com os pedidos ou a carteira precisa ser homologada.</p>
+    <p>O cliente web tem consultas de últimas compras e histórico comercial. No navegador, o perfil testado exibiu a Lista de Associados e a Posição Financeira, sem entrada de Compras no menu e sem uma área comercial visível na ficha de unidade amostrada. O acesso de um perfil da operação ainda é necessário para identificar a tela e sua fonte.</p>
     <h3>Leitura no TeamMove</h3>
     <dl>
       <div>
@@ -1872,7 +1872,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <details class="data-panel" id="dados-negocios">
   <summary>API e estrutura de dados <span class="data-status">Funil localizado · listas vazias no perfil testado</span></summary>
   <div class="data-content">
-    <p>O cliente web contém o Funil de Vendas, com quadro, fases, oportunidades e linha do tempo. O menu do perfil testado não exibiu essa tela. Confirmar se esse é o fluxo que a operação chama de Negócios.</p>
+    <p>O cliente web contém o Funil de Vendas, com quadro, fases, oportunidades e linha do tempo. Ao abrir <code>/funil-vendas</code> no navegador, o TeamMove informou que o perfil não possui permissão para a página. Confirmar com um perfil autorizado se esse fluxo corresponde à tela de Negócios.</p>
     <h3>Leitura no TeamMove</h3>
     <dl>
       <div>
@@ -1931,7 +1931,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       </div>
     </dl>
     <h3>Teste no Postman e pendências</h3>
-    <p class="postman-note">Permissões e lista de funis passaram de HTTP 401 para HTTP 200 depois da renovação da sessão. A lista retornou vazia, por isso o quadro, o detalhe e a linha do tempo ficaram sem IDs de amostra. Homologar com um perfil que veja um funil e comparar oportunidades, fases, histórico, propostas e transições com a operação.</p>
+    <p class="postman-note">Permissões e lista de funis passaram de HTTP 401 para HTTP 200 depois da renovação da sessão. Na rodada registrada no Postman, o HTTP 200 da lista veio sem funis no escopo usado. O quadro, o detalhe e a linha do tempo ficaram sem IDs de amostra. Repetir com um perfil que veja um funil e verificar oportunidades, fases, histórico, propostas e transições.</p>
     <h3>Conferência para a migração</h3>
     <p>Confirmar com a operação que a tela usa o Funil de Vendas e testar um funil acessível pelo perfil homologado. Validar a correspondência do quadro, detalhe e linha do tempo com as propostas, responsáveis e transições reais.</p>
   </div>
@@ -2965,7 +2965,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     </dl>
     <div class="data-jumps" aria-label="Contratos relacionados"><a href="#dados-visitas">Agenda e checklists</a> <a href="#dados-inadimplencia">Títulos e baixas</a> <a href="#dados-compras">Compras e itens</a> <a href="#dados-negocios">Negócios e eventos</a> <a href="#dados-dashboard">Indicadores</a></div>
     <h3>Validação antes da carga</h3>
-    <p class="postman-note">Usar as amostras confirmadas de atividades, checklists e títulos em aberto na homologação. Para Compras, validar o histórico com uma compra conhecida. Para Negócios, confirmar a correspondência com o Funil de Vendas e obter uma oportunidade visível com histórico. Para inadimplência, homologar a origem das baixas e conciliar os saldos. Comparar os indicadores com a dashboard do legado no mesmo recorte.</p>
+    <p class="postman-note">Usar as amostras confirmadas de atividades, checklists e títulos em aberto na homologação. Para Compras, acessar a tela com o perfil da operação e usar uma compra conhecida para confirmar a fonte e seus itens. Para Negócios, usar um perfil com acesso ao Funil de Vendas e uma oportunidade visível para testar quadro, detalhe e linha do tempo no Postman. Para inadimplência, homologar a origem das baixas e conciliar os saldos. Comparar os indicadores com a dashboard do legado no mesmo recorte.</p>
     <h3>Conferência para a migração</h3>
     <p>Combinar consultas oficiais documentadas com extrações complementares autorizadas. Registrar para cada tela a origem dos campos, registros órfãos, soma e contagens por recorte e o aceite do responsável pela operação.</p>
   </div>
