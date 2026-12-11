@@ -68,6 +68,9 @@
   font-weight: 650;
 }
 .check-note { display: grid; gap: 5px; font-size: 13px; font-weight: 650; }
+.check-origem { margin: 0; color: var(--masterone-cinza); font-size: 12px; }
+.check-origem a { color: var(--masterone-preto); font-weight: 650; }
+.check-editor select:disabled { opacity: 1; color: var(--masterone-preto); background: var(--masterone-geada); border-style: dashed; cursor: not-allowed; }
 .check-editor select, .check-editor textarea, .check-actions button {
   color: var(--masterone-preto);
   background: var(--masterone-superficie);
