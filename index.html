@@ -87,14 +87,6 @@ button { cursor: pointer; }
 
 .workspace { display: grid; grid-template-columns: 242px minmax(0, 1fr); align-items: start; gap: clamp(24px, 4.5vw, 68px); padding-block: 38px 64px; }
 .sidebar { position: sticky; top: 22px; align-self: start; }
-.progress-card { padding: 17px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
-.progress-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 670; }
-.progress-heading output { font: 700 13px/1.3 ui-monospace, Consolas, monospace; white-space: nowrap; }
-progress { display: block; appearance: none; width: 100%; height: 7px; border: 0; border-radius: 10px; background: #e9e9e9; overflow: hidden; }
-progress::-webkit-progress-bar { background: #e9e9e9; border-radius: 10px; }
-progress::-webkit-progress-value { background: #202020; border-radius: 10px; }
-progress::-moz-progress-bar { background: #202020; border-radius: 10px; }
-.progress-note { margin: 10px 0 0; color: var(--hint); font-size: 12px; }
 .section-nav { padding-top: 25px; }
 .section-nav h2 { margin: 0 0 6px; padding-inline: 11px; color: var(--hint); font-size: 11px; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
 .section-nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 10px; margin-block: 2px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; color: #333; font-size: 13px; font-weight: 620; }
@@ -125,7 +117,7 @@ progress::-moz-progress-bar { background: #202020; border-radius: 10px; }
 .task:hover { border-color: #adadad; }
 .task:target { outline: 2px solid #535353; outline-offset: 3px; }
 .task summary {
-  padding: 13px 17px 13px 49px;
+  padding: 13px 17px;
   min-height: 58px;
   list-style: none;
   cursor: pointer;
@@ -142,10 +134,7 @@ progress::-moz-progress-bar { background: #202020; border-radius: 10px; }
 .task-title { font-size: 15px; font-weight: 670; min-width: 0; }
 .chevron { width: 8px; height: 8px; margin-inline: auto; border-right: 1.5px solid #555; border-bottom: 1.5px solid #555; transform: rotate(45deg) translate(-1px,-1px); }
 details[open] .chevron { transform: rotate(225deg) translate(-1px,-1px); }
-.task-check { position: absolute; z-index: 1; top: 12px; left: 10px; display: grid; place-items: center; width: 32px; height: 32px; cursor: pointer; border-radius: 5px; }
-.task-check:hover { background: #ededed; }
-.task-check input { margin: 0; width: 17px; height: 17px; cursor: pointer; accent-color: #171717; }
-.task-body { padding: 15px 19px 18px 49px; }
+.task-body { padding: 15px 19px 18px; }
 .task-body > p { margin: 0 0 13px; color: #3d3d3d; font-size: 14px; }
 .task-meta { margin: 0; display: grid; gap: 9px; }
 .task-meta > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: baseline; gap: 8px; }
@@ -181,18 +170,15 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   .reference-row dt { font-size: 12px; line-height: 1.35; }
   .workspace { display: block; padding-block: 22px 45px; }
   .sidebar { position: static; margin-bottom: 21px; }
-  .progress-card { padding: 13px 15px; }
   .section-nav { padding-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
   .section-nav h2 { width: 100%; margin: 3px 0 0; padding-inline: 1px; }
   .section-nav a { padding: 5px 7px; background: #fff; border-color: var(--line); font-size: 12px; }
   .toolbar { margin-bottom: 23px; }
   .search-field { max-width: 100%; flex-basis: 100%; }
   .workstream { margin-bottom: 33px; }
-  .task summary { grid-template-columns: minmax(0,1fr) 14px; gap: 1px 6px; padding: 9px 12px 9px 44px; }
+  .task summary { grid-template-columns: minmax(0,1fr) 14px; gap: 1px 6px; padding: 9px 12px; }
   .task-code { grid-column: 1; }
   .task-title { grid-column: 1; grid-row: 2; }
-  .chevron { grid-column: 2; grid-row: 1 / 3; }
-  .task-check { left: 7px; top: 13px; }
   .task-body { padding: 13px 13px 16px 15px; }
   .task-meta > div { grid-template-columns: 1fr; gap: 3px; }
   .gate { padding: 20px; }
@@ -210,7 +196,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   .reference { margin-block: 12px; }
   .reference dl { display: flex; gap: 20px; }
   .reference-row { padding: 0; border: 0; gap: 8px; }
-  .sidebar, .toolbar, .hero-links, .task-check, .chevron, .empty, .skip { display: none !important; }
+  .sidebar, .toolbar, .hero-links, .chevron, .empty, .skip { display: none !important; }
   .task[hidden], .workstream[hidden] { display: block !important; }
   .task { break-inside: avoid; }
   .task summary, .task-body { padding-left: 14px; }
@@ -228,9 +214,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 .stage-kicker { color: var(--hint); font-size: 13px; font-weight: 640; }
 .stage-head h2 { margin: 2px 0 6px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; font-weight: 700; letter-spacing: -.055em; }
 .stage-head p { margin: 0; max-width: 70ch; color: var(--secondary); font-size: 15px; }
-.stage-progress { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 12px; color: var(--secondary); }
-.stage-progress output { font: 650 12px/1.3 ui-monospace, Consolas, monospace; color: var(--ink); }
-.stage-progress:first-of-type { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--soft); }
 .section-nav h3.nav-stage { margin: 16px 0 4px; padding-inline: 11px; font-size: 12px; font-weight: 720; }
 .section-nav h3.nav-stage a { display: inline; padding: 0; margin: 0; border: 0; color: var(--ink); font-size: 12px; }
 .section-nav h3.nav-stage a:hover { background: none; text-decoration: underline; }
@@ -344,6 +327,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 @media (max-width: 540px) { .stage-one-plan { padding: 13px; } }
 @media print { .stage-one-steps li { break-inside: avoid; } .stage-one-plan-table table { min-width: 0; } }
   </style>
+  <link rel="stylesheet" href="acompanhamento.css">
 </head>
 <body id="inicio">
   <a class="skip" href="#tarefas">Pular para as tarefas</a>
@@ -379,15 +363,10 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     </section>
     <div class="shell workspace">
       <aside class="sidebar">
-        <div class="progress-card" hidden>
-          <div class="progress-heading">
-            <label for="progress">Tarefas concluídas</label>
-            <output id="progress-text">0 / 123</output>
-          </div>
-          <progress id="progress" max="123" value="0"></progress>
-          <div class="stage-progress"><span>Etapa 1</span><output data-stage-progress="1">0 / 35</output></div><div class="stage-progress"><span>Etapa 2</span><output data-stage-progress="2">0 / 33</output></div><div class="stage-progress"><span>Etapa 3</span><output data-stage-progress="3">0 / 33</output></div><div class="stage-progress"><span>Etapa 4</span><output data-stage-progress="4">0 / 22</output></div>
-          <p class="progress-note" id="storage-note">O progresso fica salvo neste navegador.</p>
-        </div>
+        <section class="check-progress" id="roadmap-progress" aria-labelledby="roadmap-progress-title" hidden>
+          <h2 id="roadmap-progress-title">Progresso do roadmap</h2>
+          <div class="check-meters"></div>
+        </section>
         <nav class="section-nav" aria-labelledby="workstreams-title">
           <h2 id="workstreams-title">Frentes de trabalho</h2>
           <a href="#api-dados">API e dados da migração</a>
@@ -442,6 +421,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
               <button type="button" data-filter="all" aria-pressed="true">Todas</button>
               <button type="button" data-filter="open" aria-pressed="false">Em aberto</button>
               <button type="button" data-filter="done" aria-pressed="false">Concluídas</button>
+              <button type="button" data-filter="blocked" aria-pressed="false">Com impedimento</button>
             </div>
           </div>
         </div>
@@ -623,7 +603,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="BASE-01" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-01 — Criar a estrutura do projeto"></label>
   <details open>
     <summary><span class="task-code">BASE-01</span><span class="task-title">Criar a estrutura do projeto</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -637,7 +616,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-02" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-02 — Preparar os ambientes e os segredos"></label>
   <details>
     <summary><span class="task-code">BASE-02</span><span class="task-title">Preparar os ambientes e os segredos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -651,7 +629,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-03" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-03 — Criar o banco e as migrações versionadas"></label>
   <details>
     <summary><span class="task-code">BASE-03</span><span class="task-title">Criar o banco e as migrações versionadas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -665,7 +642,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-04" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-04 — Padronizar os contratos da API"></label>
   <details>
     <summary><span class="task-code">BASE-04</span><span class="task-title">Padronizar os contratos da API</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -679,7 +655,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-05" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-05 — Configurar publicação e recuperação"></label>
   <details>
     <summary><span class="task-code">BASE-05</span><span class="task-title">Configurar publicação e recuperação</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -693,7 +668,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-06" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-06 — Preparar as interfaces iniciais"></label>
   <details>
     <summary><span class="task-code">BASE-06</span><span class="task-title">Preparar as interfaces iniciais</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -707,7 +681,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-07" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-07 — Validar o modelo com amostras anonimizadas"></label>
   <details>
     <summary><span class="task-code">BASE-07</span><span class="task-title">Validar o modelo com amostras anonimizadas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -721,7 +694,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="BASE-08" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir BASE-08 — Montar a base fictícia de referência"></label>
   <details>
     <summary><span class="task-code">BASE-08</span><span class="task-title">Montar a base fictícia de referência</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -772,7 +744,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="LOGIN-01" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-01 — Definir o provedor de identidade"></label>
   <details>
     <summary><span class="task-code">LOGIN-01</span><span class="task-title">Definir o provedor de identidade</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -786,7 +757,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="LOGIN-02" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-02 — Implementar login e logout no web"></label>
   <details>
     <summary><span class="task-code">LOGIN-02</span><span class="task-title">Implementar login e logout no web</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -800,7 +770,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="LOGIN-03" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-03 — Implementar login e logout no mobile"></label>
   <details>
     <summary><span class="task-code">LOGIN-03</span><span class="task-title">Implementar login e logout no mobile</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -814,7 +783,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="LOGIN-04" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-04 — Validar sessão na API"></label>
   <details>
     <summary><span class="task-code">LOGIN-04</span><span class="task-title">Validar sessão na API</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -828,7 +796,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="LOGIN-05" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-05 — Operar ativação, recuperação e revogação"></label>
   <details>
     <summary><span class="task-code">LOGIN-05</span><span class="task-title">Operar ativação, recuperação e revogação</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -842,7 +809,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="LOGIN-06" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir LOGIN-06 — Homologar os cenários de autenticação"></label>
   <details>
     <summary><span class="task-code">LOGIN-06</span><span class="task-title">Homologar os cenários de autenticação</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -901,7 +867,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="USR-01" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-01 — Modelar usuário e identificadores"></label>
   <details>
     <summary><span class="task-code">USR-01</span><span class="task-title">Modelar usuário e identificadores</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -915,7 +880,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USR-02" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-02 — Criar a listagem e a ficha administrativa"></label>
   <details>
     <summary><span class="task-code">USR-02</span><span class="task-title">Criar a listagem e a ficha administrativa</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -929,7 +893,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USR-03" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-03 — Implementar cadastro, edição e desativação"></label>
   <details>
     <summary><span class="task-code">USR-03</span><span class="task-title">Implementar cadastro, edição e desativação</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -943,7 +906,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USR-04" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-04 — Vincular perfis, unidades e responsáveis"></label>
   <details>
     <summary><span class="task-code">USR-04</span><span class="task-title">Vincular perfis, unidades e responsáveis</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -957,7 +919,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USR-05" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USR-05 — Testar os controles administrativos"></label>
   <details>
     <summary><span class="task-code">USR-05</span><span class="task-title">Testar os controles administrativos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1011,7 +972,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="PERF-01" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-01 — Modelar o catálogo e a hierarquia"></label>
   <details>
     <summary><span class="task-code">PERF-01</span><span class="task-title">Modelar o catálogo e a hierarquia</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1025,7 +985,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="PERF-02" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-02 — Criar a administração de perfis"></label>
   <details>
     <summary><span class="task-code">PERF-02</span><span class="task-title">Criar a administração de perfis</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1039,7 +998,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="PERF-03" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-03 — Definir as regras de visibilidade do perfil"></label>
   <details>
     <summary><span class="task-code">PERF-03</span><span class="task-title">Definir as regras de visibilidade do perfil</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1053,7 +1011,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="PERF-04" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-04 — Carregar os 63 perfis de referência"></label>
   <details>
     <summary><span class="task-code">PERF-04</span><span class="task-title">Carregar os 63 perfis de referência</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1067,7 +1024,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="PERF-05" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir PERF-05 — Conferir perfis e vínculos em homologação"></label>
   <details>
     <summary><span class="task-code">PERF-05</span><span class="task-title">Conferir perfis e vínculos em homologação</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1128,7 +1084,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="ACL-01" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-01 — Transformar as permissões atuais em uma matriz"></label>
   <details>
     <summary><span class="task-code">ACL-01</span><span class="task-title">Transformar as permissões atuais em uma matriz</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1142,7 +1097,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="ACL-02" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-02 — Definir o modelo de autorização"></label>
   <details>
     <summary><span class="task-code">ACL-02</span><span class="task-title">Definir o modelo de autorização</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1156,7 +1110,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="ACL-03" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-03 — Migrar marcações e validar a regra efetiva"></label>
   <details>
     <summary><span class="task-code">ACL-03</span><span class="task-title">Migrar marcações e validar a regra efetiva</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1170,7 +1123,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="ACL-04" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-04 — Aplicar as permissões na API"></label>
   <details>
     <summary><span class="task-code">ACL-04</span><span class="task-title">Aplicar as permissões na API</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1184,7 +1136,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="ACL-05" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-05 — Refletir as regras no web e no app"></label>
   <details>
     <summary><span class="task-code">ACL-05</span><span class="task-title">Refletir as regras no web e no app</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1198,7 +1149,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="ACL-06" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir ACL-06 — Homologar a matriz de acesso"></label>
   <details>
     <summary><span class="task-code">ACL-06</span><span class="task-title">Homologar a matriz de acesso</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1296,7 +1246,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="UNID-01" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-01 — Modelar o cadastro único de associados"></label>
   <details>
     <summary><span class="task-code">UNID-01</span><span class="task-title">Modelar o cadastro único de associados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1310,7 +1259,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="UNID-02" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-02 — Criar a listagem e a ficha de associados"></label>
   <details>
     <summary><span class="task-code">UNID-02</span><span class="task-title">Criar a listagem e a ficha de associados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1324,7 +1272,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="UNID-03" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-03 — Vincular contas às unidades do cadastro"></label>
   <details>
     <summary><span class="task-code">UNID-03</span><span class="task-title">Vincular contas às unidades do cadastro</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1338,7 +1285,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="UNID-04" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-04 — Testar o acesso entre unidades"></label>
   <details>
     <summary><span class="task-code">UNID-04</span><span class="task-title">Testar o acesso entre unidades</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1352,7 +1298,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="UNID-05" data-stage="1">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir UNID-05 — Homologar a fundação integrada"></label>
   <details>
     <summary><span class="task-code">UNID-05</span><span class="task-title">Homologar a fundação integrada</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1412,7 +1357,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="CAD-01" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-01 — Migrar os catálogos e campos do associado"></label>
   <details>
     <summary><span class="task-code">CAD-01</span><span class="task-title">Migrar os catálogos e campos do associado</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1426,7 +1370,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAD-02" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-02 — Tratar IDs de API duplicados"></label>
   <details>
     <summary><span class="task-code">CAD-02</span><span class="task-title">Tratar IDs de API duplicados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1440,7 +1383,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAD-03" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-03 — Consolidar a ficha do associado"></label>
   <details>
     <summary><span class="task-code">CAD-03</span><span class="task-title">Consolidar a ficha do associado</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1454,7 +1396,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAD-04" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-04 — Levar a busca e a ficha ao app"></label>
   <details>
     <summary><span class="task-code">CAD-04</span><span class="task-title">Levar a busca e a ficha ao app</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1468,7 +1409,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAD-05" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAD-05 — Aplicar a hierarquia de responsável"></label>
   <details>
     <summary><span class="task-code">CAD-05</span><span class="task-title">Aplicar a hierarquia de responsável</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1558,7 +1498,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="VIS-01" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-01 — Fechar os tipos de atividade da V1"></label>
   <details>
     <summary><span class="task-code">VIS-01</span><span class="task-title">Fechar os tipos de atividade da V1</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1572,7 +1511,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VIS-02" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-02 — Modelar atividades e estados"></label>
   <details>
     <summary><span class="task-code">VIS-02</span><span class="task-title">Modelar atividades e estados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1586,7 +1524,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VIS-03" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-03 — Implementar checklists com versão"></label>
   <details>
     <summary><span class="task-code">VIS-03</span><span class="task-title">Implementar checklists com versão</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1600,7 +1537,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VIS-04" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-04 — Entregar a agenda no web"></label>
   <details>
     <summary><span class="task-code">VIS-04</span><span class="task-title">Entregar a agenda no web</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1614,7 +1550,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VIS-05" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-05 — Executar visitas no app"></label>
   <details>
     <summary><span class="task-code">VIS-05</span><span class="task-title">Executar visitas no app</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1628,7 +1563,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VIS-06" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VIS-06 — Homologar o fluxo de visitas"></label>
   <details>
     <summary><span class="task-code">VIS-06</span><span class="task-title">Homologar o fluxo de visitas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1698,7 +1632,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="FIN-01" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-01 — Confirmar a fonte da posição financeira"></label>
   <details>
     <summary><span class="task-code">FIN-01</span><span class="task-title">Confirmar a fonte da posição financeira</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1712,7 +1645,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="FIN-02" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-02 — Modelar títulos e posição"></label>
   <details>
     <summary><span class="task-code">FIN-02</span><span class="task-title">Modelar títulos e posição</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1726,7 +1658,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="FIN-03" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-03 — Implementar a importação de títulos"></label>
   <details>
     <summary><span class="task-code">FIN-03</span><span class="task-title">Implementar a importação de títulos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1740,7 +1671,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="FIN-04" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-04 — Entregar a posição financeira no web"></label>
   <details>
     <summary><span class="task-code">FIN-04</span><span class="task-title">Entregar a posição financeira no web</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1754,7 +1684,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="FIN-05" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-05 — Mostrar os títulos na ficha"></label>
   <details>
     <summary><span class="task-code">FIN-05</span><span class="task-title">Mostrar os títulos na ficha</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1768,7 +1697,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="FIN-06" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir FIN-06 — Validar a posição com casos de teste"></label>
   <details>
     <summary><span class="task-code">FIN-06</span><span class="task-title">Validar a posição com casos de teste</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1846,7 +1774,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="COMP-01" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-01 — Levantar o fluxo real de Compras"></label>
   <details>
     <summary><span class="task-code">COMP-01</span><span class="task-title">Levantar o fluxo real de Compras</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1860,7 +1787,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="COMP-02" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-02 — Definir o contrato de dados de Compras"></label>
   <details>
     <summary><span class="task-code">COMP-02</span><span class="task-title">Definir o contrato de dados de Compras</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1874,7 +1800,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="COMP-03" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-03 — Modelar e importar compras"></label>
   <details>
     <summary><span class="task-code">COMP-03</span><span class="task-title">Modelar e importar compras</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1888,7 +1813,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="COMP-04" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-04 — Entregar a consulta de compras"></label>
   <details>
     <summary><span class="task-code">COMP-04</span><span class="task-title">Entregar a consulta de compras</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1902,7 +1826,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="COMP-05" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir COMP-05 — Homologar o fluxo de Compras"></label>
   <details>
     <summary><span class="task-code">COMP-05</span><span class="task-title">Homologar o fluxo de Compras</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1957,7 +1880,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="DASH-01" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-01 — Fechar o catálogo de cards"></label>
   <details>
     <summary><span class="task-code">DASH-01</span><span class="task-title">Fechar o catálogo de cards</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1971,7 +1893,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="DASH-02" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-02 — Especificar cada indicador"></label>
   <details>
     <summary><span class="task-code">DASH-02</span><span class="task-title">Especificar cada indicador</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1985,7 +1906,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="DASH-03" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-03 — Calcular os indicadores no servidor"></label>
   <details>
     <summary><span class="task-code">DASH-03</span><span class="task-title">Calcular os indicadores no servidor</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -1999,7 +1919,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="DASH-04" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-04 — Entregar a dashboard no web"></label>
   <details>
     <summary><span class="task-code">DASH-04</span><span class="task-title">Entregar a dashboard no web</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2013,7 +1932,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="DASH-05" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir DASH-05 — Validar os cálculos com casos de teste"></label>
   <details>
     <summary><span class="task-code">DASH-05</span><span class="task-title">Validar os cálculos com casos de teste</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2103,7 +2021,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="NEG-01" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-01 — Localizar a tela e reunir casos reais"></label>
   <details>
     <summary><span class="task-code">NEG-01</span><span class="task-title">Localizar a tela e reunir casos reais</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2117,7 +2034,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="NEG-02" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-02 — Documentar estados e transições"></label>
   <details>
     <summary><span class="task-code">NEG-02</span><span class="task-title">Documentar estados e transições</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2131,7 +2047,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="NEG-03" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-03 — Modelar o negócio e o histórico"></label>
   <details>
     <summary><span class="task-code">NEG-03</span><span class="task-title">Modelar o negócio e o histórico</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2145,7 +2060,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="NEG-04" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-04 — Implementar as transições na API"></label>
   <details>
     <summary><span class="task-code">NEG-04</span><span class="task-title">Implementar as transições na API</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2159,7 +2073,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="NEG-05" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-05 — Entregar lista, detalhe e histórico"></label>
   <details>
     <summary><span class="task-code">NEG-05</span><span class="task-title">Entregar lista, detalhe e histórico</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2173,7 +2086,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="NEG-06" data-stage="2">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir NEG-06 — Homologar cada transição"></label>
   <details>
     <summary><span class="task-code">NEG-06</span><span class="task-title">Homologar cada transição</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2264,7 +2176,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="CHA-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-01 — Implementar as configurações de Chamados"></label>
   <details>
     <summary><span class="task-code">CHA-01</span><span class="task-title">Implementar as configurações de Chamados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2278,7 +2189,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CHA-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-02 — Modelar ticket, conversa e anexos"></label>
   <details>
     <summary><span class="task-code">CHA-02</span><span class="task-title">Modelar ticket, conversa e anexos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2292,7 +2202,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CHA-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-03 — Definir prazo, SLA e transições"></label>
   <details>
     <summary><span class="task-code">CHA-03</span><span class="task-title">Definir prazo, SLA e transições</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2306,7 +2215,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CHA-04" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-04 — Entregar lista, ficha e ações de tickets"></label>
   <details>
     <summary><span class="task-code">CHA-04</span><span class="task-title">Entregar lista, ficha e ações de tickets</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2320,7 +2228,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CHA-05" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-05 — Montar o workspace de TI"></label>
   <details>
     <summary><span class="task-code">CHA-05</span><span class="task-title">Montar o workspace de TI</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2334,7 +2241,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CHA-06" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CHA-06 — Entregar a dashboard de Chamados"></label>
   <details>
     <summary><span class="task-code">CHA-06</span><span class="task-title">Entregar a dashboard de Chamados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2407,7 +2313,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="CAR-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-01 — Implementar o Cluster de Associados"></label>
   <details>
     <summary><span class="task-code">CAR-01</span><span class="task-title">Implementar o Cluster de Associados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2421,7 +2326,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAR-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-02 — Cadastrar jornadas de trabalho"></label>
   <details>
     <summary><span class="task-code">CAR-02</span><span class="task-title">Cadastrar jornadas de trabalho</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2435,7 +2339,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAR-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-03 — Entregar a Gestão da Agenda"></label>
   <details>
     <summary><span class="task-code">CAR-03</span><span class="task-title">Entregar a Gestão da Agenda</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2449,7 +2352,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAR-04" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-04 — Registrar check-in e acompanhar a equipe"></label>
   <details>
     <summary><span class="task-code">CAR-04</span><span class="task-title">Registrar check-in e acompanhar a equipe</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2463,7 +2365,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAR-05" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-05 — Implementar Campanhas de Atividade"></label>
   <details>
     <summary><span class="task-code">CAR-05</span><span class="task-title">Implementar Campanhas de Atividade</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2477,7 +2378,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAR-06" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-06 — Sincronizar com Outlook e Google Agenda"></label>
   <details>
     <summary><span class="task-code">CAR-06</span><span class="task-title">Sincronizar com Outlook e Google Agenda</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2491,7 +2391,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CAR-07" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CAR-07 — Ampliar tipos e checklists"></label>
   <details>
     <summary><span class="task-code">CAR-07</span><span class="task-title">Ampliar tipos e checklists</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2551,7 +2450,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="VEN-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-01 — Implementar tipos e agrupadores"></label>
   <details>
     <summary><span class="task-code">VEN-01</span><span class="task-title">Implementar tipos e agrupadores</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2565,7 +2463,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VEN-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-02 — Definir a regra de apuração"></label>
   <details>
     <summary><span class="task-code">VEN-02</span><span class="task-title">Definir a regra de apuração</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2579,7 +2476,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VEN-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-03 — Entregar o cadastro de campanhas"></label>
   <details>
     <summary><span class="task-code">VEN-03</span><span class="task-title">Entregar o cadastro de campanhas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2593,7 +2489,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="VEN-04" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir VEN-04 — Entregar os resultados"></label>
   <details>
     <summary><span class="task-code">VEN-04</span><span class="task-title">Entregar os resultados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2653,7 +2548,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="CONT-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-01 — Implementar a biblioteca de conteúdos"></label>
   <details>
     <summary><span class="task-code">CONT-01</span><span class="task-title">Implementar a biblioteca de conteúdos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2667,7 +2561,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONT-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-02 — Importar listas de produtos"></label>
   <details>
     <summary><span class="task-code">CONT-02</span><span class="task-title">Importar listas de produtos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2681,7 +2574,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONT-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-03 — Implementar listas de transmissão"></label>
   <details>
     <summary><span class="task-code">CONT-03</span><span class="task-title">Implementar listas de transmissão</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2695,7 +2587,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONT-04" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-04 — Implementar comunicados e grupos"></label>
   <details>
     <summary><span class="task-code">CONT-04</span><span class="task-title">Implementar comunicados e grupos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2709,7 +2600,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONT-05" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONT-05 — Entregar a dashboard de audiência"></label>
   <details>
     <summary><span class="task-code">CONT-05</span><span class="task-title">Entregar a dashboard de audiência</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2751,7 +2641,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="EAD-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-01 — Implementar cursos"></label>
   <details>
     <summary><span class="task-code">EAD-01</span><span class="task-title">Implementar cursos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2765,7 +2654,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="EAD-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-02 — Implementar as trilhas"></label>
   <details>
     <summary><span class="task-code">EAD-02</span><span class="task-title">Implementar as trilhas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2779,7 +2667,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="EAD-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir EAD-03 — Entregar o catálogo do aluno"></label>
   <details>
     <summary><span class="task-code">EAD-03</span><span class="task-title">Entregar o catálogo do aluno</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2827,7 +2714,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="USO-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-01 — Registrar eventos de acesso"></label>
   <details>
     <summary><span class="task-code">USO-01</span><span class="task-title">Registrar eventos de acesso</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2841,7 +2727,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USO-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-02 — Entregar o histórico de acessos"></label>
   <details>
     <summary><span class="task-code">USO-02</span><span class="task-title">Entregar o histórico de acessos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2855,7 +2740,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USO-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-03 — Entregar o report semanal"></label>
   <details>
     <summary><span class="task-code">USO-03</span><span class="task-title">Entregar o report semanal</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2869,7 +2753,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="USO-04" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir USO-04 — Mostrar dispositivos conectados"></label>
   <details>
     <summary><span class="task-code">USO-04</span><span class="task-title">Mostrar dispositivos conectados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2925,7 +2808,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="CONTA-01" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-01 — Entregar perfil e preferências"></label>
   <details>
     <summary><span class="task-code">CONTA-01</span><span class="task-title">Entregar perfil e preferências</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2939,7 +2821,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONTA-02" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-02 — Montar a matriz de notificações"></label>
   <details>
     <summary><span class="task-code">CONTA-02</span><span class="task-title">Montar a matriz de notificações</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2953,7 +2834,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONTA-03" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-03 — Enviar e-mail pelo Outlook"></label>
   <details>
     <summary><span class="task-code">CONTA-03</span><span class="task-title">Enviar e-mail pelo Outlook</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -2967,7 +2847,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="CONTA-04" data-stage="3">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir CONTA-04 — Decidir Novidades e Agentes de IA"></label>
   <details>
     <summary><span class="task-code">CONTA-04</span><span class="task-title">Decidir Novidades e Agentes de IA</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3025,7 +2904,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="MIG-01" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-01 — Definir escopo e responsáveis"></label>
   <details>
     <summary><span class="task-code">MIG-01</span><span class="task-title">Definir escopo e responsáveis</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3039,7 +2917,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-02" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-02 — Preparar extrações e o processo de carga"></label>
   <details>
     <summary><span class="task-code">MIG-02</span><span class="task-title">Preparar extrações e o processo de carga</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3053,7 +2930,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-03" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-03 — Bloquear avisos e integrações durante a carga"></label>
   <details>
     <summary><span class="task-code">MIG-03</span><span class="task-title">Bloquear avisos e integrações durante a carga</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3097,7 +2973,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="MIG-04" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-04 — Perfis e permissões"></label>
   <details>
     <summary><span class="task-code">MIG-04</span><span class="task-title">Perfis e permissões</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3111,7 +2986,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-05" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-05 — Usuários"></label>
   <details>
     <summary><span class="task-code">MIG-05</span><span class="task-title">Usuários</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3125,7 +2999,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-06" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-06 — Associados e contatos"></label>
   <details>
     <summary><span class="task-code">MIG-06</span><span class="task-title">Associados e contatos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3139,7 +3012,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-07" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-07 — Conferir o acesso com dados reais"></label>
   <details>
     <summary><span class="task-code">MIG-07</span><span class="task-title">Conferir o acesso com dados reais</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3183,7 +3055,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="MIG-08" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-08 — Agenda e visitas"></label>
   <details>
     <summary><span class="task-code">MIG-08</span><span class="task-title">Agenda e visitas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3197,7 +3068,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-09" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-09 — Checklists e respostas"></label>
   <details>
     <summary><span class="task-code">MIG-09</span><span class="task-title">Checklists e respostas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3211,7 +3081,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-10" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-10 — Posição financeira e títulos"></label>
   <details>
     <summary><span class="task-code">MIG-10</span><span class="task-title">Posição financeira e títulos</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3225,7 +3094,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-11" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-11 — Compras"></label>
   <details>
     <summary><span class="task-code">MIG-11</span><span class="task-title">Compras</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3239,7 +3107,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-12" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-12 — Negócios"></label>
   <details>
     <summary><span class="task-code">MIG-12</span><span class="task-title">Negócios</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3253,7 +3120,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-13" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-13 — Dashboard inicial"></label>
   <details>
     <summary><span class="task-code">MIG-13</span><span class="task-title">Dashboard inicial</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3295,7 +3161,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="MIG-14" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-14 — Chamados e TI"></label>
   <details>
     <summary><span class="task-code">MIG-14</span><span class="task-title">Chamados e TI</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3309,7 +3174,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-15" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-15 — Carteira e campo"></label>
   <details>
     <summary><span class="task-code">MIG-15</span><span class="task-title">Carteira e campo</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3323,7 +3187,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-16" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-16 — Campanhas de vendas"></label>
   <details>
     <summary><span class="task-code">MIG-16</span><span class="task-title">Campanhas de vendas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3337,7 +3200,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-17" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-17 — Conteúdos e comunicados"></label>
   <details>
     <summary><span class="task-code">MIG-17</span><span class="task-title">Conteúdos e comunicados</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3351,7 +3213,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-18" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-18 — EAD"></label>
   <details>
     <summary><span class="task-code">MIG-18</span><span class="task-title">EAD</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3365,7 +3226,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-19" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-19 — Acessos, uso e conta"></label>
   <details>
     <summary><span class="task-code">MIG-19</span><span class="task-title">Acessos, uso e conta</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3408,7 +3268,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </details>
   <div class="task-list">
 <article class="task" id="MIG-20" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-20 — Fazer o ensaio geral"></label>
   <details>
     <summary><span class="task-code">MIG-20</span><span class="task-title">Fazer o ensaio geral</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3422,7 +3281,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-21" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-21 — Planejar o corte e o retorno"></label>
   <details>
     <summary><span class="task-code">MIG-21</span><span class="task-title">Planejar o corte e o retorno</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3436,7 +3294,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </details>
 </article>
 <article class="task" id="MIG-22" data-stage="4">
-  <label class="task-check" hidden><input type="checkbox" aria-label="Concluir MIG-22 — Virar e acompanhar"></label>
   <details>
     <summary><span class="task-code">MIG-22</span><span class="task-title">Virar e acompanhar</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
@@ -3459,18 +3316,15 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       </div>
     </div>
   </main>
+  <script src="acompanhamento.js"></script>
   <script>
 (() => {
   "use strict";
-  const key = "spacemaster.roadmap.concluidas.v2";
-  const legacy = [];
+  const checklist = window.SpaceMasterChecklist;
   const tasks = [...document.querySelectorAll(".task")];
   const sections = [...document.querySelectorAll(".workstream")];
   const stages = [...document.querySelectorAll("[data-stage-block]")];
   const links = [...document.querySelectorAll("[data-section-link]")];
-  const track = document.querySelector("#progress");
-  const progressText = document.querySelector("#progress-text");
-  const storageNote = document.querySelector("#storage-note");
   const search = document.querySelector("#task-search");
   const statusButtons = [...document.querySelectorAll("[data-filter]")];
   const stageButtons = [...document.querySelectorAll("[data-stage-filter]")];
@@ -3479,25 +3333,10 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   const normalize = text => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const searchIndex = new Map(tasks.map(task => [task.id, normalize(task.textContent)]));
 
-  let complete = new Set();
+  const taskKey = task => "tarefa:" + task.id;
+  const stageKey = stage => "etapa:" + stage.dataset.stageBlock;
   let activeFilter = "all";
   let activeStage = "all";
-
-  const save = () => {
-    try { localStorage.setItem(key, JSON.stringify([...complete])); }
-    catch { storageNote.textContent = "O navegador não permite salvar o progresso neste momento."; }
-  };
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? "null");
-    if (Array.isArray(saved)) complete = new Set(saved.filter(id => searchIndex.has(id)));
-    else for (const old of legacy) {
-      const list = JSON.parse(localStorage.getItem(old) ?? "[]");
-      if (Array.isArray(list)) for (const id of list) if (searchIndex.has(id)) complete.add(id);
-    }
-    save();
-  } catch {
-    storageNote.textContent = "O navegador não permite salvar o progresso neste momento.";
-  }
 
   const plural = n => n === 1 ? "1 tarefa" : n + " tarefas";
 
@@ -3505,14 +3344,13 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     const query = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const task of tasks) {
-      const done = complete.has(task.id);
+      const situation = checklist.status(taskKey(task));
       const text = searchIndex.get(task.id);
       const okText = query.every(term => text.includes(term));
-      const okStatus = activeFilter === "all" || (activeFilter === "done" ? done : !done);
+      const okStatus = activeFilter === "all" || activeFilter === situation;
       const okStage = activeStage === "all" || task.dataset.stage === activeStage;
       task.hidden = !(okText && okStatus && okStage);
-      task.classList.toggle("is-complete", done);
-      task.querySelector("input").checked = done;
+      task.classList.toggle("is-complete", situation === "done");
       if (!task.hidden) visible++;
     }
     for (const section of sections) {
@@ -3524,29 +3362,44 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       const n = stage.dataset.stageBlock;
       const list = tasks.filter(t => t.dataset.stage === n);
       const shown = list.filter(t => !t.hidden).length;
-      const done = list.filter(t => complete.has(t.id)).length;
       stage.hidden = shown === 0;
       stage.querySelector("[data-stage-count]").textContent = shown === list.length ? plural(list.length) : shown + " de " + list.length + " tarefas";
-      document.querySelector('[data-stage-progress="' + n + '"]').textContent = done + " / " + list.length;
     }
     for (const b of statusButtons) b.setAttribute("aria-pressed", String(b.dataset.filter === activeFilter));
     for (const b of stageButtons) b.setAttribute("aria-pressed", String(b.dataset.stageFilter === activeStage));
-    track.value = complete.size;
-    progressText.textContent = complete.size + " / " + tasks.length;
     empty.hidden = visible !== 0;
-    status.textContent = visible + " de " + tasks.length + " tarefas visíveis. " + complete.size + " concluídas.";
+    const done = tasks.filter(task => checklist.status(taskKey(task)) === "done").length;
+    status.textContent = visible + " de " + tasks.length + " tarefas visíveis. " + done + " concluídas.";
   };
 
-  for (const task of tasks) {
-    const control = task.querySelector("input");
-    task.querySelector(".task-check").hidden = false;
-    control.addEventListener("change", () => {
-      if (control.checked) complete.add(task.id); else complete.delete(task.id);
-      save();
-      refresh();
-      if (task.hidden) document.querySelector('[data-filter="' + activeFilter + '"]').focus();
-    });
+  const progress = document.querySelector("#roadmap-progress");
+  const meters = progress.querySelector(".check-meters");
+  checklist.meter(meters, "Etapas concluídas", stages.map(stageKey));
+  checklist.meter(meters, "Tarefas concluídas", tasks.map(taskKey));
+  checklist.backup(progress);
+
+  for (const stage of stages) {
+    const number = stage.dataset.stageBlock;
+    const title = "Etapa " + number;
+    const header = stage.querySelector(".stage-head");
+    const panel = document.createElement("div");
+    panel.className = "check-branch";
+    header.querySelector("h2").parentElement.append(panel);
+    checklist.track(stageKey(stage), panel, title);
+    const group = tasks.filter(task => task.dataset.stage === number);
+    checklist.meter(panel, "Tarefas da " + title, group.map(taskKey));
   }
+
+  for (const task of tasks) {
+    const title = task.id + " — " + task.querySelector(".task-title").textContent;
+    checklist.track(taskKey(task), task.querySelector(".task-body"), title, task.querySelector("summary"));
+  }
+
+  checklist.subscribe(() => {
+    const focused = document.activeElement?.closest(".task");
+    refresh();
+    if (focused?.hidden) document.querySelector('[data-filter="' + activeFilter + '"]').focus();
+  });
   for (const b of statusButtons) b.addEventListener("click", () => { activeFilter = b.dataset.filter; refresh(); });
   for (const b of stageButtons) b.addEventListener("click", () => { activeStage = b.dataset.stageFilter; refresh(); });
   search.addEventListener("input", refresh);
@@ -3588,7 +3441,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   });
 
   document.querySelector(".toolbar").hidden = false;
-  document.querySelector(".progress-card").hidden = false;
+  progress.hidden = false;
   refresh();
   if (location.hash) reveal(location.hash);
 })();
