@@ -439,6 +439,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
           <h2 id="entregas-title">Entregas e impedimentos</h2>
           <p>Este registro mostra o que foi entregue, como foi verificado e o que precisa de decisão. Ele também define a situação das tarefas registradas: uma entrega validada aparece como <strong>Concluído</strong> e um impedimento como <strong>Erro ou impedimento</strong>, em qualquer navegador. Nas demais tarefas, as marcações e observações do checklist são pessoais e ficam no navegador.</p>
           <ul id="lista-entregas">
+            <li class="entrega" id="entrega-BASE-03" data-tarefa="BASE-03" data-resultado="validada">
+              <article aria-labelledby="entrega-BASE-03-titulo">
+                <header class="entrega-topo">
+                  <h3 id="entrega-BASE-03-titulo"><a class="entrega-codigo" href="#BASE-03">BASE-03</a> Criar o banco e as migrações versionadas</h3>
+                  <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+                  <time class="entrega-data" datetime="2026-12-11">11/12/2026</time>
+                </header>
+                <dl class="task-meta">
+                  <div><dt>Resultado</dt><dd>O banco PostgreSQL 18 sobe na máquina de desenvolvimento com um comando. A estrutura é criada por migrações numeradas, aplicadas em ordem e registradas no próprio banco, e uma migração já aplicada não pode ser editada. As primeiras tabelas são organização, referência ao legado e auditoria. As regras do esquema ficaram documentadas: identificadores, separação por organização, vínculos sem exclusão em cascata, datas de alteração e auditoria que não pode ser alterada. Há uma carga de dados fictícios que pode ser repetida sem duplicar nada.</dd></div>
+                  <div><dt>Verificação</dt><dd>O critério de aceite foi atendido. Num banco vazio e descartável, as migrações criaram as 3 tabelas exatamente como na ficha, e a segunda execução não alterou nada. Rodar a carga de teste duas vezes manteve as mesmas linhas, os mesmos identificadores e os mesmos vínculos. Também foram verificados: uma migração com erro é desfeita por inteiro, uma migração alterada é recusada, a auditoria não aceita alteração nem exclusão e cada conta do banco só faz o que lhe cabe. Foram 18 testes de integração, 7 verificações dos comandos e 78 testes automatizados, todos aprovados.</dd></div>
+                  <div><dt>Impedimento</dt><dd>Nenhum para esta tarefa. O banco hospedado de homologação e produção depende da escolha do serviço de hospedagem, pendente na <a href="#BASE-02">BASE-02</a>.</dd></div>
+                  <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 11/12/2026: PostgreSQL 18 como versão mínima; migrações em SQL com executor próprio, sem ferramenta de ORM; autoria das alterações registrada na auditoria; datas de criação e de alteração na tabela de organização; desativar em vez de apagar registros com dependentes.</dd></div>
+                  <div><dt>Pendências</dt><dd>Usuários, unidades e vínculos (<a href="#USR-01">USR-01</a>, <a href="#UNID-01">UNID-01</a>) e a base fictícia completa (<a href="#BASE-08">BASE-08</a>). Os vínculos da auditoria com usuário, unidade e lote de migração entram junto com essas tabelas. A API passa a usar o banco quando a primeira rota precisar dele. A tabela de organização ganhou duas colunas, e a ficha foi atualizada.</dd></div>
+                  <div><dt>Vínculos</dt><dd class="dependency-list"><a href="#BASE-03">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-03.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/banco.md">Banco de dados</a> <a href="estrutura-banco.html#demanda-BASE-03">Estrutura de banco</a> <a href="estrutura-banco.html#tabela-organizacao">Ficha de organizacao</a></dd></div>
+                </dl>
+              </article>
+            </li>
             <li class="entrega" id="entrega-BASE-02" data-tarefa="BASE-02" data-resultado="parcial">
               <article aria-labelledby="entrega-BASE-02-titulo">
                 <header class="entrega-topo">
@@ -451,7 +468,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
                   <div><dt>Verificação</dt><dd>Sem as variáveis obrigatórias, a API de homologação não sobe, lista o que falta e não mostra senhas. Com o modelo de homologação, ela sobe e informa o ambiente correto. O build do web recusa homologação ou produção sem o endereço da API, e produção sem https. A verificação de segredos não achou problemas no repositório e barrou os arquivos de teste com credenciais. Num PostgreSQL descartável, as 11 verificações das contas de serviço passaram. Os 66 testes automatizados passaram.</dd></div>
                   <div><dt>Impedimento</dt><dd>O serviço de hospedagem da homologação e da produção não foi escolhido. Sem ele, ainda não dá para criar o banco de homologação, o cofre de senhas e as contas reais. Os passos estão prontos para quando houver a escolha.</dd></div>
                   <div><dt>Decisões a aprovar</dt><dd>Serviço de hospedagem e cofre de segredos, que também destravam a <a href="#BASE-05">BASE-05</a>. Ambiente de desenvolvimento como padrão quando a variável não é informada, com aviso no log. Três contas de serviço no banco.</dd></div>
-                  <div><dt>Pendências</dt><dd>Builds do app por ambiente (<a href="#BASE-06">BASE-06</a>). Uso do banco pela API e migrações (<a href="#BASE-03">BASE-03</a>). Conexão criptografada com o banco de produção, que depende do serviço escolhido. Nenhuma tabela foi alterada.</dd></div>
+                  <div><dt>Pendências</dt><dd>Builds do app por ambiente (<a href="#BASE-06">BASE-06</a>). Migrações entregues na <a href="#BASE-03">BASE-03</a>; a API passa a usar o banco quando a primeira rota precisar dele. Conexão criptografada com o banco de produção, que depende do serviço escolhido. Nenhuma tabela foi alterada.</dd></div>
                   <div><dt>Vínculos</dt><dd class="dependency-list"><a href="#BASE-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/ambientes.md">Ambientes e segredos</a> <a href="estrutura-banco.html#demanda-BASE-02">Estrutura de banco</a></dd></div>
                 </dl>
               </article>
