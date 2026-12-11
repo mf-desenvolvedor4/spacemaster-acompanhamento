@@ -1,12 +1,59 @@
+:root {
+  --masterone-preto: #060606;
+  --masterone-geada: #DADBCF;
+  --masterone-cinza: #444550;
+  --masterone-off-white: #F2F3EE;
+  --masterone-superficie: color-mix(in srgb, var(--masterone-off-white) 40%, white);
+  --masterone-area: color-mix(in srgb, var(--masterone-geada) 55%, var(--masterone-off-white));
+  --masterone-borda-controle: color-mix(in srgb, var(--masterone-cinza) 65%, var(--masterone-geada));
+  --masterone-divisor-escuro: color-mix(in srgb, var(--masterone-cinza) 67%, var(--masterone-geada));
+}
+
+.hero { border-block-end: 4px solid var(--masterone-geada); }
+#entregas { border-inline-start: 4px solid var(--masterone-cinza); }
+
+/* Registro de entregas: o resultado aparece sempre em texto no selo. */
+#lista-entregas { list-style: none; margin: 14px 0 0; padding: 0; color: var(--masterone-preto); }
+#lista-entregas > li + li { margin-top: 14px; }
+.entrega {
+  padding: 14px 16px;
+  border: 1px solid var(--masterone-geada);
+  border-radius: 8px;
+  background: var(--masterone-superficie);
+  scroll-margin-top: 20px;
+}
+.entrega-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px; }
+.entrega-topo h3 { margin: 0; font-size: 16px; line-height: 1.3; }
+.entrega-codigo { margin-inline-end: 6px; font: 700 13px/1.4 ui-monospace, Consolas, monospace; }
+.entrega-data { color: var(--masterone-cinza); font-size: 12px; font-variant-numeric: tabular-nums; }
+.entrega-selo {
+  display: inline-block;
+  border: 1px solid var(--masterone-cinza);
+  border-radius: 1em;
+  padding: 2px 9px;
+  color: var(--masterone-preto);
+  background: var(--masterone-off-white);
+  font: 650 11px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.entrega-selo[data-resultado="validada"] { background: var(--masterone-preto); color: var(--masterone-off-white); border-color: var(--masterone-preto); }
+.entrega-selo[data-resultado="impedimento"] { background: var(--masterone-geada); color: var(--masterone-cinza); border-style: dashed; }
+.entrega .task-meta > div { grid-template-columns: 150px minmax(0, 1fr); }
+.entrega .task-meta dd { color: var(--masterone-preto); }
+.entrega a:focus-visible { outline: 2px solid var(--masterone-preto); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .entrega .task-meta > div { grid-template-columns: 1fr; }
+}
+
 .check-editor {
   display: grid;
   gap: 10px;
   padding: 12px;
   margin: 0 0 14px;
-  border: 1px solid #d7d7d7;
+  border: 1px solid var(--masterone-geada);
   border-radius: 8px;
-  background: #f7f7f7;
-  color: #202020;
+  background: var(--masterone-area);
+  color: var(--masterone-preto);
 }
 .card-body > .check-editor { margin-top: 13px; }
 .stage-head .check-editor { margin: 13px 0 9px; }
@@ -22,9 +69,9 @@
 }
 .check-note { display: grid; gap: 5px; font-size: 13px; font-weight: 650; }
 .check-editor select, .check-editor textarea, .check-actions button {
-  color: #171717;
-  background: #fff;
-  border: 1px solid #8c8c8c;
+  color: var(--masterone-preto);
+  background: var(--masterone-superficie);
+  border: 1px solid var(--masterone-borda-controle);
   border-radius: 6px;
   padding: 6px 9px;
   font: inherit;
@@ -33,26 +80,26 @@
 .check-editor select { min-height: 36px; max-width: 100%; }
 .check-editor textarea { width: 100%; min-height: 60px; resize: vertical; }
 .check-editor :is(select, textarea):focus-visible, .check-actions button:focus-visible {
-  outline: 2px solid #323232;
+  outline: 2px solid var(--masterone-preto);
   outline-offset: 2px;
 }
 .check-badge {
   display: inline-block;
   margin-inline-start: 8px;
-  border: 1px solid #b5b5b5;
+  border: 1px solid var(--masterone-geada);
   border-radius: 1em;
   padding: 2px 8px;
-  color: #444;
-  background: #fff;
+  color: var(--masterone-cinza);
+  background: var(--masterone-superficie);
   font: 650 11px/1.4 system-ui, sans-serif;
   white-space: nowrap;
 }
-.check-badge[data-status="done"] { background: #242424; color: #fff; border-color: #242424; }
-.check-badge[data-status="blocked"] { background: #e7e7e7; color: #171717; border-color: #424242; }
+.check-badge[data-status="done"] { background: var(--masterone-preto); color: var(--masterone-off-white); border-color: var(--masterone-preto); }
+.check-badge[data-status="blocked"] { background: var(--masterone-geada); color: var(--masterone-cinza); border: 1px dashed var(--masterone-cinza); }
 .check-progress {
-  color: #191919;
-  background: #fff;
-  border: 1px solid #d7d7d7;
+  color: var(--masterone-preto);
+  background: var(--masterone-superficie);
+  border: 1px solid var(--masterone-geada);
   border-radius: 10px;
   padding: 16px;
 }
@@ -70,17 +117,17 @@
   border: 0;
   border-radius: 10px;
   overflow: hidden;
-  background: #e7e7e7;
+  background: var(--masterone-geada);
 }
-.check-meter progress::-webkit-progress-bar { background: #e7e7e7; }
-.check-meter progress::-webkit-progress-value { background: #242424; border-radius: 10px; }
-.check-meter progress::-moz-progress-bar { background: #242424; border-radius: 10px; }
-.check-meter .check-totals, .check-storage, .check-feedback { margin: 0; color: #505050; font-size: 12px; }
+.check-meter progress::-webkit-progress-bar { background: var(--masterone-geada); }
+.check-meter progress::-webkit-progress-value { background: var(--masterone-preto); border-radius: 10px; }
+.check-meter progress::-moz-progress-bar { background: var(--masterone-preto); border-radius: 10px; }
+.check-meter .check-totals, .check-storage, .check-feedback { margin: 0; color: var(--masterone-cinza); font-size: 12px; }
 .check-totals { font-variant-numeric: tabular-nums; }
-.check-backup { display: grid; gap: 8px; border-top: 1px solid #e1e1e1; margin-top: 13px; padding-top: 10px; }
+.check-backup { display: grid; gap: 8px; border-top: 1px solid var(--masterone-geada); margin-top: 13px; padding-top: 10px; }
 .check-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .check-actions button { min-height: 32px; cursor: pointer; font-size: 12px; }
-.check-actions button:hover { background: #eee; }
+.check-actions button:hover { background: var(--masterone-area); }
 .check-feedback:empty { display: none; }
 .check-branch { margin-bottom: 12px; }
 .check-progress-bank { margin: 0 0 20px; }
