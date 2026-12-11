@@ -437,9 +437,9 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 
         <section class="api-overview" id="entregas" aria-labelledby="entregas-title">
           <h2 id="entregas-title">Entregas e impedimentos</h2>
-          <p>Este registro mostra o que foi entregue, como foi verificado e o que precisa de decisão. As marcações e observações do checklist são pessoais e ficam no navegador.</p>
+          <p>Este registro mostra o que foi entregue, como foi verificado e o que precisa de decisão. Ele também define a situação das tarefas registradas: uma entrega validada aparece como <strong>Concluído</strong> e um impedimento como <strong>Erro ou impedimento</strong>, em qualquer navegador. Nas demais tarefas, as marcações e observações do checklist são pessoais e ficam no navegador.</p>
           <ul id="lista-entregas">
-            <li class="entrega" id="entrega-BASE-01">
+            <li class="entrega" id="entrega-BASE-01" data-tarefa="BASE-01" data-resultado="validada">
               <article aria-labelledby="entrega-BASE-01-titulo">
                 <header class="entrega-topo">
                   <h3 id="entrega-BASE-01-titulo"><a class="entrega-codigo" href="#BASE-01">BASE-01</a> Criar a estrutura do projeto</h3>

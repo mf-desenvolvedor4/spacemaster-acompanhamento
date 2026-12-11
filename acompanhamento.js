@@ -64,7 +64,44 @@
   const subscribe = listener => listeners.add(listener);
   const notify = () => listeners.forEach(listener => listener());
   const entryOf = key => items.get(key) ?? { status: "open", note: "" };
-  const status = key => entryOf(key).status;
+
+  // Registro de entregas: a lista #lista-entregas do index.html define a situação das tarefas
+  // registradas e prevalece sobre a marcação pessoal, que continua guardada no navegador.
+  // Cada item usa data-tarefa="CODIGO" e data-resultado="validada | parcial | impedimento".
+  // "validada" conta como Concluído, "impedimento" como Erro ou impedimento e "parcial" não altera nada.
+  const statusDoResultado = { validada: "done", impedimento: "blocked" };
+  const registro = new Map();
+
+  function lerRegistro(raiz) {
+    registro.clear();
+    for (const item of raiz.querySelectorAll("#lista-entregas > li[data-tarefa]")) {
+      const key = "tarefa:" + item.dataset.tarefa;
+      const situacao = statusDoResultado[item.dataset.resultado];
+      if (itemKey.test(key) && situacao && !registro.has(key)) registro.set(key, situacao);
+    }
+  }
+
+  if (document.querySelector("#lista-entregas")) {
+    lerRegistro(document);
+  } else {
+    // Outras páginas do painel leem o registro do index.html (exige HTTP; em file:// segue só o manual).
+    fetch(new URL("index.html", location.href))
+      .then(resposta => (resposta.ok ? resposta.text() : Promise.reject(new Error("HTTP " + resposta.status))))
+      .then(html => {
+        lerRegistro(new DOMParser().parseFromString(html, "text/html"));
+        notify();
+      })
+      .catch(() => {
+        // Sem o registro, a página mostra apenas as marcações pessoais.
+      });
+  }
+
+  const status = key => registro.get(key) ?? entryOf(key).status;
+  const doRegistro = key => registro.has(key);
+  const linkRegistro = key => {
+    const codigo = key.slice("tarefa:".length);
+    return (document.querySelector("#lista-entregas") ? "" : "index.html") + "#entrega-" + codigo;
+  };
 
   function update(key, changes) {
     try {
@@ -96,10 +133,13 @@
     editor.innerHTML = [
       '<label class="check-select">Situação <select></select></label>',
       '<label class="check-note" hidden>Motivo do impedimento',
-      '<textarea rows="2" maxlength="' + maxNote + '" placeholder="Descreva o erro ou o que impede o avanço."></textarea></label>'
+      '<textarea rows="2" maxlength="' + maxNote + '" placeholder="Descreva o erro ou o que impede o avanço."></textarea></label>',
+      '<p class="check-origem" hidden>Situação definida pelo <a>registro de entregas</a>.</p>'
     ].join("");
     const select = editor.querySelector("select");
     const note = editor.querySelector("textarea");
+    const origem = editor.querySelector(".check-origem");
+    origem.querySelector("a").href = linkRegistro(key);
     select.setAttribute("aria-label", "Situação de " + title);
     note.setAttribute("aria-label", "Motivo do impedimento de " + title);
     for (const [value, label] of Object.entries(labels)) select.add(new Option(label, value));
@@ -111,12 +151,17 @@
 
     const render = () => {
       const entry = entryOf(key);
-      select.value = entry.status;
-      note.closest("label").hidden = entry.status !== "blocked";
+      const situacao = status(key);
+      const registrado = doRegistro(key);
+      select.value = situacao;
+      select.disabled = registrado;
+      origem.hidden = !registrado;
+      // A observação pessoal de impedimento só aparece quando a situação é manual.
+      note.closest("label").hidden = registrado || entry.status !== "blocked";
       if (note.value !== entry.note) note.value = entry.note;
       if (badgeHost) {
-        badge.textContent = labels[entry.status];
-        badge.dataset.status = entry.status;
+        badge.textContent = labels[situacao];
+        badge.dataset.status = situacao;
       }
     };
     select.addEventListener("change", () => {
