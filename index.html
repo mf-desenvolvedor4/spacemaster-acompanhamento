@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Roadmap da SpaceMaster e dados para a migração do TeamMove.">
+  <meta name="description" content="Roadmap da SpaceMaster, estrutura de banco e dados para a migração do TeamMove.">
   <title>Roadmap da SpaceMaster — Etapas 1 a 4</title>
   <meta name="claude:search" content="Roadmap da SpaceMaster em uma página, dividido em quatro etapas: fundação do sistema, módulos da V1, expansão por domínio e migração e homologação. Cada tarefa tem descrição, dependências e critério de aceite, com busca, filtros por etapa e por situação e marcação de concluídas com progresso por etapa. Funciona como um checklist de projeto ou backlog.">
   <style>
@@ -53,6 +53,7 @@ button { cursor: pointer; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 720; letter-spacing: -.035em; font-size: 20px; }
 .brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 8px; background: var(--ink); color: white; line-height: 1; font-size: 18px; }
 .roadmap-link { font-size: 13px; font-weight: 640; }
+.masthead-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(9px, 2vw, 20px); min-width: 0; }
 .hero { color: white; background: #101010; }
 .hero-inner {
   display: grid;
@@ -323,6 +324,25 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 @media print {
   .postman-overview { break-inside: avoid; }
 }
+
+.stage-one-plan { margin: 0 0 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); scroll-margin-top: 20px; }
+.stage-one-plan h3 { margin: 0 0 8px; font-size: 21px; }
+.stage-one-plan > p { margin: 0 0 13px; }
+.stage-one-readiness { margin: 12px 0 18px; padding: 0 0 0 20px; display: grid; gap: 6px; }
+.stage-one-plan h4 { margin: 0 0 10px; font-size: 16px; }
+.stage-one-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: 10px 26px; margin: 0 0 15px; padding-left: 22px; }
+.stage-one-steps li { padding: 10px 0; border-top: 1px solid var(--line); }
+.stage-one-steps li::marker { font-weight: 700; }
+.stage-one-steps h5 { margin: 0 0 5px; font-size: 15px; }
+.stage-one-steps p { margin: 5px 0; color: var(--secondary); }
+.stage-one-steps .dependency-list { margin-top: 8px; }
+.stage-one-plan .data-panel { margin: 10px 0 0; }
+.stage-one-plan-table { overflow-x: auto; }
+.stage-one-plan-table table { border-collapse: collapse; min-width: 550px; width: 100%; }
+.stage-one-plan-table th, .stage-one-plan-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.stage-one-plan-table th { font-weight: 700; }
+@media (max-width: 540px) { .stage-one-plan { padding: 13px; } }
+@media print { .stage-one-steps li { break-inside: avoid; } .stage-one-plan-table table { min-width: 0; } }
   </style>
 </head>
 <body id="inicio">
@@ -330,7 +350,10 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">S</span>SpaceMaster</a>
-      <a class="roadmap-link" href="#etapa-1">Etapas 1 a 4</a>
+      <nav class="masthead-nav" aria-label="Navegação principal">
+        <a class="roadmap-link" href="#etapa-1">Etapas 1 a 4</a>
+        <a class="roadmap-link" href="estrutura-banco.html">Estrutura de banco</a>
+      </nav>
     </div>
   </header>
   <main>
@@ -368,7 +391,9 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <nav class="section-nav" aria-labelledby="workstreams-title">
           <h2 id="workstreams-title">Frentes de trabalho</h2>
           <a href="#api-dados">API e dados da migração</a>
+          <a href="estrutura-banco.html#tarefas">Estrutura de banco por tarefa</a>
           <h3 class="nav-stage"><a href="#etapa-1">Etapa 1 · Fundação do sistema</a></h3>
+<a href="#inicio-etapa-1">Sequência para começar</a>
 <a href="#base" data-section-link="base">Base do sistema <span aria-label="8 tarefas">8</span></a>
 <a href="#login" data-section-link="login">Login e sessões <span aria-label="6 tarefas">6</span></a>
 <a href="#usuarios" data-section-link="usuarios">Usuários <span aria-label="5 tarefas">5</span></a>
@@ -476,6 +501,84 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   </div>
 </header>
 
+<section class="stage-one-plan" id="inicio-etapa-1" aria-labelledby="inicio-etapa-1-title">
+  <h3 id="inicio-etapa-1-title">Como iniciar a Etapa 1</h3>
+  <p><strong>A fundação pode começar agora.</strong> A stack e os modelos estão descritos no roadmap. Use dados fictícios para implementar a base. A validação das amostras da fundação e das regras de acesso acontece durante a Etapa 1. A extração integral e a carga real ficam na <a href="#dados-mig-cadastros">Etapa 4</a>.</p>
+  <ul class="stage-one-readiness">
+    <li><strong>Primeiras tarefas.</strong> <a href="#BASE-01">Criar a estrutura da aplicação</a> e <a href="#ACL-01">transformar o inventário em uma matriz versionada</a> podem começar em paralelo.</li>
+    <li><strong>Decisões da fundação.</strong> Confirmar o provedor de identidade, os casos de acesso por perfil e unidade e a origem das amostras de cadastros. O contrato pode evoluir durante o desenvolvimento da fundação.</li>
+    <li><strong>Escopo da etapa.</strong> Base, login, usuários, perfis, permissões e cadastro único de associados. As amostras de Visitas, Compras, Inadimplência e Negócios entram nas frentes desses módulos.</li>
+  </ul>
+  <h4>Sequência de execução</h4>
+  <ol class="stage-one-steps">
+    <li>
+      <h5>Criar a fundação técnica</h5>
+      <p>Abrir o repositório da aplicação com web, app, API e contratos compartilhados. Preparar ambientes, PostgreSQL e a primeira publicação em homologação. Confirmar o provedor corporativo e o responsável pela ativação de contas.</p>
+      <p><strong>Entrega.</strong> Web, app e API sobem com dados fictícios e há uma identidade de teste no provedor escolhido.</p>
+      <div class="dependency-list"><a href="#BASE-01" title="Criar a estrutura do projeto">BASE-01</a> <a href="#BASE-02" title="Preparar os ambientes e os segredos">BASE-02</a> <a href="#BASE-03" title="Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-04" title="Padronizar os contratos da API">BASE-04</a> <a href="#BASE-05" title="Configurar publicação e recuperação">BASE-05</a> <a href="#BASE-06" title="Preparar as interfaces iniciais">BASE-06</a> <a href="#LOGIN-01" title="Definir o provedor de identidade">LOGIN-01</a></div>
+    </li>
+    <li>
+      <h5>Modelar cadastros e preparar a carga</h5>
+      <p>Definir chaves do legado, cadastros de usuários, perfis e associados e seus vínculos. Preencher o mapa de origem e destino e registrar campos cuja cobertura exige amostra. Preparar a base fictícia da fundação.</p>
+      <p><strong>Entrega.</strong> O banco contém dois escopos de unidade independentes, vínculos fictícios e casos de conflito que podem ser reproduzidos.</p>
+      <div class="dependency-list"><a href="#BASE-07" title="Validar o modelo com amostras anonimizadas">BASE-07</a> <a href="#USR-01" title="Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Modelar o cadastro único de associados">UNID-01</a> <a href="#UNID-03" title="Vincular contas às unidades do cadastro">UNID-03</a> <a href="#BASE-08" title="Montar a base fictícia de referência">BASE-08</a></div>
+    </li>
+    <li>
+      <h5>Entregar login no web e no app</h5>
+      <p>Implementar entrada, saída e validação de sessão. Vincular a identidade emitida pelo provedor à conta interna e prever conta ativa sem vínculo, vínculo revogado e usuário desativado.</p>
+      <p><strong>Entrega.</strong> Uma identidade autorizada entra nos dois canais e a API identifica o usuário e o escopo ativo.</p>
+      <div class="dependency-list"><a href="#LOGIN-02" title="Implementar login e logout no web">LOGIN-02</a> <a href="#LOGIN-03" title="Implementar login e logout no mobile">LOGIN-03</a> <a href="#LOGIN-04" title="Validar sessão na API">LOGIN-04</a></div>
+    </li>
+    <li>
+      <h5>Modelar a autorização e homologar a matriz</h5>
+      <p>Versionar o catálogo e as marcações levantadas. Mapear as ações equivalentes da Etapa 1 e decidir o acesso efetivo para vínculos simultâneos, grupos e subações divergentes, hierarquia e restrições.</p>
+      <p><strong>Entrega.</strong> A matriz tem uma decisão por perfil, ação, unidade e contexto para cada cenário da fundação.</p>
+      <div class="dependency-list"><a href="#ACL-01" title="Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#ACL-02" title="Definir o modelo de autorização">ACL-02</a> <a href="#PERF-03" title="Definir as regras de visibilidade do perfil">PERF-03</a> <a href="#PERF-02" title="Criar a administração de perfis">PERF-02</a> <a href="#PERF-04" title="Carregar os 63 perfis de referência">PERF-04</a> <a href="#ACL-03" title="Migrar marcações e validar a regra efetiva">ACL-03</a></div>
+    </li>
+    <li>
+      <h5>Entregar a administração e aplicar o escopo</h5>
+      <p>Entregar usuários, perfis, associados e gestão de vínculos. Aplicar a mesma decisão de autorização na API, no web e no app. Completar ativação, recuperação e revogação.</p>
+      <p><strong>Entrega.</strong> Uma conta administradora habilitada gerencia os cadastros previstos, e cada conta consulta somente os registros de seu escopo.</p>
+      <div class="dependency-list"><a href="#ACL-04" title="Aplicar as permissões na API">ACL-04</a> <a href="#ACL-05" title="Refletir as regras no web e no app">ACL-05</a> <a href="#UNID-02" title="Criar a listagem e a ficha de associados">UNID-02</a> <a href="#USR-02" title="Criar a listagem e a ficha administrativa">USR-02</a> <a href="#USR-03" title="Implementar cadastro, edição e desativação">USR-03</a> <a href="#USR-04" title="Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#LOGIN-05" title="Operar ativação, recuperação e revogação">LOGIN-05</a></div>
+    </li>
+    <li>
+      <h5>Ensaiar a carga e homologar a fundação</h5>
+      <p>Executar o fluxo completo em homologação com base fictícia e validar os contratos com amostras autorizadas e anonimizadas. Repetir o lote, reconciliar registros e testar acesso direto, revogação e restauração.</p>
+      <p><strong>Entrega.</strong> A carga repetida mantém IDs e vínculos, e a operação aprova os casos de permissão. As lacunas da extração integral ficam registradas para a Etapa 4.</p>
+      <div class="dependency-list"><a href="#USR-05" title="Testar os controles administrativos">USR-05</a> <a href="#PERF-05" title="Conferir perfis e vínculos em homologação">PERF-05</a> <a href="#LOGIN-06" title="Homologar os cenários de autenticação">LOGIN-06</a> <a href="#UNID-04" title="Testar o acesso entre unidades">UNID-04</a> <a href="#ACL-06" title="Homologar a matriz de acesso">ACL-06</a> <a href="#UNID-05" title="Homologar a fundação integrada">UNID-05</a></div>
+    </li>
+  </ol>
+  <details class="data-panel" id="contrato-etapa-1">
+    <summary>Estrutura para migrar os cadastros reais</summary>
+    <div class="data-content">
+      <p>Os contratos abaixo já orientam a modelagem. Para cada campo, registrar origem, tipo, nulabilidade, conversão e fonte complementar, quando necessária.</p>
+      <div class="stage-one-plan-table" role="region" aria-label="Mapa de dados da fundação" tabindex="0">
+        <table><thead><tr><th scope="col">Cadastro</th><th scope="col">Fonte e mapeamento</th><th scope="col">Validação que falta</th></tr></thead><tbody>
+<tr><th scope="row">Usuários</th><td><code>GET /api/users</code>, hierarquia e ficha retornaram dados. <code>cd_usuario</code> → ID de origem, <code>nm_usuario</code> → nome, <code>email</code> → contato e <code>id_perfil</code> → referência ao perfil.</td><td>Confirmar inativos, e-mails e códigos externos duplicados, o significado de <code>id_admin</code> e a cobertura dos responsáveis e vínculos por unidade.</td></tr>
+<tr><th scope="row">Perfis e tipos de atividade</th><td><code>GET /api/profile</code>, <code>GET /api/profile/register</code> e <code>GET /api/activitiesKinds</code> responderam. Preservar os IDs do catálogo, o estado e a relação com o perfil pai quando confirmados.</td><td>Validar a cobertura de perfis inativos e independentes e homônimos nos tipos de atividade. Conciliar Visualizar e Inserir por ID de tipo.</td></tr>
+<tr><th scope="row">Associados e unidades</th><td><code>GET /api/companies/score</code> e a ficha por ID retornaram dados. <code>id</code> → ID de origem, <code>identifier</code> → código, <code>name</code> → nome e <code>active</code> → estado. CNPJ, tipo, grupo e campos personalizados são atributos do cadastro.</td><td>Validar o alcance da paginação, os registros inativos e a cobertura de tipos, grupos, campos e códigos externos. Tratar CNPJs repetidos como casos de conciliação.</td></tr>
+<tr><th scope="row">Contatos e vínculos</th><td><code>GET /api/companies/contacts</code> é a leitura por unidade. Sua lista veio vazia na amostra. Modelar <code>Contato</code>, <code>UsuarioUnidade</code>, <code>UsuarioPerfil</code> e <code>HierarquiaUsuario</code> com referências distintas.</td><td>Testar uma unidade com contatos e vínculo vigente e encerrado. Obter a fonte que lista todos os vínculos e confirmar a regra para uma conta em mais de uma unidade.</td></tr>
+<tr><th scope="row">Identidade e auditoria</th><td><code>Identidade</code> liga o usuário ao identificador emitido pelo provedor. <code>CorrespondenciaLegado</code> preserva organização, origem, entidade e ID de origem. O lote registra contagens, rejeições e alterações.</td><td>Definir o vínculo com o provedor da SpaceMaster, ensaiar ativação de conta e aprovar o recorte e a fonte da extração. As credenciais e sessões são emitidas no destino.</td></tr>
+        </tbody></table>
+      </div>
+      <h3>Ordem do ensaio de carga</h3>
+      <p>Carregar organização e catálogos. Depois, perfis, unidades e usuários. Em seguida, resolver contatos, responsáveis, marcações e vínculos. Repetir com a mesma amostra pela chave <code>organização + origem + entidade + ID de origem</code>. Comparar contagens de ativos e inativos, vínculos e rejeições. Conflitos de identificação ficam para revisão antes da carga integral.</p>
+    </div>
+  </details>
+  <details class="data-panel" id="paridade-etapa-1">
+    <summary>Estrutura para reproduzir perfis e permissões</summary>
+    <div class="data-content">
+      <p>O anexo interno cobre 63 perfis, 137 itens gerais e as colunas Visualizar e Inserir para 46 tipos de atividade. <code>GET /api/profile/register</code> e <code>GET /api/user/{userId}/permissions</code> responderam no Postman. As regras de Visualizações, Restrições e escopo ainda precisam ser homologadas com perfis representativos.</p>
+      <dl>
+<div><dt>Catálogo de ações</dt><dd>Cada função tem chave estável e vínculo com a opção do legado. Na fundação, mapear consultar, criar, editar, desativar e vincular usuários, administrar perfis e permissões, e consultar ou editar associados conforme as funções observadas. Preservar os itens dos módulos posteriores no catálogo.</dd></div>
+<div><dt>Marcação de origem</dt><dd><code>PerfilPermissao</code> preserva a condição marcada de grupo e de subação em campos independentes. <code>PerfilTipoAtividade</code> preserva os dois campos Visualizar e Inserir por ID do tipo. O cadastro do perfil e as abas Visualizações e Restrições entram como evidências próprias.</dd></div>
+<div><dt>Decisão efetiva</dt><dd>A API confere identidade ativa, ação explícita e escopo do registro usando organização, perfil e vínculo vigente com unidade ou equipe. Homologar a precedência quando perfis ou restrições se sobrepõem e o efeito da hierarquia. Web e app consomem as capacidades decididas pelo servidor.</dd></div>
+<div><dt>Amostras de paridade</dt><dd>Comparar administração, supervisão, associado e perfil independente. Cobrir lista, ficha por ID e edição da própria unidade e de outra unidade, troca de escopo, conta desativada, vínculo revogado e grupo desmarcado com ação marcada. Para cada caso, guardar perfil, ação, escopo, resultado do TeamMove e decisão da SpaceMaster.</dd></div>
+      </dl>
+    </div>
+  </details>
+</section>
+
 <section class="workstream" id="base" aria-labelledby="base-title">
   <header class="workstream-heading">
     <h2 id="base-title">Base do sistema</h2>
@@ -528,6 +631,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>O repositório instala a partir do arquivo de dependências travadas e web, app e API iniciam com a configuração de desenvolvimento documentada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-01">Ver dados de BASE-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -541,6 +645,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-01" title="Etapa 1 — Criar a estrutura do projeto" aria-label="Etapa 1, BASE-01 — Criar a estrutura do projeto">BASE-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Homologação possui configuração própria. Uma configuração incompleta impede a inicialização com um erro identificável. Credenciais e dados reais ficam fora do repositório.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-02">Ver dados de BASE-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -554,6 +659,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um banco vazio recebe o esquema completo por migrações. A segunda execução do carregamento de teste preserva a quantidade de linhas e os vínculos.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-03">Ver dados de BASE-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -567,6 +673,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-01" title="Etapa 1 — Criar a estrutura do projeto" aria-label="Etapa 1, BASE-01 — Criar a estrutura do projeto">BASE-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Web e app consultam a API de homologação pela mesma definição de contrato. Erros 401, 403 e de validação são reconhecidos e exibidos de forma adequada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-04">Ver dados de BASE-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -580,6 +687,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a> <a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A equipe consegue publicar a build validada, rastrear uma falha da API pelo identificador da requisição e restaurar um backup em ambiente separado.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-05">Ver dados de BASE-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -593,6 +701,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-01" title="Etapa 1 — Criar a estrutura do projeto" aria-label="Etapa 1, BASE-01 — Criar a estrutura do projeto">BASE-01</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A aplicação abre no web e em aparelhos Android e iOS. É possível percorrer a estrutura inicial e identificar os estados de carregamento, indisponibilidade e acesso restrito.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-06">Ver dados de BASE-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -602,10 +711,11 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">BASE-07</span><span class="task-title">Validar o modelo com amostras anonimizadas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Obtenha do TeamMove uma amostra anonimizada por área: usuários, associados e contatos, atividades e checklists, títulos e, quando houver fonte, compras. Use as amostras só para conferir chaves, relacionamentos e formatos, fora de homologação, e documente o contrato de dados de cada área.</p>
+      <p>Valide em ambiente controlado amostras anonimizadas de usuários, perfis, permissões, associados, contatos e vínculos da fundação. Documente chaves, relacionamentos, formatos e a origem dos campos. Registre a cobertura de cada consulta e as fontes que ainda precisam de validação. As amostras dos módulos operacionais entram nas respectivas frentes.</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a></dd></div>
-        <div><dt>Critério de aceite</dt><dd>Cada área tem amostra e contrato de dados documentados. Nenhum dado real entra no ambiente de desenvolvimento.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>O mapa de dados da fundação identifica campos confirmados, lacunas, fonte prevista e regra de validação por entidade. O desenvolvimento usa dados fictícios.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-07">Ver dados de BASE-07</a></dd></div>
       </dl>
     </div>
   </details>
@@ -615,10 +725,11 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">BASE-08</span><span class="task-title">Montar a base fictícia de referência</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Crie dados fictícios reproduzíveis para perfis, usuários, associados, contatos, atividades, checklists, títulos e compras. Reproduza os casos difíceis vistos no inventário e nas amostras: CNPJ repetido, IDs de API duplicados, tipos de atividade homônimos, usuários e unidades inativos, pessoa ligada a mais de uma unidade, título renegociado e pago em parte. Amplie a base a cada módulo.</p>
+      <p>Crie dados fictícios reproduzíveis para usuários, perfis, permissões, associados, contatos e vínculos. Cubra CNPJ repetido, códigos externos duplicados, tipos de atividade homônimos, usuários e unidades inativos e uma conta com mais de uma unidade. Atualize a base conforme os contratos forem validados. Os demais módulos acrescentam seus próprios casos.</p>
       <dl class="task-meta">
-        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-07" title="Etapa 1 — Validar o modelo com amostras anonimizadas" aria-label="Etapa 1, BASE-07 — Validar o modelo com amostras anonimizadas">BASE-07</a></dd></div>
-        <div><dt>Critério de aceite</dt><dd>A base sobe do zero com um comando e cobre cada caso difícil listado. Os testes de todas as telas usam essa base.</dd></div>
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A base sobe do zero com um comando e cobre os casos da fundação. Repetir a carga preserva IDs e vínculos. Os módulos seguintes ampliam essa base.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-08">Ver dados de BASE-08</a></dd></div>
       </dl>
     </div>
   </details>
@@ -669,6 +780,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-02" title="Etapa 1 — Preparar os ambientes e os segredos" aria-label="Etapa 1, BASE-02 — Preparar os ambientes e os segredos">BASE-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um ambiente de teste permite autenticar uma identidade conhecida, reproduzir o caso sem vínculo e documentar quem opera a ativação e a recuperação.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-01">Ver dados de LOGIN-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -682,6 +794,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#BASE-06" title="Etapa 1 — Preparar as interfaces iniciais" aria-label="Etapa 1, BASE-06 — Preparar as interfaces iniciais">BASE-06</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Entrar a partir de uma rota protegida abre o destino quando autorizado. Sair encerra a sessão, e reabrir a rota exige autenticação.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-02">Ver dados de LOGIN-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -695,6 +808,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#BASE-06" title="Etapa 1 — Preparar as interfaces iniciais" aria-label="Etapa 1, BASE-06 — Preparar as interfaces iniciais">BASE-06</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Login, retorno ao app, reabertura e logout são testados em Android e iOS, incluindo cancelamento e perda de conexão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-03">Ver dados de LOGIN-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -708,6 +822,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a> <a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A API aceita apenas sessões válidas de usuários habilitados. Sessão ausente ou expirada recebe 401. Uma sessão válida com ação indisponível recebe 403.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-04">Ver dados de LOGIN-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -721,6 +836,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#LOGIN-02" title="Etapa 1 — Implementar login e logout no web" aria-label="Etapa 1, LOGIN-02 — Implementar login e logout no web">LOGIN-02</a> <a href="#LOGIN-03" title="Etapa 1 — Implementar login e logout no mobile" aria-label="Etapa 1, LOGIN-03 — Implementar login e logout no mobile">LOGIN-03</a> <a href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">USR-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma conta de teste pode ser ativada, recuperar acesso e ter a sessão revogada. Após desligamento ou revogação, web e app deixam de acessar a API conforme a política aprovada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-05">Ver dados de LOGIN-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -734,6 +850,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#LOGIN-05" title="Etapa 1 — Operar ativação, recuperação e revogação" aria-label="Etapa 1, LOGIN-05 — Operar ativação, recuperação e revogação">LOGIN-05</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Todos os cenários da matriz têm resultado esperado e evidência em homologação. Nenhum cliente exibe conteúdo protegido antes da autorização.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-06">Ver dados de LOGIN-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -792,6 +909,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#LOGIN-01" title="Etapa 1 — Definir o provedor de identidade" aria-label="Etapa 1, LOGIN-01 — Definir o provedor de identidade">LOGIN-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os usuários mantêm uma chave interna estável. Casos de identificação ambígua são registrados para conciliação e não unem contas por e-mail ou nome de forma automática.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-01">Ver dados de USR-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -805,6 +923,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A listagem e a ficha exibem os campos essenciais. Usuário sem permissão deixa de consultar a tela e o registro pela API e por endereço direto após a integração com ACL.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-02">Ver dados de USR-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -818,6 +937,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A conta desativada permanece disponível nas consultas históricas autorizadas. A mudança administrativa gera auditoria e o login passa a recusar acesso conforme LOGIN-05.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-03">Ver dados de USR-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -831,6 +951,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">USR-03</a> <a href="#PERF-02" title="Etapa 1 — Criar a administração de perfis" aria-label="Etapa 1, PERF-02 — Criar a administração de perfis">PERF-02</a> <a href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um operador autorizado pode associar e remover vínculos. Uma atribuição fora do seu escopo é rejeitada no servidor. A alteração aparece na auditoria.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-04">Ver dados de USR-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -844,6 +965,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USR-02" title="Etapa 1 — Criar a listagem e a ficha administrativa" aria-label="Etapa 1, USR-02 — Criar a listagem e a ficha administrativa">USR-02</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a> <a href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">ACL-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A lista e a API chegam às mesmas decisões de acesso. A perda de um vínculo deixa de permitir a operação associada, e as ações administrativas ficam rastreáveis.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-05">Ver dados de USR-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -897,6 +1019,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O modelo representa perfis independentes e subordinados. Vínculos circulares são rejeitados, e cada perfil de teste mantém a referência de origem.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-PERF-01">Ver dados de PERF-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -910,6 +1033,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um operador autorizado pode consultar e editar o perfil de teste. Tentativas de criar ciclos ou aplicar mudanças incompatíveis com os vínculos produzem um retorno claro.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-PERF-02">Ver dados de PERF-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -923,6 +1047,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#ACL-01" title="Etapa 1 — Transformar as permissões atuais em uma matriz" aria-label="Etapa 1, ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A equipe identifica o que controla a exibição de menus e cards e o que controla a autorização no servidor. Itens sem evidência ficam identificados para homologação.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-PERF-03">Ver dados de PERF-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -936,6 +1061,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#PERF-02" title="Etapa 1 — Criar a administração de perfis" aria-label="Etapa 1, PERF-02 — Criar a administração de perfis">PERF-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os 63 perfis são conciliados contra o inventário, com exceções identificadas. Uma execução posterior da mesma carga preserva a hierarquia.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-PERF-04">Ver dados de PERF-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -949,6 +1075,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#PERF-03" title="Etapa 1 — Definir as regras de visibilidade do perfil" aria-label="Etapa 1, PERF-03 — Definir as regras de visibilidade do perfil">PERF-03</a> <a href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">PERF-04</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">ACL-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada amostra está vinculada aos usuários e unidades esperados, e as diferenças entre os perfis ficam demonstradas sem ampliar acessos por efeito da hierarquia.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-PERF-05">Ver dados de PERF-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1009,6 +1136,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada item mapeado tem nome de origem, módulo e comportamento a validar. Subações marcadas sob grupo desmarcado e tipos com nomes iguais estão destacados para reconciliação.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-ACL-01">Ver dados de ACL-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1022,6 +1150,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a> <a href="#ACL-01" title="Etapa 1 — Transformar as permissões atuais em uma matriz" aria-label="Etapa 1, ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a> <a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A matriz de decisões cobre a própria unidade, outra unidade, perfil sem regra, escopos sobrepostos e vínculo revogado. A operação aprova os resultados esperados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-ACL-02">Ver dados de ACL-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1035,6 +1164,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#ACL-01" title="Etapa 1 — Transformar as permissões atuais em uma matriz" aria-label="Etapa 1, ACL-01 — Transformar as permissões atuais em uma matriz">ACL-01</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a> <a href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">PERF-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>As marcações ficam conciliadas por perfil e por item. Nenhuma concessão nova é derivada de uma configuração ambígua. A decisão aprovada para cada exceção fica registrada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-ACL-03">Ver dados de ACL-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1048,6 +1178,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a> <a href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma conta da unidade A não lê nem modifica registros da unidade B alterando um filtro ou ID. As operações autorizadas funcionam no escopo esperado e retornam erros consistentes fora dele.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-ACL-04">Ver dados de ACL-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1061,6 +1192,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-06" title="Etapa 1 — Preparar as interfaces iniciais" aria-label="Etapa 1, BASE-06 — Preparar as interfaces iniciais">BASE-06</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Menu, botões e rotas web/mobile ficam coerentes com a decisão da API. Alterar um perfil ou vínculo em homologação muda a disponibilidade das ações previstas.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-ACL-05">Ver dados de ACL-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1074,6 +1206,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">ACL-03</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a> <a href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">ACL-05</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">UNID-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A homologação registra concessões e bloqueios esperados por perfil, ação e unidade. A equipe resolve divergências antes de habilitar dados operacionais.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-ACL-06">Ver dados de ACL-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1171,6 +1304,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">BASE-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A lista e a ficha usam a mesma chave que será referenciada pelos outros módulos. É possível preservar registros ativos e inativos e distinguir associados com CNPJ repetido pelos seus identificadores de origem.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-UNID-01">Ver dados de UNID-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1184,6 +1318,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-04" title="Etapa 1 — Padronizar os contratos da API" aria-label="Etapa 1, BASE-04 — Padronizar os contratos da API">BASE-04</a> <a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">ACL-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>É possível cadastrar, editar e consultar um associado autorizado na mesma ficha. A lista reflete a situação do cadastro e mostra um aviso em caso de conflito de identificador.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-UNID-02">Ver dados de UNID-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1197,6 +1332,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">UNID-01</a> <a href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">USR-01</a> <a href="#PERF-01" title="Etapa 1 — Modelar o catálogo e a hierarquia" aria-label="Etapa 1, PERF-01 — Modelar o catálogo e a hierarquia">PERF-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A mesma pessoa pode ter os vínculos previstos com duas unidades. A API consegue distinguir os recursos de cada uma e desconsidera vínculos encerrados na autorização.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-UNID-03">Ver dados de UNID-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1210,6 +1346,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#UNID-02" title="Etapa 1 — Criar a listagem e a ficha de associados" aria-label="Etapa 1, UNID-02 — Criar a listagem e a ficha de associados">UNID-02</a> <a href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">UNID-03</a> <a href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">USR-04</a> <a href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada perfil acessa apenas os registros autorizados em web, app e API. Os registros e o histórico continuam íntegros após alterar o escopo de uma conta de teste.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-UNID-04">Ver dados de UNID-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1221,8 +1358,9 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <div class="task-body">
       <p>Faça o percurso completo em homologação. Ative uma conta, vincule perfil e unidade, entre pelo web e app, consulte uma unidade autorizada e confira o bloqueio em outra unidade. Verifique o log administrativo e a recuperação do ambiente.</p>
       <dl class="task-meta">
-        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-05" title="Etapa 1 — Configurar publicação e recuperação" aria-label="Etapa 1, BASE-05 — Configurar publicação e recuperação">BASE-05</a> <a href="#LOGIN-06" title="Etapa 1 — Homologar os cenários de autenticação" aria-label="Etapa 1, LOGIN-06 — Homologar os cenários de autenticação">LOGIN-06</a> <a href="#USR-05" title="Etapa 1 — Testar os controles administrativos" aria-label="Etapa 1, USR-05 — Testar os controles administrativos">USR-05</a> <a href="#PERF-05" title="Etapa 1 — Conferir perfis e vínculos em homologação" aria-label="Etapa 1, PERF-05 — Conferir perfis e vínculos em homologação">PERF-05</a> <a href="#ACL-06" title="Etapa 1 — Homologar a matriz de acesso" aria-label="Etapa 1, ACL-06 — Homologar a matriz de acesso">ACL-06</a> <a href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">UNID-04</a></dd></div>
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#BASE-05" title="Etapa 1 — Configurar publicação e recuperação" aria-label="Etapa 1, BASE-05 — Configurar publicação e recuperação">BASE-05</a> <a href="#BASE-08" title="Montar a base fictícia de referência">BASE-08</a> <a href="#LOGIN-06" title="Etapa 1 — Homologar os cenários de autenticação" aria-label="Etapa 1, LOGIN-06 — Homologar os cenários de autenticação">LOGIN-06</a> <a href="#USR-05" title="Etapa 1 — Testar os controles administrativos" aria-label="Etapa 1, USR-05 — Testar os controles administrativos">USR-05</a> <a href="#PERF-05" title="Etapa 1 — Conferir perfis e vínculos em homologação" aria-label="Etapa 1, PERF-05 — Conferir perfis e vínculos em homologação">PERF-05</a> <a href="#ACL-06" title="Etapa 1 — Homologar a matriz de acesso" aria-label="Etapa 1, ACL-06 — Homologar a matriz de acesso">ACL-06</a> <a href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">UNID-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A equipe demonstra o fluxo completo, registra as exceções e aprova o cadastro único como base para visitas, compras, inadimplência, Negócios e dashboard.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-UNID-05">Ver dados de UNID-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1282,6 +1420,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">E1 · UNID-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada campo levado à V1 tem uso confirmado por um fluxo. Campos ocultos e catálogos inativos referenciados permanecem consultáveis no histórico.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAD-01">Ver dados de CAD-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1295,6 +1434,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-01" title="Etapa 1 — Modelar usuário e identificadores" aria-label="Etapa 1, USR-01 — Modelar usuário e identificadores">E1 · USR-01</a> <a class="prev" href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">E1 · UNID-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Há uma regra aprovada para cada tipo de duplicidade do legado. A importação rejeita um novo conflito com motivo identificável, sem unir registros automaticamente.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAD-02">Ver dados de CAD-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1308,6 +1448,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#UNID-02" title="Etapa 1 — Criar a listagem e a ficha de associados" aria-label="Etapa 1, UNID-02 — Criar a listagem e a ficha de associados">E1 · UNID-02</a> <a class="prev" href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">E1 · ACL-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A ficha abre pelo mesmo ID a partir da lista, da posição financeira e da agenda. Um perfil sem permissão financeira não recebe esses dados na tela nem pela API.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAD-03">Ver dados de CAD-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1321,6 +1462,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">CAD-03</a> <a class="prev" href="#LOGIN-03" title="Etapa 1 — Implementar login e logout no mobile" aria-label="Etapa 1, LOGIN-03 — Implementar login e logout no mobile">E1 · LOGIN-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um supervisor encontra no Android e no iOS apenas os associados do próprio escopo. A ficha do app corresponde à do web para os campos levados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAD-04">Ver dados de CAD-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1334,6 +1476,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">E1 · USR-04</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um gestor vê as atividades da própria equipe e não vê as de outra equipe. Trocar o responsável de um usuário muda a visibilidade na consulta seguinte.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAD-05">Ver dados de CAD-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1423,6 +1566,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">E1 · ACL-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A operação aprova a lista de tipos da V1. Cada tipo tem chave própria, e os inativos referenciados pelo histórico continuam carregáveis.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-01">Ver dados de VIS-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1436,6 +1580,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">VIS-01</a> <a class="prev" href="#BASE-08" title="Etapa 1 — Montar a base fictícia de referência" aria-label="Etapa 1, BASE-08 — Montar a base fictícia de referência">E1 · BASE-08</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>As transições permitidas são validadas no servidor. Uma visita concluída ou cancelada mantém o histórico de mudanças e aparece na ficha do associado.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-02">Ver dados de VIS-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1449,6 +1594,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">VIS-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma resposta antiga continua legível depois da edição do template. A aprovação respeita a permissão do perfil e fica registrada com autor e data.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-03">Ver dados de VIS-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1462,6 +1608,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">CAD-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A agenda de um gestor mostra a equipe conforme a hierarquia. Os totais por situação conferem com a consulta da API para o mesmo filtro.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-04">Ver dados de VIS-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1475,6 +1622,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">VIS-03</a> <a href="#CAD-04" title="Etapa 2 — Levar a busca e a ficha ao app" aria-label="Etapa 2, CAD-04 — Levar a busca e a ficha ao app">CAD-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>No Android e no iOS, uma visita imediata e uma agendada são concluídas com checklist. Reenviar após perda de conexão gera um único registro.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-05">Ver dados de VIS-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1488,6 +1636,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">VIS-04</a> <a href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">VIS-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada visita fica vinculada à unidade e ao responsável, respeita os campos obrigatórios do tipo e aparece na ficha e na agenda. As permissões por tipo se comportam como na matriz.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-06">Ver dados de VIS-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1557,6 +1706,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>O financeiro aprova o contrato de dados com layout, chaves e frequência. Fica decidido se o boleto entra na primeira operação.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-01">Ver dados de FIN-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1570,6 +1720,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-01" title="Etapa 2 — Confirmar a fonte da posição financeira" aria-label="Etapa 2, FIN-01 — Confirmar a fonte da posição financeira">FIN-01</a> <a class="prev" href="#UNID-01" title="Etapa 1 — Modelar o cadastro único de associados" aria-label="Etapa 1, UNID-01 — Modelar o cadastro único de associados">E1 · UNID-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os casos de vencimento no dia, pagamento parcial, baixa e renegociação têm representação definida e aprovada pelo financeiro.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-02">Ver dados de FIN-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1583,6 +1734,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-02" title="Etapa 2 — Modelar títulos e posição" aria-label="Etapa 2, FIN-02 — Modelar títulos e posição">FIN-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Repetir a mesma carga preserva quantidade e valores. As rejeições ficam auditáveis com motivo, e uma carga com erro não substitui a posição válida anterior.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-03">Ver dados de FIN-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1596,6 +1748,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-03" title="Etapa 2 — Implementar a importação de títulos" aria-label="Etapa 2, FIN-03 — Implementar a importação de títulos">FIN-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os totais da tela conferem com a soma dos títulos para o mesmo filtro. Um perfil sem Visualizar Posição Financeira não recebe os dados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-04">Ver dados de FIN-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1609,6 +1762,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-04" title="Etapa 2 — Entregar a posição financeira no web" aria-label="Etapa 2, FIN-04 — Entregar a posição financeira no web">FIN-04</a> <a href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">CAD-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A lista da ficha e a posição financeira mostram os mesmos títulos para a unidade. Títulos sem boleto aparecem sem ação quebrada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-05">Ver dados de FIN-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1622,6 +1776,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#FIN-05" title="Etapa 2 — Mostrar os títulos na ficha" aria-label="Etapa 2, FIN-05 — Mostrar os títulos na ficha">FIN-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O financeiro aprova o comportamento de cada caso de teste. A conciliação com a origem fica para a Etapa 4.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-06">Ver dados de FIN-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1699,6 +1854,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>Há uma tela ou exportação de referência com exemplos reais, e a operação aprova por escrito o escopo da V1.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-COMP-01">Ver dados de COMP-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1712,6 +1868,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-01" title="Etapa 2 — Levantar o fluxo real de Compras" aria-label="Etapa 2, COMP-01 — Levantar o fluxo real de Compras">COMP-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O contrato tem layout, chaves, frequência e regras de duplicidade aprovados. O volume esperado cabe na forma de carga escolhida.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-COMP-02">Ver dados de COMP-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1725,6 +1882,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-02" title="Etapa 2 — Definir o contrato de dados de Compras" aria-label="Etapa 2, COMP-02 — Definir o contrato de dados de Compras">COMP-02</a> <a class="prev" href="#BASE-08" title="Etapa 1 — Montar a base fictícia de referência" aria-label="Etapa 1, BASE-08 — Montar a base fictícia de referência">E1 · BASE-08</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Repetir a importação não duplica compras. Cada registro está vinculado a um associado ou aparece como rejeitado com motivo.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-COMP-03">Ver dados de COMP-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1738,6 +1896,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-03" title="Etapa 2 — Modelar e importar compras" aria-label="Etapa 2, COMP-03 — Modelar e importar compras">COMP-03</a> <a href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">CAD-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um usuário vê apenas compras das unidades do próprio escopo. A ficha e a consulta mostram os mesmos registros para a unidade.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-COMP-04">Ver dados de COMP-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1751,6 +1910,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#COMP-04" title="Etapa 2 — Entregar a consulta de compras" aria-label="Etapa 2, COMP-04 — Entregar a consulta de compras">COMP-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O responsável por Compras aprova o funcionamento com os casos de teste. A conferência com a origem fica para a Etapa 4.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-COMP-05">Ver dados de COMP-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1805,6 +1965,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>A operação aprova a lista de cards da V1 e indica quais perfis veem cada um. Os demais ficam registrados como fora da V1.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-01">Ver dados de DASH-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1818,6 +1979,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-01" title="Etapa 2 — Fechar o catálogo de cards" aria-label="Etapa 2, DASH-01 — Fechar o catálogo de cards">DASH-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada card tem uma ficha aprovada pelo dono, com um exemplo de cálculo feito à mão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-02">Ver dados de DASH-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1831,6 +1993,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-02" title="Etapa 2 — Especificar cada indicador" aria-label="Etapa 2, DASH-02 — Especificar cada indicador">DASH-02</a> <a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#FIN-03" title="Etapa 2 — Implementar a importação de títulos" aria-label="Etapa 2, FIN-03 — Implementar a importação de títulos">FIN-03</a> <a href="#COMP-03" title="Etapa 2 — Modelar e importar compras" aria-label="Etapa 2, COMP-03 — Modelar e importar compras">COMP-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um usuário recebe apenas valores das unidades do próprio escopo. Cada valor informa sua data de atualização.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-03">Ver dados de DASH-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1844,6 +2007,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-03" title="Etapa 2 — Calcular os indicadores no servidor" aria-label="Etapa 2, DASH-03 — Calcular os indicadores no servidor">DASH-03</a> <a class="prev" href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">E1 · ACL-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O detalhamento de cada card leva a uma lista cuja contagem ou soma confere com o número do card.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-04">Ver dados de DASH-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1857,6 +2021,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#DASH-04" title="Etapa 2 — Entregar a dashboard no web" aria-label="Etapa 2, DASH-04 — Entregar a dashboard no web">DASH-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada card acerta os casos de teste, e o dono aprova o resultado. A comparação com o TeamMove fica para a Etapa 4.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-05">Ver dados de DASH-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1946,6 +2111,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>Há uma demonstração validada pela operação com pelo menos um caso de ponta a ponta e um caso de exceção.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-NEG-01">Ver dados de NEG-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1959,6 +2125,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-01" title="Etapa 2 — Localizar a tela e reunir casos reais" aria-label="Etapa 2, NEG-01 — Localizar a tela e reunir casos reais">NEG-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A operação aprova o documento de transições com responsáveis e efeitos. Itens sem evidência ficam fora da V1 ou com decisão registrada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-NEG-02">Ver dados de NEG-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1972,6 +2139,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-02" title="Etapa 2 — Documentar estados e transições" aria-label="Etapa 2, NEG-02 — Documentar estados e transições">NEG-02</a> <a class="prev" href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">E1 · ACL-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O modelo rejeita transições não previstas. Toda mudança relevante gera uma entrada no histórico.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-NEG-03">Ver dados de NEG-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1985,6 +2153,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-03" title="Etapa 2 — Modelar o negócio e o histórico" aria-label="Etapa 2, NEG-03 — Modelar o negócio e o histórico">NEG-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma transição sem permissão recebe 403. Uma transição repetida por falha de rede não duplica efeitos.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-NEG-04">Ver dados de NEG-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -1998,6 +2167,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-04" title="Etapa 2 — Implementar as transições na API" aria-label="Etapa 2, NEG-04 — Implementar as transições na API">NEG-04</a> <a class="prev" href="#ACL-05" title="Etapa 1 — Refletir as regras no web e no app" aria-label="Etapa 1, ACL-05 — Refletir as regras no web e no app">E1 · ACL-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os botões de cada etapa seguem as capacidades informadas pela API. O histórico mostra a sequência completa do caso de demonstração.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-NEG-05">Ver dados de NEG-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2011,6 +2181,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#NEG-05" title="Etapa 2 — Entregar lista, detalhe e histórico" aria-label="Etapa 2, NEG-05 — Entregar lista, detalhe e histórico">NEG-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada transição do documento tem evidência em homologação. Os casos recriados seguem as etapas e os efeitos documentados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-NEG-06">Ver dados de NEG-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2101,6 +2272,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#BASE-03" title="Etapa 1 — Criar o banco e as migrações versionadas" aria-label="Etapa 1, BASE-03 — Criar o banco e as migrações versionadas">E1 · BASE-03</a> <a class="prev" href="#ACL-02" title="Etapa 1 — Definir o modelo de autorização" aria-label="Etapa 1, ACL-02 — Definir o modelo de autorização">E1 · ACL-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os catálogos guardam ordem, status e referência de origem. Regras de bloqueio e horários se reproduzem em casos de teste.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-01">Ver dados de CHA-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2114,6 +2286,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-01" title="Etapa 3 — Implementar as configurações de Chamados" aria-label="Etapa 3, CHA-01 — Implementar as configurações de Chamados">CHA-01</a> <a class="prev" href="#UNID-02" title="Etapa 1 — Criar a listagem e a ficha de associados" aria-label="Etapa 1, UNID-02 — Criar a listagem e a ficha de associados">E1 · UNID-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um ticket de teste mostra conversa, anexos e histórico de classificação. A observação restrita só chega a quem tem a permissão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-02">Ver dados de CHA-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2127,6 +2300,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-02" title="Etapa 3 — Modelar ticket, conversa e anexos" aria-label="Etapa 3, CHA-02 — Modelar ticket, conversa e anexos">CHA-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Casos com entrega antecipada, no prazo, atrasada e pausada produzem o prazo esperado. Ações como alterar categoria ou responsável respeitam o perfil.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-03">Ver dados de CHA-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2140,6 +2314,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-03" title="Etapa 3 — Definir prazo, SLA e transições" aria-label="Etapa 3, CHA-03 — Definir prazo, SLA e transições">CHA-03</a> <a class="prev" href="#CAD-03" title="Etapa 2 — Consolidar a ficha do associado" aria-label="Etapa 2, CAD-03 — Consolidar a ficha do associado">E2 · CAD-03</a> <a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um associado vê apenas os próprios chamados. A ficha do associado e a lista mostram os mesmos tickets da unidade.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-04">Ver dados de CHA-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2153,6 +2328,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-04" title="Etapa 3 — Entregar lista, ficha e ações de tickets" aria-label="Etapa 3, CHA-04 — Entregar lista, ficha e ações de tickets">CHA-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Mover um cartão altera classificação, status e histórico como documentado. A mesma demanda aparece de forma coerente nas duas visões.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-05">Ver dados de CHA-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2166,6 +2342,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CHA-04" title="Etapa 3 — Entregar lista, ficha e ações de tickets" aria-label="Etapa 3, CHA-04 — Entregar lista, ficha e ações de tickets">CHA-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Casos de teste com tickets antecipados, no prazo, atrasados, em aberto e avaliados produzem os totais esperados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-06">Ver dados de CHA-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2238,6 +2415,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">E2 · VIS-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A situação de cada unidade de teste segue as faixas aprovadas. Unidades sem cluster aparecem destacadas.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-01">Ver dados de CAR-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2251,6 +2429,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">E1 · PERF-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma jornada parcial e um dia sem escala têm comportamento definido e aprovado.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-02">Ver dados de CAR-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2264,6 +2443,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CAR-02" title="Etapa 3 — Cadastrar jornadas de trabalho" aria-label="Etapa 3, CAR-02 — Cadastrar jornadas de trabalho">CAR-02</a> <a class="prev" href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">E2 · VIS-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O percentual de três usuários de teste confere com o cálculo feito à mão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-03">Ver dados de CAR-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2277,6 +2457,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">E2 · VIS-05</a> <a class="prev" href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">E2 · CAD-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um gestor vê apenas a própria equipe. A retenção e o consentimento estão aprovados antes da coleta.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-04">Ver dados de CAR-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2290,6 +2471,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">E2 · VIS-01</a> <a class="prev" href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">E2 · VIS-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma campanha com mais de um período mostra o progresso correto em cada um. Inativar a campanha não apaga atividades existentes.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-05">Ver dados de CAR-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2303,6 +2485,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Criar, reagendar e cancelar uma visita reflete no calendário de teste uma única vez.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-06">Ver dados de CAR-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2316,6 +2499,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A exportação coincide em colunas com o arquivo de referência do legado para a mesma amostra.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-07">Ver dados de CAR-07</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2375,6 +2559,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">E1 · PERF-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A regra de sobreposição está aprovada e coberta por casos de teste.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-01">Ver dados de VEN-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2388,6 +2573,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#COMP-02" title="Etapa 2 — Definir o contrato de dados de Compras" aria-label="Etapa 2, COMP-02 — Definir o contrato de dados de Compras">E2 · COMP-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A área comercial aprova a regra com um exemplo calculado à mão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-02">Ver dados de VEN-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2401,6 +2587,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VEN-01" title="Etapa 3 — Implementar tipos e agrupadores" aria-label="Etapa 3, VEN-01 — Implementar tipos e agrupadores">VEN-01</a> <a href="#VEN-02" title="Etapa 3 — Definir a regra de apuração" aria-label="Etapa 3, VEN-02 — Definir a regra de apuração">VEN-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Encerrar e reativar uma campanha preserva o histórico e não altera resultados fechados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-03">Ver dados de VEN-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2414,6 +2601,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VEN-03" title="Etapa 3 — Entregar o cadastro de campanhas" aria-label="Etapa 3, VEN-03 — Entregar o cadastro de campanhas">VEN-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O resultado de uma campanha de teste confere com o cálculo feito à mão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-04">Ver dados de VEN-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2473,6 +2661,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Permissões herdadas seguem a regra aprovada em casos de teste. Abrir um conteúdo registra leitura apenas conforme a regra definida.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-01">Ver dados de CONT-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2486,6 +2675,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONT-01" title="Etapa 3 — Implementar a biblioteca de conteúdos" aria-label="Etapa 3, CONT-01 — Implementar a biblioteca de conteúdos">CONT-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma planilha de teste gera as listas esperadas, e reimportá-la segue a regra aprovada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-02">Ver dados de CONT-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2499,6 +2689,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-04" title="Etapa 1 — Vincular perfis, unidades e responsáveis" aria-label="Etapa 1, USR-04 — Vincular perfis, unidades e responsáveis">E1 · USR-04</a> <a class="prev" href="#UNID-03" title="Etapa 1 — Vincular contas às unidades do cadastro" aria-label="Etapa 1, UNID-03 — Vincular contas às unidades do cadastro">E1 · UNID-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A lista de teste resolve os destinatários esperados antes e depois de uma mudança de vínculo.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-03">Ver dados de CONT-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2512,6 +2703,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONT-03" title="Etapa 3 — Implementar listas de transmissão" aria-label="Etapa 3, CONT-03 — Implementar listas de transmissão">CONT-03</a> <a href="#CONTA-02" title="Etapa 3 — Montar a matriz de notificações" aria-label="Etapa 3, CONTA-02 — Montar a matriz de notificações">CONTA-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O feed respeita grupos e audiência, inclusive de grupos inativos, e uma publicação dispara apenas os avisos previstos na matriz.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-04">Ver dados de CONT-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2525,6 +2717,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONT-01" title="Etapa 3 — Implementar a biblioteca de conteúdos" aria-label="Etapa 3, CONT-01 — Implementar a biblioteca de conteúdos">CONT-01</a> <a href="#CONT-04" title="Etapa 3 — Implementar comunicados e grupos" aria-label="Etapa 3, CONT-04 — Implementar comunicados e grupos">CONT-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A contagem de uma amostra de eventos confere com a regra aprovada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-05">Ver dados de CONT-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2566,6 +2759,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#ACL-04" title="Etapa 1 — Aplicar as permissões na API" aria-label="Etapa 1, ACL-04 — Aplicar as permissões na API">E1 · ACL-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um curso de teste mostra a estrutura e a audiência configuradas.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-EAD-01">Ver dados de EAD-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2579,6 +2773,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#EAD-01" title="Etapa 3 — Implementar cursos" aria-label="Etapa 3, EAD-01 — Implementar cursos">EAD-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A ordem e a precedência de uma trilha de teste funcionam como configuradas.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-EAD-02">Ver dados de EAD-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2592,6 +2787,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#EAD-02" title="Etapa 3 — Implementar as trilhas" aria-label="Etapa 3, EAD-02 — Implementar as trilhas">EAD-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um usuário com acesso conclui um curso de teste, e outro sem acesso não o encontra.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-EAD-03">Ver dados de EAD-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2639,6 +2835,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">E1 · LOGIN-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um login no web e outro no app geram os eventos esperados, sem duplicar renovações de sessão.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-01">Ver dados de USO-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2652,6 +2849,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USO-01" title="Etapa 3 — Registrar eventos de acesso" aria-label="Etapa 3, USO-01 — Registrar eventos de acesso">USO-01</a> <a class="prev" href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">E2 · CAD-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O mapa e a lista conferem entre si no mesmo período e escopo.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-02">Ver dados de USO-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2665,6 +2863,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#USO-02" title="Etapa 3 — Entregar o histórico de acessos" aria-label="Etapa 3, USO-02 — Entregar o histórico de acessos">USO-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Semanas com feriado, usuário desativado e sem eventos produzem o resultado aprovado.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-03">Ver dados de USO-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2678,6 +2877,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#LOGIN-05" title="Etapa 1 — Operar ativação, recuperação e revogação" aria-label="Etapa 1, LOGIN-05 — Operar ativação, recuperação e revogação">E1 · LOGIN-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Encerrar uma sessão no web interrompe o acesso daquele aparelho na requisição seguinte.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-04">Ver dados de USO-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2733,6 +2933,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">E1 · USR-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>As preferências de um usuário de teste valem no web e no app.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONTA-01">Ver dados de CONTA-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2746,6 +2947,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONTA-01" title="Etapa 3 — Entregar perfil e preferências" aria-label="Etapa 3, CONTA-01 — Entregar perfil e preferências">CONTA-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada evento tem canal e destinatário aprovados. Uma carga de teste não gera nenhum envio.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONTA-02">Ver dados de CONTA-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2759,6 +2961,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CONTA-01" title="Etapa 3 — Entregar perfil e preferências" aria-label="Etapa 3, CONTA-01 — Entregar perfil e preferências">CONTA-01</a> <a class="prev" href="#NEG-06" title="Etapa 2 — Homologar cada transição" aria-label="Etapa 2, NEG-06 — Homologar cada transição">E2 · NEG-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um e-mail de teste sai pela conta do usuário, fica em Enviados e aparece na auditoria.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONTA-03">Ver dados de CONTA-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2772,6 +2975,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>Há uma decisão registrada para cada item: migrar, substituir ou descontinuar.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONTA-04">Ver dados de CONTA-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2829,6 +3033,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd>Pode começar nesta etapa.</dd></div>
         <div><dt>Critério de aceite</dt><dd>Janela histórica, responsáveis, fontes oficiais e retenção estão aprovados e registrados.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-01">Ver dados de MIG-01</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2842,6 +3047,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-01" title="Etapa 4 — Definir escopo e responsáveis" aria-label="Etapa 4, MIG-01 — Definir escopo e responsáveis">MIG-01</a> <a class="prev" href="#BASE-05" title="Etapa 1 — Configurar publicação e recuperação" aria-label="Etapa 1, BASE-05 — Configurar publicação e recuperação">E1 · BASE-05</a> <a class="prev" href="#BASE-07" title="Etapa 1 — Validar o modelo com amostras anonimizadas" aria-label="Etapa 1, BASE-07 — Validar o modelo com amostras anonimizadas">E1 · BASE-07</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma carga de ensaio gera o relatório padrão e pode ser repetida sem duplicar registros.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-02">Ver dados de MIG-02</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2855,6 +3061,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#CONTA-02" title="Etapa 3 — Montar a matriz de notificações" aria-label="Etapa 3, CONTA-02 — Montar a matriz de notificações">E3 · CONTA-02</a> <a class="prev" href="#CAR-06" title="Etapa 3 — Sincronizar com Outlook e Google Agenda" aria-label="Etapa 3, CAR-06 — Sincronizar com Outlook e Google Agenda">E3 · CAR-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma carga completa de ensaio não gera nenhum envio nem evento de calendário.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-03">Ver dados de MIG-03</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2898,6 +3105,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-02" title="Etapa 4 — Preparar extrações e o processo de carga" aria-label="Etapa 4, MIG-02 — Preparar extrações e o processo de carga">MIG-02</a> <a class="prev" href="#PERF-04" title="Etapa 1 — Carregar os 63 perfis de referência" aria-label="Etapa 1, PERF-04 — Carregar os 63 perfis de referência">E1 · PERF-04</a> <a class="prev" href="#ACL-03" title="Etapa 1 — Migrar marcações e validar a regra efetiva" aria-label="Etapa 1, ACL-03 — Migrar marcações e validar a regra efetiva">E1 · ACL-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Perfis, marcações e atividades permitidas conferem com o TeamMove na data da extração.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-04">Ver dados de MIG-04</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2911,6 +3119,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-04" title="Etapa 4 — Perfis e permissões" aria-label="Etapa 4, MIG-04 — Perfis e permissões">MIG-04</a> <a class="prev" href="#USR-05" title="Etapa 1 — Testar os controles administrativos" aria-label="Etapa 1, USR-05 — Testar os controles administrativos">E1 · USR-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Contagens e vínculos conferem com a origem. Reexecutar a carga preserva contas e vínculos, e nenhum usuário recebe convite antes da virada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-05">Ver dados de MIG-05</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2924,6 +3133,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#UNID-04" title="Etapa 1 — Testar o acesso entre unidades" aria-label="Etapa 1, UNID-04 — Testar o acesso entre unidades">E1 · UNID-04</a> <a class="prev" href="#CAD-01" title="Etapa 2 — Migrar os catálogos e campos do associado" aria-label="Etapa 2, CAD-01 — Migrar os catálogos e campos do associado">E2 · CAD-01</a> <a class="prev" href="#CAD-02" title="Etapa 2 — Tratar IDs de API duplicados" aria-label="Etapa 2, CAD-02 — Tratar IDs de API duplicados">E2 · CAD-02</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Contagens e vínculos reconciliam com a origem. A Lista de Associados e a Posição Financeira resolvem o mesmo registro nos casos conferidos.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-06">Ver dados de MIG-06</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2937,6 +3147,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#ACL-06" title="Etapa 1 — Homologar a matriz de acesso" aria-label="Etapa 1, ACL-06 — Homologar a matriz de acesso">E1 · ACL-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada perfil de referência acessa apenas as unidades e ações previstas, como no TeamMove.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-07">Ver dados de MIG-07</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2980,6 +3191,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Contagens por unidade, tipo, período e estado reconciliam com a origem. A agenda de três usuários confere com o TeamMove.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-08">Ver dados de MIG-08</a></dd></div>
       </dl>
     </div>
   </details>
@@ -2993,6 +3205,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-08" title="Etapa 4 — Agenda e visitas" aria-label="Etapa 4, MIG-08 — Agenda e visitas">MIG-08</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A exportação de respostas do TeamMove e a da SpaceMaster coincidem para a mesma amostra.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-09">Ver dados de MIG-09</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3006,6 +3219,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#FIN-06" title="Etapa 2 — Validar a posição com casos de teste" aria-label="Etapa 2, FIN-06 — Validar a posição com casos de teste">E2 · FIN-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O financeiro assina a conciliação. Cada divergência tem causa e decisão registradas.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-10">Ver dados de MIG-10</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3019,6 +3233,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#COMP-05" title="Etapa 2 — Homologar o fluxo de Compras" aria-label="Etapa 2, COMP-05 — Homologar o fluxo de Compras">E2 · COMP-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os três recortes conferem com a origem, e o responsável por Compras aprova a tela.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-11">Ver dados de MIG-11</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3032,6 +3247,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#NEG-06" title="Etapa 2 — Homologar cada transição" aria-label="Etapa 2, NEG-06 — Homologar cada transição">E2 · NEG-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os negócios em andamento aparecem na etapa correta, e os casos conferidos têm o mesmo histórico do legado.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-12">Ver dados de MIG-12</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3045,6 +3261,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-08" title="Etapa 4 — Agenda e visitas" aria-label="Etapa 4, MIG-08 — Agenda e visitas">MIG-08</a> <a href="#MIG-10" title="Etapa 4 — Posição financeira e títulos" aria-label="Etapa 4, MIG-10 — Posição financeira e títulos">MIG-10</a> <a href="#MIG-11" title="Etapa 4 — Compras" aria-label="Etapa 4, MIG-11 — Compras">MIG-11</a> <a class="prev" href="#DASH-05" title="Etapa 2 — Validar os cálculos com casos de teste" aria-label="Etapa 2, DASH-05 — Validar os cálculos com casos de teste">E2 · DASH-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Os três recortes conferem para cada card, ou a divergência tem causa e decisão do dono registradas.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-13">Ver dados de MIG-13</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3086,6 +3303,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-03" title="Etapa 4 — Bloquear avisos e integrações durante a carga" aria-label="Etapa 4, MIG-03 — Bloquear avisos e integrações durante a carga">MIG-03</a> <a href="#MIG-06" title="Etapa 4 — Associados e contatos" aria-label="Etapa 4, MIG-06 — Associados e contatos">MIG-06</a> <a class="prev" href="#CHA-06" title="Etapa 3 — Entregar a dashboard de Chamados" aria-label="Etapa 3, CHA-06 — Entregar a dashboard de Chamados">E3 · CHA-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Contagens por status, categoria e unidade reconciliam, e a dashboard de Chamados confere com o TeamMove nos mesmos filtros.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-14">Ver dados de MIG-14</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3099,6 +3317,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-08" title="Etapa 4 — Agenda e visitas" aria-label="Etapa 4, MIG-08 — Agenda e visitas">MIG-08</a> <a class="prev" href="#CAR-03" title="Etapa 3 — Entregar a Gestão da Agenda" aria-label="Etapa 3, CAR-03 — Entregar a Gestão da Agenda">E3 · CAR-03</a> <a class="prev" href="#CAR-05" title="Etapa 3 — Implementar Campanhas de Atividade" aria-label="Etapa 3, CAR-05 — Implementar Campanhas de Atividade">E3 · CAR-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A situação das unidades no cluster e o aproveitamento de três usuários conferem com o TeamMove no mesmo mês.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-15">Ver dados de MIG-15</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3112,6 +3331,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-04" title="Etapa 4 — Perfis e permissões" aria-label="Etapa 4, MIG-04 — Perfis e permissões">MIG-04</a> <a class="prev" href="#VEN-04" title="Etapa 3 — Entregar os resultados" aria-label="Etapa 3, VEN-04 — Entregar os resultados">E3 · VEN-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O resultado de uma campanha encerrada confere com o TeamMove no mesmo período.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-16">Ver dados de MIG-16</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3125,6 +3345,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-03" title="Etapa 4 — Bloquear avisos e integrações durante a carga" aria-label="Etapa 4, MIG-03 — Bloquear avisos e integrações durante a carga">MIG-03</a> <a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#CONT-05" title="Etapa 3 — Entregar a dashboard de audiência" aria-label="Etapa 3, CONT-05 — Entregar a dashboard de audiência">E3 · CONT-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Permissões por pasta e o feed conferem com o TeamMove, e a carga não gera avisos nem eventos de leitura.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-17">Ver dados de MIG-17</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3138,6 +3359,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#EAD-03" title="Etapa 3 — Entregar o catálogo do aluno" aria-label="Etapa 3, EAD-03 — Entregar o catálogo do aluno">E3 · EAD-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O progresso de uma amostra de alunos confere com o TeamMove.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-18">Ver dados de MIG-18</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3151,6 +3373,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-05" title="Etapa 4 — Usuários" aria-label="Etapa 4, MIG-05 — Usuários">MIG-05</a> <a class="prev" href="#USO-03" title="Etapa 3 — Entregar o report semanal" aria-label="Etapa 3, USO-03 — Entregar o report semanal">E3 · USO-03</a> <a class="prev" href="#CONTA-01" title="Etapa 3 — Entregar perfil e preferências" aria-label="Etapa 3, CONTA-01 — Entregar perfil e preferências">E3 · CONTA-01</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O report de uma semana migrada confere com o TeamMove, e as preferências de uma amostra de usuários conferem.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-19">Ver dados de MIG-19</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3193,6 +3416,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-07" title="Etapa 4 — Conferir o acesso com dados reais" aria-label="Etapa 4, MIG-07 — Conferir o acesso com dados reais">MIG-07</a> <a href="#MIG-09" title="Etapa 4 — Checklists e respostas" aria-label="Etapa 4, MIG-09 — Checklists e respostas">MIG-09</a> <a href="#MIG-12" title="Etapa 4 — Negócios" aria-label="Etapa 4, MIG-12 — Negócios">MIG-12</a> <a href="#MIG-13" title="Etapa 4 — Dashboard inicial" aria-label="Etapa 4, MIG-13 — Dashboard inicial">MIG-13</a> <a href="#MIG-14" title="Etapa 4 — Chamados e TI" aria-label="Etapa 4, MIG-14 — Chamados e TI">MIG-14</a> <a href="#MIG-15" title="Etapa 4 — Carteira e campo" aria-label="Etapa 4, MIG-15 — Carteira e campo">MIG-15</a> <a href="#MIG-16" title="Etapa 4 — Campanhas de vendas" aria-label="Etapa 4, MIG-16 — Campanhas de vendas">MIG-16</a> <a href="#MIG-17" title="Etapa 4 — Conteúdos e comunicados" aria-label="Etapa 4, MIG-17 — Conteúdos e comunicados">MIG-17</a> <a href="#MIG-18" title="Etapa 4 — EAD" aria-label="Etapa 4, MIG-18 — EAD">MIG-18</a> <a href="#MIG-19" title="Etapa 4 — Acessos, uso e conta" aria-label="Etapa 4, MIG-19 — Acessos, uso e conta">MIG-19</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A segunda execução não altera contagens, vínculos nem somas, e o tempo total cabe na janela de corte.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-20">Ver dados de MIG-20</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3206,6 +3430,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-20" title="Etapa 4 — Fazer o ensaio geral" aria-label="Etapa 4, MIG-20 — Fazer o ensaio geral">MIG-20</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O plano, incluindo o retorno, foi ensaiado em homologação, e a restauração do banco foi verificada.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-21">Ver dados de MIG-21</a></dd></div>
       </dl>
     </div>
   </details>
@@ -3219,6 +3444,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#MIG-21" title="Etapa 4 — Planejar o corte e o retorno" aria-label="Etapa 4, MIG-21 — Planejar o corte e o retorno">MIG-21</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A operação usa a SpaceMaster sem divergência aberta de severidade alta e aprova o encerramento do TeamMove.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-22">Ver dados de MIG-22</a></dd></div>
       </dl>
     </div>
   </details>
