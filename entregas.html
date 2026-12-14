@@ -27,6 +27,39 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-BASE-06" data-tarefa="BASE-06" data-resultado="parcial">
+        <article aria-labelledby="entrega-BASE-06-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-BASE-06-titulo"><a class="entrega-codigo" href="index.html#BASE-06">BASE-06</a> Preparar as interfaces iniciais</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-14">14/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>A estrutura do web e do app está pronta e foi conferida no navegador e num iPhone. O critério também pede o app num aparelho Android, e a instalação interna ainda não foi gerada.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Abrir o app num aparelho Android.</strong> Pelo Expo Go, percorrendo a entrada, as áreas, a conta e o diagnóstico.</li>
+              <li><strong>Liberar as contas de distribuição.</strong> Uma conta Expo da organização e, para o iPhone, o programa de desenvolvedor da Apple.</li>
+              <li><strong>Gerar a versão de homologação.</strong> Instalar o APK no Android e a versão interna no iPhone. O endereço da API de homologação depende da <a href="index.html#BASE-02">BASE-02</a>.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#BASE-06" aria-label="Ver demanda BASE-06">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>O web e o app têm a estrutura inicial: tela de entrada, menu dos módulos e menu da conta na mesma ordem do TeamMove, e uma tela para cada área, que mostra o que ela vai reunir e em qual tarefa chega. Até o login existir, uma conta fictícia permite percorrer a estrutura em desenvolvimento e teste. Carregamento, lista vazia, sistema indisponível e acesso negado aparecem do mesmo jeito em todas as telas, sempre com texto. No web, tudo funciona pelo teclado e o leitor de tela anuncia cada troca de página. O app ficou pronto para gerar versões de homologação e de produção.</dd></div>
+              <div><dt>Verificação</dt><dd>O web foi percorrido no navegador, em tela grande e de celular, com a API ligada e desligada. Um link direto sem sessão levou à entrada e voltou ao endereço depois de entrar. O menu marcou a página atual, o teclado alcançou o conteúdo e os menus, e Esc fechou os menus. Os estados de carregamento, vazio, indisponível e acesso negado apareceram corretamente, e um endereço inexistente mostrou a página de não encontrado. O app compilou para Android e iOS e foi conferido num iPhone: entrada, áreas, conta, saída e diagnóstico funcionaram. Foram 141 testes automatizados aprovados.</dd></div>
+              <div><dt>Impedimento</dt><dd>Gerar a instalação interna depende de uma conta Expo da organização e do programa de desenvolvedor da Apple para o iPhone. Falta abrir o app num aparelho Android.</dd></div>
+              <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 14/12/2026: menus na ordem e com os rótulos do TeamMove; React Router no web e React Navigation no app; conta fictícia só em desenvolvimento e teste até o login; página de diagnóstico só em desenvolvimento e teste; identificador br.com.masterone.spacemaster; instalação interna pelo serviço de build da Expo.</dd></div>
+              <div><dt>Pendências</dt><dd>Login real (<a href="index.html#LOGIN-02">LOGIN-02</a>, <a href="index.html#LOGIN-03">LOGIN-03</a>), menu filtrado por permissão (<a href="index.html#ACL-05">ACL-05</a>), links diretos no servidor de publicação (<a href="index.html#BASE-05">BASE-05</a>) e ícones dos menus. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#BASE-06">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-06.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md">Interfaces iniciais</a> <a href="estrutura-banco.html#demanda-BASE-06">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-BASE-04" data-tarefa="BASE-04" data-resultado="parcial">
         <article aria-labelledby="entrega-BASE-04-titulo">
           <header class="entrega-topo">
