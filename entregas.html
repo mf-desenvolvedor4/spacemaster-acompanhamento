@@ -27,6 +27,29 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-LOGIN-04" data-tarefa="LOGIN-04" data-resultado="validada">
+        <article aria-labelledby="entrega-LOGIN-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-LOGIN-04-titulo"><a class="entrega-codigo" href="index.html#LOGIN-04">LOGIN-04</a> Validar sessão na API</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-14">14/12/2026</time>
+          </header>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#LOGIN-04" aria-label="Ver demanda LOGIN-04">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A API já permite entrar, conferir a sessão e sair. No navegador, a sessão fica num cookie que o código da página não consegue ler. No app, o código de acesso vem uma única vez, para o armazenamento seguro do aparelho. A cada chamada, a API confere no servidor se a sessão vale, se a conta continua ativa e se a pessoa tem perfil e associado vinculados. Desativar a conta derruba a sessão na hora. Cinco senhas erradas bloqueiam a conta por 15 minutos, mesmo com muitas tentativas ao mesmo tempo. Um mesmo endereço com muitas tentativas recusadas também precisa esperar. Com esta entrega, a <a href="index.html#LOGIN-01">LOGIN-01</a> foi concluída.</dd></div>
+              <div><dt>Verificação</dt><dd>O critério de aceite foi atendido. Sem sessão ou com a sessão vencida, a API responde 401. Uma conta sem perfil vinculado entra, mas recebe 403 na área protegida, e a conta liberada chega até ela. A conta de teste entrou pela API com o banco de teste. Oito tentativas erradas simultâneas deram exatamente quatro recusas e quatro bloqueios. Foram 189 testes automatizados, 50 testes do banco e 9 testes da API com o banco, todos aprovados.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum.</dd></div>
+              <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 14/12/2026: conta sem perfil ou sem associado vigente entra como "sem vínculo", como aprovado na LOGIN-01, e a regra será revista para a equipe interna na USR-04; 30 tentativas recusadas em 10 minutos travam o endereço até o fim da janela; mensagens próprias para senha errada, conta desativada e conta bloqueada; o cookie só vale vindo do endereço autorizado do web; a sessão é renovada no máximo uma vez por minuto de uso.</dd></div>
+              <div><dt>Pendências</dt><dd>Telas de entrada e saída na <a href="index.html#LOGIN-02">LOGIN-02</a> (web) e na <a href="index.html#LOGIN-03">LOGIN-03</a> (app). O cookie em homologação e produção depende da hospedagem da <a href="index.html#BASE-05">BASE-05</a>. Permissão por ação e por associado na <a href="index.html#ACL-04">ACL-04</a>. Quem atribui perfis e associados na <a href="index.html#USR-04">USR-04</a>. As fichas dos vínculos com perfil e com associado foram atualizadas.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-04">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-04.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autenticacao.md#validacao">Autenticação</a> <a href="estrutura-banco.html#demanda-LOGIN-04">Estrutura de banco</a> <a href="estrutura-banco.html#tabela-usuario_perfil">Ficha de vínculo com perfil</a> <a href="estrutura-banco.html#tabela-usuario_unidade">Ficha de vínculo com associado</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-USR-01" data-tarefa="USR-01" data-resultado="validada">
         <article aria-labelledby="entrega-USR-01-titulo">
           <header class="entrega-topo">
@@ -50,22 +73,13 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-LOGIN-01" data-tarefa="LOGIN-01" data-resultado="parcial">
+      <li class="entrega" id="entrega-LOGIN-01" data-tarefa="LOGIN-01" data-resultado="validada">
         <article aria-labelledby="entrega-LOGIN-01-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-LOGIN-01-titulo"><a class="entrega-codigo" href="index.html#LOGIN-01">LOGIN-01</a> Definir o provedor de identidade</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
             <time class="entrega-data" datetime="2026-12-14">14/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>A decisão está tomada (login próprio da SpaceMaster), o desenho está documentado e as regras de senha, entrada e sessão foram testadas com contas fictícias. O critério pede autenticar uma conta conhecida no ambiente de teste da API, e a rota e as tabelas ainda não existem.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Criar as tabelas de usuário, identidade, sessão e convite.</strong> Na <a href="index.html#USR-01">USR-01</a>.</li>
-              <li><strong>Ligar a entrada à API.</strong> Na <a href="index.html#LOGIN-04">LOGIN-04</a>, repetindo os mesmos casos pela rota com o banco de teste.</li>
-            </ol>
-          </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#LOGIN-01" aria-label="Ver demanda LOGIN-01">Ver demanda</a>
           </div>
@@ -73,10 +87,10 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>As contas ficam na própria SpaceMaster, sem serviço externo de login, para a equipe interna e para os associados. A pessoa entra com e-mail e senha. Não há autocadastro: um administrador cadastra a pessoa, que recebe um convite de uso único para criar a senha. Quem esquece a senha recebe um link que vale 30 minutos. As sessões ficam registradas e podem ser encerradas na hora, por exemplo quando um aparelho é perdido. A senha exige no mínimo 8 caracteres, com maiúscula, minúscula, número e caractere especial, e senhas óbvias como "Senha@123" são recusadas. A senha nunca é guardada, só uma impressão dela que não pode ser revertida.</dd></div>
-              <div><dt>Verificação</dt><dd>Contas fictícias percorreram as regras: a conta conhecida entra e recebe a sessão; a conta sem perfil ou unidade entra e vê só o aviso; a conta desativada é recusada; e-mail inexistente e senha errada recebem a mesma resposta; cinco erros seguidos bloqueiam por 15 minutos; as sessões vencem no prazo de cada canal. Foram 28 testes novos e todos os testes automatizados aprovados. A entrada pela API com banco fica para a LOGIN-04.</dd></div>
+              <div><dt>Verificação</dt><dd>Contas fictícias percorreram as regras: a conta conhecida entra e recebe a sessão; a conta sem perfil ou unidade entra e vê só o aviso; a conta desativada é recusada; e-mail inexistente e senha errada recebem a mesma resposta; cinco erros seguidos bloqueiam por 15 minutos; as sessões vencem no prazo de cada canal. Foram 28 testes novos e todos os testes automatizados aprovados. Na <a href="index.html#LOGIN-04">LOGIN-04</a>, a conta de teste entrou pela API com o banco de teste, o que concluiu esta tarefa.</dd></div>
               <div><dt>Impedimento</dt><dd>Nenhum para a parte entregue. O envio do convite e da recuperação por e-mail depende do serviço de envio, ligado à hospedagem da <a href="index.html#BASE-05">BASE-05</a>. Até lá, o link aparece no registro da API, só em desenvolvimento e teste.</dd></div>
               <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 14/12/2026: login próprio; senha com no mínimo 8 caracteres, maiúscula, minúscula, número e caractere especial; cadastro só pelo administrador, com convite; qualquer administrador cadastra contas; verificação em duas etapas fica para depois; sessão no web vence com 8 horas sem uso (no máximo 7 dias) e no app com 30 dias sem uso (no máximo 90 dias); bloqueio de 15 minutos depois de 5 erros; convite válido por 72 horas; conta sem vínculo entra e vê o aviso, em vez de ser recusada.</dd></div>
-              <div><dt>Pendências</dt><dd>Tabelas na <a href="index.html#USR-01">USR-01</a> e rota na <a href="index.html#LOGIN-04">LOGIN-04</a>, com limite de tentativas por endereço. Telas na <a href="index.html#LOGIN-02">LOGIN-02</a> e na <a href="index.html#LOGIN-03">LOGIN-03</a>. As fichas de identidade, sessão e convite foram ajustadas para o login próprio.</dd></div>
+              <div><dt>Pendências</dt><dd>Telas na <a href="index.html#LOGIN-02">LOGIN-02</a> e na <a href="index.html#LOGIN-03">LOGIN-03</a>; convite, recuperação e revogação na <a href="index.html#LOGIN-05">LOGIN-05</a>; revisão de segurança antes de produção. As fichas de identidade, sessão e convite foram ajustadas para o login próprio.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-01">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-01.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autenticacao.md">Autenticação</a> <a href="estrutura-banco.html#demanda-LOGIN-01">Estrutura de banco</a> <a href="estrutura-banco.html#tabela-identidade">Ficha de identidade</a></dd></div>
             </dl>
           </details>
