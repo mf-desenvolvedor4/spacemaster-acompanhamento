@@ -27,6 +27,29 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-LOGIN-02" data-tarefa="LOGIN-02" data-resultado="validada">
+        <article aria-labelledby="entrega-LOGIN-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-LOGIN-02-titulo"><a class="entrega-codigo" href="index.html#LOGIN-02">LOGIN-02</a> Implementar login e logout no web</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-14">14/12/2026</time>
+          </header>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#LOGIN-02" aria-label="Ver demanda LOGIN-02">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>O web já tem a tela de entrada com e-mail e senha. Quem abre uma página sem sessão vai para a entrada e, depois de entrar, volta à página que tentou abrir. A sessão fica num cookie que o código da página não lê. O web não guarda senha nem código de acesso no navegador. Sair encerra a sessão também na API. A conta sem perfil ou sem associado vinculado vê só o aviso para procurar um administrador. A conta fictícia saiu do web e continua no app até a <a href="index.html#LOGIN-03">LOGIN-03</a>. A entrada ganhou o estilo Neo Brutalism com as cores MasterOne: o painel da marca à esquerda e o cartão de entrada à direita, na distribuição da tela do TeamMove. Os avisos ganharam cores e ícones. As telas novas usam Tailwind e shadcn/ui, e as telas antigas ficaram iguais.</dd></div>
+              <div><dt>Verificação</dt><dd>O critério de aceite foi atendido no Chrome, com a API e um banco de teste. Uma página protegida levou à entrada e, depois de entrar, abriu o destino. Sair levou à entrada, e reabrir a página pediu a entrada de novo. Senha errada, esqueci minha senha, conta desativada, conta sem vínculo, tela de telefone e uso pelo teclado também foram conferidos: 20 verificações aprovadas. Foram 210 testes automatizados, 50 testes do banco e 9 testes da API com o banco, todos aprovados.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum.</dd></div>
+              <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 14/12/2026: com a API fora do ar ao abrir, o web avisa e não manda para a entrada; se a API não responder ao sair, a sessão continua e o aviso aparece; componentes do shadcn com a base Base UI, que virou o padrão dele; quem sai e entra de novo volta à página onde estava; botão para mostrar a senha; estilo Neo Brutalism na entrada, sem o cabeçalho preto; cores e ícones nos alertas.</dd></div>
+              <div><dt>Pendências</dt><dd>O cookie em homologação e produção depende da hospedagem da <a href="index.html#BASE-05">BASE-05</a>. A recuperação de senha chega na <a href="index.html#LOGIN-05">LOGIN-05</a>; até lá, o link orienta a procurar um administrador. A logo entra depois. Falta conferir no Safari, no Firefox e com leitor de tela. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#sessao-web">Entrada e sessão no web</a> <a href="estrutura-banco.html#demanda-LOGIN-02">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-LOGIN-04" data-tarefa="LOGIN-04" data-resultado="validada">
         <article aria-labelledby="entrega-LOGIN-04-titulo">
           <header class="entrega-topo">
