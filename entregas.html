@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- O checklist usa os atributos data-tarefa e data-resultado da lista abaixo. Atualize aqui as entregas do roadmap. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entregas, impedimentos e vínculos com as demandas da SpaceMaster.">
+  <title>Registro de entregas — SpaceMaster</title>
+  <link rel="stylesheet" href="acompanhamento.css">
+  <link rel="stylesheet" href="painel.css">
+  <link rel="stylesheet" href="entregas.css">
+  <script src="entregas.js" defer></script>
+</head>
+<body>
+  <header class="registro-cabecalho">
+    <div class="registro-largura registro-nav">
+      <a class="registro-marca" href="index.html"><span aria-hidden="true">S</span>SpaceMaster</a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Roadmap</a>
+        <a href="estrutura-banco.html">Estrutura de banco</a>
+      </nav>
+    </div>
+  </header>
+  <main class="registro-largura" id="entregas" aria-labelledby="entregas-title">
+    <header class="registro-intro">
+      <h1 id="entregas-title">Registro de entregas</h1>
+      <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
+    </header>
+    <ul id="lista-entregas">
+      <li class="entrega" id="entrega-BASE-03" data-tarefa="BASE-03" data-resultado="validada">
+        <article aria-labelledby="entrega-BASE-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-BASE-03-titulo"><a class="entrega-codigo" href="index.html#BASE-03">BASE-03</a> Criar o banco e as migrações versionadas</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-11">11/12/2026</time>
+          </header>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#BASE-03" aria-label="Ver demanda BASE-03">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>O banco PostgreSQL 18 sobe na máquina de desenvolvimento com um comando. A estrutura é criada por migrações numeradas, aplicadas em ordem e registradas no próprio banco, e uma migração já aplicada não pode ser editada. As primeiras tabelas são organização, referência ao legado e auditoria. As regras do esquema ficaram documentadas: identificadores, separação por organização, vínculos sem exclusão em cascata, datas de alteração e auditoria que não pode ser alterada. Há uma carga de dados fictícios que pode ser repetida sem duplicar nada.</dd></div>
+              <div><dt>Verificação</dt><dd>O critério de aceite foi atendido. Num banco vazio e descartável, as migrações criaram as 3 tabelas exatamente como na ficha, e a segunda execução não alterou nada. Rodar a carga de teste duas vezes manteve as mesmas linhas, os mesmos identificadores e os mesmos vínculos. Também foram verificados: uma migração com erro é desfeita por inteiro, uma migração alterada é recusada, a auditoria não aceita alteração nem exclusão e cada conta do banco só faz o que lhe cabe. Foram 18 testes de integração, 7 verificações dos comandos e 78 testes automatizados, todos aprovados.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para esta tarefa. O banco hospedado de homologação e produção depende da escolha do serviço de hospedagem, pendente na <a href="index.html#BASE-02">BASE-02</a>.</dd></div>
+              <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 11/12/2026: PostgreSQL 18 como versão mínima; migrações em SQL com executor próprio, sem ferramenta de ORM; autoria das alterações registrada na auditoria; datas de criação e de alteração na tabela de organização; desativar em vez de apagar registros com dependentes.</dd></div>
+              <div><dt>Pendências</dt><dd>Usuários, unidades e vínculos (<a href="index.html#USR-01">USR-01</a>, <a href="index.html#UNID-01">UNID-01</a>) e a base fictícia completa (<a href="index.html#BASE-08">BASE-08</a>). Os vínculos da auditoria com usuário, unidade e lote de migração entram junto com essas tabelas. A API passa a usar o banco quando a primeira rota precisar dele. A tabela de organização ganhou duas colunas, e a ficha foi atualizada.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#BASE-03">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-03.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/banco.md">Banco de dados</a> <a href="estrutura-banco.html#demanda-BASE-03">Estrutura de banco</a> <a href="estrutura-banco.html#tabela-organizacao">Ficha de organizacao</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
+      <li class="entrega" id="entrega-BASE-02" data-tarefa="BASE-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-BASE-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-BASE-02-titulo"><a class="entrega-codigo" href="index.html#BASE-02">BASE-02</a> Preparar os ambientes e os segredos</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-11">11/12/2026</time>
+          </header>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#BASE-02" aria-label="Ver demanda BASE-02">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Desenvolvimento, teste, homologação e produção estão separados. A API confere as variáveis de cada ambiente antes de iniciar. O web tem um build por ambiente, e há modelos de configuração com valores fictícios. Uma verificação automática impede que senhas, chaves e backups entrem no repositório. O banco terá três contas de serviço: uma para alterar a estrutura, uma para a API ler e gravar dados e uma só de consulta.</dd></div>
+              <div><dt>Verificação</dt><dd>Sem as variáveis obrigatórias, a API de homologação não sobe, lista o que falta e não mostra senhas. Com o modelo de homologação, ela sobe e informa o ambiente correto. O build do web recusa homologação ou produção sem o endereço da API, e produção sem https. A verificação de segredos não achou problemas no repositório e barrou os arquivos de teste com credenciais. Num PostgreSQL descartável, as 11 verificações das contas de serviço passaram. Os 66 testes automatizados passaram.</dd></div>
+              <div><dt>Impedimento</dt><dd>O serviço de hospedagem da homologação e da produção não foi escolhido. Sem ele, ainda não dá para criar o banco de homologação, o cofre de senhas e as contas reais. Os passos estão prontos para quando houver a escolha.</dd></div>
+              <div><dt>Decisões a aprovar</dt><dd>Serviço de hospedagem e cofre de segredos, que também destravam a <a href="index.html#BASE-05">BASE-05</a>. Ambiente de desenvolvimento como padrão quando a variável não é informada, com aviso no log. Três contas de serviço no banco.</dd></div>
+              <div><dt>Pendências</dt><dd>Builds do app por ambiente (<a href="index.html#BASE-06">BASE-06</a>). Migrações entregues na <a href="index.html#BASE-03">BASE-03</a>; a API passa a usar o banco quando a primeira rota precisar dele. Conexão criptografada com o banco de produção, que depende do serviço escolhido. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#BASE-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/ambientes.md">Ambientes e segredos</a> <a href="estrutura-banco.html#demanda-BASE-02">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
+      <li class="entrega" id="entrega-BASE-01" data-tarefa="BASE-01" data-resultado="validada">
+        <article aria-labelledby="entrega-BASE-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-BASE-01-titulo"><a class="entrega-codigo" href="index.html#BASE-01">BASE-01</a> Criar a estrutura do projeto</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-11">11/12/2026</time>
+          </header>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#BASE-01" aria-label="Ver demanda BASE-01">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>O monorepo foi criado com o web (React e Vite), o app Android e iOS (React Native e Expo), a API (NestJS em Node.js 26 LTS) e os pacotes compartilhados de contratos e de tema. A instalação usa um único arquivo de dependências travadas e cada app tem uma configuração local de exemplo com valores fictícios. As telas iniciais do web e do app usam as quatro cores MasterOne e mostram em texto a situação da API.</dd></div>
+              <div><dt>Verificação</dt><dd>O critério de aceite foi atendido: o repositório instala pelo lockfile e o web, o app e a API iniciam com a configuração documentada. A instalação limpa funcionou e os pacotes compartilhados foram encontrados pelos três apps. A verificação de tipos e os 43 testes automatizados passaram. A API respondeu à consulta de status. O web mostrou “API disponível” e “API indisponível” e exibiu o contorno de foco na navegação por teclado. O app compilou para Android e iOS, passou nas 20 verificações do expo-doctor e, em 11/12/2026, abriu num iPhone pelo Expo Go mostrando “API disponível”.</dd></div>
+              <div><dt>Impedimento</dt><dd>Não há aparelho Android disponível. O app em Android foi conferido até a compilação. A abertura em aparelho Android fica para a <a href="index.html#BASE-06">BASE-06</a>, que exige Android e iOS. O Node.js padrão da máquina era o 18, sem suporte. O Node 26 LTS precisa estar ativo com <code>nvm use 26.15.0</code>.</dd></div>
+              <div><dt>Decisões a aprovar</dt><dd>Rota provisória de status da API (<a href="index.html#BASE-04">BASE-04</a> e <a href="index.html#BASE-05">BASE-05</a>). Liberação padrão do web local no ambiente de desenvolvimento (<a href="index.html#BASE-02">BASE-02</a>). Workspaces do npm. Node.js 26 LTS como versão exigida. Decidido em 11/12/2026: enquanto a equipe tiver uma pessoa, os testes em iPhone usam a conta Expo do desenvolvedor. A decisão será revista se a equipe crescer.</dd></div>
+              <div><dt>Pendências</dt><dd>Avisos moderados do <code>npm audit</code> em ferramentas do Expo e do Nest, sem correção que preserve o SDK atual. Ícone, splash e identificadores do app (<a href="index.html#BASE-06">BASE-06</a>). Escolha do linter e do formatador. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#BASE-01">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-01.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/desenvolvimento.md">Desenvolvimento local</a> <a href="estrutura-banco.html#demanda-BASE-01">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
+    </ul>
+  </main>
+  <dialog class="demanda-modal" id="demanda-modal" aria-labelledby="demanda-titulo">
+    <header class="demanda-cabecalho">
+      <div>
+        <p id="demanda-codigo"></p>
+        <h2 id="demanda-titulo">Demanda do roadmap</h2>
+      </div>
+      <form method="dialog">
+        <button class="painel-botao" type="submit" autofocus>Fechar</button>
+      </form>
+    </header>
+    <div class="demanda-conteudo" id="demanda-conteudo">
+      <p id="demanda-status" role="status"></p>
+      <div id="demanda-ficha"></div>
+    </div>
+    <footer class="demanda-rodape">
+      <a class="painel-botao painel-botao-destaque" id="demanda-original" href="index.html">Abrir tarefa no roadmap</a>
+    </footer>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,118 @@
+*, *::before, *::after { box-sizing: border-box; }
+:root { font-family: Inter, "Segoe UI", system-ui, sans-serif; color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--masterone-off-white);
+  color: var(--masterone-preto);
+  line-height: 1.55;
+}
+a { color: inherit; text-underline-offset: .23em; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--masterone-cinza); outline-offset: 3px; }
+.registro-largura { width: min(960px, calc(100% - 2rem)); margin-inline: auto; }
+.registro-cabecalho {
+  background: var(--masterone-superficie);
+  border-bottom: 1px solid var(--masterone-geada);
+}
+.registro-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  min-height: 65px;
+  padding-block: .55rem;
+}
+.registro-nav nav { display: flex; gap: .65rem 1rem; flex-wrap: wrap; font-size: .85rem; font-weight: 650; }
+.registro-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+.registro-marca span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: var(--masterone-preto);
+  color: var(--masterone-off-white);
+}
+#entregas { padding-block: clamp(1.55rem, 4vw, 3rem) 3.25rem; }
+.registro-intro { margin-bottom: 1.3rem; }
+.registro-intro h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.registro-intro p { margin: .65rem 0 0; max-width: 65ch; color: var(--masterone-cinza); }
+.entrega { border-radius: 12px; padding: clamp(.8rem, 2.4vw, 1.4rem); }
+.entrega:target, .entrega:has(h2:target) { border-color: var(--masterone-cinza); }
+.entrega-topo h2 { flex-basis: 100%; font-size: 1.12rem; }
+.entrega-acoes { margin-block: .85rem; }
+.entrega-detalhes { border-top: 1px solid var(--masterone-geada); padding-top: .75rem; }
+.entrega-detalhes > summary { cursor: pointer; font-size: .86rem; font-weight: 650; }
+.task-meta { margin: 0; display: grid; gap: .65rem; }
+.entrega-detalhes .task-meta { margin-top: .7rem; }
+.task-meta > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .2rem .6rem;
+}
+.task-meta dt { font-size: .79rem; font-weight: 700; }
+.task-meta dd { margin: 0; font-size: .85rem; overflow-wrap: anywhere; color: var(--masterone-cinza); }
+.dependency-list a {
+  display: inline-block;
+  padding: .12rem .35rem;
+  border: 1px solid var(--masterone-geada);
+  border-radius: 4px;
+  background: var(--masterone-area);
+  font-weight: 650;
+  text-decoration: none;
+}
+.dependency-list a:hover { text-decoration: underline; }
+
+.demanda-modal {
+  width: min(725px, calc(100% - 1.5rem));
+  max-height: min(85dvh, 850px);
+  padding: 0;
+  border: 1px solid var(--masterone-geada);
+  border-radius: 12px;
+  background: var(--masterone-superficie);
+  color: var(--masterone-preto);
+  box-shadow: 0 1rem 4rem #06060633;
+}
+.demanda-modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.demanda-modal::backdrop { background: #0606069c; }
+.demanda-cabecalho, .demanda-conteudo, .demanda-rodape { padding: .9rem clamp(.8rem, 3vw, 1.4rem); }
+.demanda-cabecalho {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--masterone-geada);
+}
+.demanda-cabecalho p { margin: 0 0 .25rem; color: var(--masterone-cinza); font-size: .8rem; }
+.demanda-cabecalho h2 { margin: 0; font-size: clamp(1.15rem, 4vw, 1.6rem); line-height: 1.15; }
+.demanda-conteudo { overflow: auto; overscroll-behavior: contain; }
+.demanda-conteudo p { margin: 0 0 .75rem; }
+.demanda-conteudo .task-prints figcaption p { margin: .15rem 0 0; }
+#demanda-status:empty { margin: 0; }
+.demanda-rodape { border-top: 1px solid var(--masterone-geada); }
+@media (max-width: 560px) {
+  .task-meta > div { grid-template-columns: 1fr; }
+}
+@media print {
+  .registro-cabecalho, .entrega-acoes, .demanda-modal { display: none !important; }
+  .entrega { break-inside: avoid; }
+}
