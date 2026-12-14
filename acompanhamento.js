@@ -79,16 +79,17 @@
       const key = "tarefa:" + item.dataset.tarefa;
       const resultado = item.dataset.resultado;
       if (itemKey.test(key) && Object.hasOwn(statusDoResultado, resultado) && !registro.has(key)) {
-        registro.set(key, statusDoResultado[resultado]);
+        registro.set(key, { situacao: statusDoResultado[resultado], item });
       }
     }
   }
 
+  let registroPronto = Promise.resolve();
   if (document.querySelector("#lista-entregas")) {
     lerRegistro(document);
   } else {
     // Em file://, o navegador pode restringir a leitura do registro de outra página.
-    fetch(new URL(registroUrl, location.href))
+    registroPronto = fetch(new URL(registroUrl, location.href))
       .then(resposta => (resposta.ok ? resposta.text() : Promise.reject(new Error("HTTP " + resposta.status))))
       .then(html => {
         lerRegistro(new DOMParser().parseFromString(html, "text/html"));
@@ -99,8 +100,9 @@
       });
   }
 
-  const status = key => registro.get(key) ?? entryOf(key).status;
-  const doRegistro = key => Boolean(registro.get(key));
+  const status = key => registro.get(key)?.situacao ?? entryOf(key).status;
+  const doRegistro = key => Boolean(registro.get(key)?.situacao);
+  const entrega = key => registro.get(key)?.item;
   const linkRegistro = key => {
     const codigo = key.slice("tarefa:".length);
     return registroUrl + "#entrega-" + codigo;
@@ -254,5 +256,5 @@
     });
   }
 
-  window.SpaceMasterChecklist = { status, track, meter, backup, subscribe };
+  window.SpaceMasterChecklist = { status, track, meter, backup, subscribe, registroPronto, entrega };
 })();

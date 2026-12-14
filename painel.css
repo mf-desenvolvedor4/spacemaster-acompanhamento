@@ -201,3 +201,46 @@
   .painel-total .check-totals { color: #333; }
   .painel-intro h1 { font-size: 29pt; }
 }
+
+.demanda-modal {
+  width: min(725px, calc(100% - 1.5rem));
+  max-height: min(85dvh, 850px);
+  padding: 0;
+  border: 1px solid var(--masterone-geada);
+  border-radius: 12px;
+  background: var(--masterone-superficie);
+  color: var(--masterone-preto);
+  box-shadow: 0 1rem 4rem #06060633;
+}
+.demanda-modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.demanda-modal::backdrop { background: #0606069c; }
+.demanda-cabecalho, .demanda-conteudo, .demanda-rodape { padding: .9rem clamp(.8rem, 3vw, 1.4rem); }
+.demanda-cabecalho {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--masterone-geada);
+}
+.demanda-cabecalho p { margin: 0 0 .25rem; color: var(--masterone-cinza); font-size: .8rem; }
+.demanda-cabecalho h2 { margin: 0; font-size: clamp(1.15rem, 4vw, 1.6rem); line-height: 1.15; }
+.demanda-conteudo { overflow: auto; overscroll-behavior: contain; }
+.demanda-conteudo p { margin: 0 0 .75rem; }
+.demanda-conteudo .task-prints figcaption p { margin: .15rem 0 0; }
+.demanda-rodape { border-top: 1px solid var(--masterone-geada); }
+
+.roadmap-entrega { margin: 0 0 .8rem; }
+.entrega-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .85rem;
+}
+@media print {
+  .demanda-modal { display: none !important; }
+}

@@ -328,7 +328,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 @media print { .stage-one-steps li { break-inside: avoid; } .stage-one-plan-table table { min-width: 0; } }
   </style>
   <link rel="stylesheet" href="acompanhamento.css">
-  <link rel="stylesheet" href="painel.css">
+  <link rel="stylesheet" href="painel.css?v=modal-entrega">
 </head>
 <body id="inicio">
   <a class="skip" href="#tarefas">Pular para as tarefas</a>
@@ -3969,7 +3969,26 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       </div>
     </div>
   </main>
-  <script src="acompanhamento.js"></script>
+  <dialog class="demanda-modal" id="entrega-modal" aria-labelledby="entrega-modal-titulo">
+    <header class="demanda-cabecalho">
+      <div>
+        <p id="entrega-modal-codigo"></p>
+        <h2 id="entrega-modal-titulo">Detalhes da entrega</h2>
+      </div>
+      <form method="dialog">
+        <button class="painel-botao" type="submit" autofocus>Fechar</button>
+      </form>
+    </header>
+    <div class="demanda-conteudo">
+      <div class="entrega-modal-meta" id="entrega-modal-meta"></div>
+      <div id="entrega-modal-detalhes"></div>
+    </div>
+    <footer class="demanda-rodape">
+      <a class="painel-botao" id="entrega-modal-original" href="entregas.html">Abrir no registro de entregas</a>
+    </footer>
+  </dialog>
+  <script src="acompanhamento.js?v=modal-entrega"></script>
+  <script src="entregas-roadmap.js" defer></script>
   <script>
 (() => {
   "use strict";
