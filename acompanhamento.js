@@ -68,9 +68,9 @@
   // Registro de entregas: a lista #lista-entregas de entregas.html define a situação das tarefas
   // registradas e prevalece sobre a marcação pessoal, que continua guardada no navegador.
   // Cada item usa data-tarefa="CODIGO" e data-resultado="validada | parcial | impedimento".
-  // "validada" conta como Concluído, "impedimento" como Erro ou impedimento e "parcial" não altera nada.
+  // Entregas parciais têm situação própria no progresso, com marcação pessoal editável.
   const registroUrl = "entregas.html";
-  const statusDoResultado = { validada: "done", parcial: null, impedimento: "blocked" };
+  const statusDoResultado = { validada: "done", parcial: "partial", impedimento: "blocked" };
   const registro = new Map();
 
   function lerRegistro(raiz) {
@@ -101,7 +101,6 @@
   }
 
   const status = key => registro.get(key)?.situacao ?? entryOf(key).status;
-  const doRegistro = key => Boolean(registro.get(key)?.situacao);
   const entrega = key => registro.get(key)?.item;
   const linkRegistro = key => {
     const codigo = key.slice("tarefa:".length);
@@ -136,18 +135,19 @@
     const editor = document.createElement("div");
     editor.className = "check-editor";
     editor.innerHTML = [
-      '<label class="check-select">Situação <select></select></label>',
+      '<label class="check-select"><span>Situação</span><select></select></label>',
       '<label class="check-note" hidden>Motivo do impedimento',
       '<textarea rows="2" maxlength="' + maxNote + '" placeholder="Descreva o erro ou o que impede o avanço."></textarea></label>',
       '<p class="check-origem" hidden><span></span><a>registro de entregas</a>.</p>'
     ].join("");
     const select = editor.querySelector("select");
+    const label = editor.querySelector(".check-select span");
     const note = editor.querySelector("textarea");
     const origem = editor.querySelector(".check-origem");
     origem.querySelector("a").href = linkRegistro(key);
-    select.setAttribute("aria-label", "Situação de " + title);
     note.setAttribute("aria-label", "Motivo do impedimento de " + title);
     for (const [value, label] of Object.entries(labels)) select.add(new Option(label, value));
+    const openOption = select.querySelector('option[value="open"]');
     host.prepend(editor);
 
     const badge = document.createElement("span");
@@ -157,16 +157,22 @@
     const render = () => {
       const entry = entryOf(key);
       const situacao = status(key);
-      const registrado = doRegistro(key);
-      select.value = situacao;
-      select.disabled = registrado;
-      origem.hidden = !registro.has(key);
-      origem.querySelector("span").textContent = registrado ? "Situação definida pelo " : "Entrega parcial no ";
-      // A observação pessoal de impedimento só aparece quando a situação é manual.
-      note.closest("label").hidden = registrado || entry.status !== "blocked";
+      const registrado = registro.has(key);
+      const parcial = situacao === "partial";
+      const bloqueiaEdicao = registrado && !parcial;
+      label.textContent = parcial ? "Marcação pessoal" : "Situação";
+      select.setAttribute("aria-label", label.textContent + " de " + title);
+      openOption.textContent = parcial ? "Sem marcação adicional" : labels.open;
+      select.value = bloqueiaEdicao ? situacao : entry.status;
+      select.disabled = bloqueiaEdicao;
+      origem.hidden = !registrado;
+      origem.querySelector("span").textContent = parcial
+        ? "A tarefa segue em aberto com entrega parcial no "
+        : "Situação definida pelo ";
+      note.closest("label").hidden = bloqueiaEdicao || entry.status !== "blocked";
       if (note.value !== entry.note) note.value = entry.note;
       if (badgeHost) {
-        badge.textContent = labels[situacao];
+        badge.textContent = parcial ? "Em aberto · parcial" : labels[situacao];
         badge.dataset.status = situacao;
       }
     };
@@ -193,12 +199,15 @@
     host.append(row);
 
     const render = () => {
-      const totals = { open: 0, done: 0, blocked: 0 };
+      const totals = { open: 0, partial: 0, done: 0, blocked: 0 };
       for (const key of keys) totals[status(key)]++;
       const percent = Math.round(100 * totals.done / keys.length);
       bar.value = totals.done;
       value.textContent = totals.done + " / " + keys.length + " · " + percent + "%";
-      counts.textContent = totals.open + " em aberto · " + totals.blocked + " com impedimento";
+      const partes = [totals.open + " em aberto"];
+      if (totals.partial) partes.push(totals.partial + " com entrega parcial");
+      partes.push(totals.blocked + " com impedimento");
+      counts.textContent = partes.join(" · ");
     };
     render();
     subscribe(render);

@@ -91,6 +91,7 @@
   font: 650 11px/1.4 system-ui, sans-serif;
   white-space: nowrap;
 }
+.check-badge[data-status="partial"] { background: var(--masterone-cinza); color: var(--masterone-off-white); border-color: var(--masterone-cinza); }
 .check-badge[data-status="done"] { background: var(--masterone-preto); color: var(--masterone-off-white); border-color: var(--masterone-preto); }
 .check-badge[data-status="blocked"] { background: var(--masterone-geada); color: var(--masterone-cinza); border: 1px dashed var(--masterone-cinza); }
 .check-progress {

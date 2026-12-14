@@ -327,7 +327,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 @media (max-width: 540px) { .stage-one-plan { padding: 13px; } }
 @media print { .stage-one-steps li { break-inside: avoid; } .stage-one-plan-table table { min-width: 0; } }
   </style>
-  <link rel="stylesheet" href="acompanhamento.css">
+  <link rel="stylesheet" href="acompanhamento.css?v=situacao-parcial">
   <link rel="stylesheet" href="painel.css?v=resumo-parcial">
 </head>
 <body id="inicio">
@@ -468,6 +468,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             <div class="filters" role="group" aria-label="Filtrar por situação">
               <button type="button" data-filter="all" aria-pressed="true">Todas</button>
               <button type="button" data-filter="open" aria-pressed="false">Em aberto</button>
+              <button type="button" data-filter="partial" aria-pressed="false">Parciais</button>
               <button type="button" data-filter="done" aria-pressed="false">Concluídas</button>
               <button type="button" data-filter="blocked" aria-pressed="false">Com impedimento</button>
             </div>
@@ -3987,7 +3988,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <a class="painel-botao" id="entrega-modal-original" href="entregas.html">Abrir no registro de entregas</a>
     </footer>
   </dialog>
-  <script src="acompanhamento.js?v=modal-entrega"></script>
+  <script src="acompanhamento.js?v=situacao-parcial"></script>
   <script src="entregas-roadmap.js?v=resumo-parcial" defer></script>
   <script>
 (() => {
