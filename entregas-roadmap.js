@@ -15,14 +15,16 @@
     const badges = delivery.querySelectorAll(".entrega-selo, .entrega-data");
     meta.replaceChildren(...Array.from(badges, item => document.importNode(item, true)));
 
-    const content = document.importNode(body, true);
-    for (const link of content.querySelectorAll('a[href^="index.html#"]')) {
+    const summary = delivery.querySelector(".entrega-resumo");
+    details.replaceChildren();
+    if (summary) details.append(document.importNode(summary, true));
+    details.append(document.importNode(body, true));
+    for (const link of details.querySelectorAll('a[href^="index.html#"]')) {
       link.setAttribute("href", link.hash);
     }
-    details.replaceChildren(content);
     registry.href = "entregas.html#" + delivery.id;
-    dialog.querySelector(".demanda-conteudo").scrollTop = 0;
     dialog.showModal();
+    dialog.querySelector(".demanda-conteudo").scrollTop = 0;
   }
 
   dialog.addEventListener("click", event => {

@@ -244,3 +244,28 @@
 @media print {
   .demanda-modal { display: none !important; }
 }
+
+.entrega-resumo {
+  padding: .8rem .95rem;
+  margin: 0 0 1rem;
+  background: var(--masterone-area);
+  border: 1px solid var(--masterone-geada);
+  border-inline-start: 3px solid var(--masterone-cinza);
+  border-radius: 8px;
+  font-size: .89rem;
+}
+.entrega-resumo h3 {
+  margin: 0 0 .25rem;
+  font-size: .95rem;
+  line-height: 1.35;
+}
+.entrega-resumo p { margin: 0 0 .8rem; }
+.entrega-resumo ol { margin: 0; padding-inline-start: 1.3rem; }
+.entrega-resumo li + li { margin-top: .4rem; }
+.entrega-resumo li::marker { font-weight: 700; }
+.entrega-resumo .entrega-resumo-dependencia {
+  margin: .75rem 0 0;
+  padding-top: .55rem;
+  color: var(--masterone-cinza);
+  border-top: 1px solid var(--masterone-borda-controle);
+}

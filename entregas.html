@@ -7,7 +7,7 @@
   <meta name="description" content="Entregas, impedimentos e vínculos com as demandas da SpaceMaster.">
   <title>Registro de entregas — SpaceMaster</title>
   <link rel="stylesheet" href="acompanhamento.css">
-  <link rel="stylesheet" href="painel.css?v=modal-entrega">
+  <link rel="stylesheet" href="painel.css?v=resumo-parcial">
   <link rel="stylesheet" href="entregas.css?v=modal-entrega">
   <script src="entregas.js" defer></script>
 </head>
@@ -57,6 +57,17 @@
             <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
             <time class="entrega-data" datetime="2026-12-11">11/12/2026</time>
           </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>A configuração dos ambientes foi implementada e testada. A homologação hospedada ainda não existe porque a hospedagem e o cofre de segredos ainda precisam ser definidos.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Aprovar a infraestrutura.</strong> Escolher a hospedagem e o cofre de segredos de homologação e produção.</li>
+              <li><strong>Preparar o banco de homologação.</strong> Criar o PostgreSQL e as três contas de serviço, guardar as credenciais no cofre e aplicar as migrações da <a href="index.html#BASE-03">BASE-03</a>.</li>
+              <li><strong>Validar a homologação hospedada.</strong> Configurar a API e o web com os valores de homologação e conferir a inicialização e a comunicação entre ambos.</li>
+            </ol>
+            <p class="entrega-resumo-dependencia"><strong>Produção.</strong> A escolha da hospedagem também define como exigir conexão criptografada com o banco e destrava a <a href="index.html#BASE-05">BASE-05</a>.</p>
+          </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#BASE-02" aria-label="Ver demanda BASE-02">Ver demanda</a>
           </div>
@@ -65,9 +76,8 @@
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Desenvolvimento, teste, homologação e produção estão separados. A API confere as variáveis de cada ambiente antes de iniciar. O web tem um build por ambiente, e há modelos de configuração com valores fictícios. Uma verificação automática impede que senhas, chaves e backups entrem no repositório. O banco terá três contas de serviço: uma para alterar a estrutura, uma para a API ler e gravar dados e uma só de consulta.</dd></div>
               <div><dt>Verificação</dt><dd>Sem as variáveis obrigatórias, a API de homologação não sobe, lista o que falta e não mostra senhas. Com o modelo de homologação, ela sobe e informa o ambiente correto. O build do web recusa homologação ou produção sem o endereço da API, e produção sem https. A verificação de segredos não achou problemas no repositório e barrou os arquivos de teste com credenciais. Num PostgreSQL descartável, as 11 verificações das contas de serviço passaram. Os 66 testes automatizados passaram.</dd></div>
-              <div><dt>Impedimento</dt><dd>O serviço de hospedagem da homologação e da produção não foi escolhido. Sem ele, ainda não dá para criar o banco de homologação, o cofre de senhas e as contas reais. Os passos estão prontos para quando houver a escolha.</dd></div>
-              <div><dt>Decisões a aprovar</dt><dd>Serviço de hospedagem e cofre de segredos, que também destravam a <a href="index.html#BASE-05">BASE-05</a>. Ambiente de desenvolvimento como padrão quando a variável não é informada, com aviso no log. Três contas de serviço no banco.</dd></div>
-              <div><dt>Pendências</dt><dd>Builds do app por ambiente (<a href="index.html#BASE-06">BASE-06</a>). Migrações entregues na <a href="index.html#BASE-03">BASE-03</a>; a API passa a usar o banco quando a primeira rota precisar dele. Conexão criptografada com o banco de produção, que depende do serviço escolhido. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Decisões da configuração</dt><dd>A proposta usa desenvolvimento como ambiente padrão quando a variável está ausente, com aviso no log. As três contas de serviço são de migração, acesso da API e leitura.</dd></div>
+              <div><dt>Trabalhos relacionados</dt><dd>Os builds do app por ambiente ficam na <a href="index.html#BASE-06">BASE-06</a>. A API passa a usar o banco quando a primeira rota precisar dele. Nenhuma tabela foi alterada nesta entrega.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#BASE-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/ambientes.md">Ambientes e segredos</a> <a href="estrutura-banco.html#demanda-BASE-02">Estrutura de banco</a></dd></div>
             </dl>
           </details>
