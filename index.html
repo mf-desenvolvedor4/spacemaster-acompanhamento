@@ -328,6 +328,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 @media print { .stage-one-steps li { break-inside: avoid; } .stage-one-plan-table table { min-width: 0; } }
   </style>
   <link rel="stylesheet" href="acompanhamento.css">
+  <link rel="stylesheet" href="painel.css">
 </head>
 <body id="inicio">
   <a class="skip" href="#tarefas">Pular para as tarefas</a>
@@ -335,39 +336,84 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     <div class="shell masthead-inner">
       <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">S</span>SpaceMaster</a>
       <nav class="masthead-nav" aria-label="Navegação principal">
-        <a class="roadmap-link" href="#etapa-1">Etapas 1 a 4</a>
         <a class="roadmap-link" href="estrutura-banco.html">Estrutura de banco</a>
       </nav>
     </div>
   </header>
   <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="shell hero-inner">
+    <section class="painel-intro" aria-labelledby="page-title">
+      <div class="shell painel-intro-inner">
         <div>
-          <span class="eyebrow">Roadmap / Etapas 1 a 4</span>
-          <h1 id="page-title">Roadmap da<br>SpaceMaster</h1>
-          <p class="hero-intro">Telas construídas sobre dados fictícios nas Etapas 1 a 3. Os dados reais do TeamMove entram na Etapa 4, tela por tela.</p>
-          <div class="hero-links">
-            <a class="primary-link" href="#tarefas">Ver 123 tarefas <span aria-hidden="true">↓</span></a>
-            <a class="secondary-link" href="#entregas">Entregas e impedimentos</a>
-            <a class="secondary-link" href="#api-dados">API e dados da migração</a>
-            <a class="secondary-link" href="#aceite-2">Critérios de saída da V1</a>
+          <h1 id="page-title">Acompanhamento da SpaceMaster</h1>
+          <p>Acompanhe o progresso das quatro etapas. Abra uma tarefa para consultar as referências do TeamMove disponíveis.</p>
+          <div class="painel-principais">
+            <a class="painel-botao painel-botao-destaque" href="#tarefas">Ver tarefas</a>
+            <a class="painel-botao" href="#entregas">Registro de entregas</a>
           </div>
         </div>
-        <aside class="reference" aria-labelledby="reference-title">
-          <h2 id="reference-title">Tarefas por etapa</h2>
-          <dl>
-            <div class="reference-row"><dt>Etapa 1 · Fundação do sistema</dt><dd>35</dd></div><div class="reference-row"><dt>Etapa 2 · Módulos da V1</dt><dd>33</dd></div><div class="reference-row"><dt>Etapa 3 · Expansão por domínio</dt><dd>33</dd></div><div class="reference-row"><dt>Etapa 4 · Migração e homologação</dt><dd>22</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-    <div class="shell workspace">
-      <aside class="sidebar">
-        <section class="check-progress" id="roadmap-progress" aria-labelledby="roadmap-progress-title" hidden>
+        <section class="painel-total" id="roadmap-progress" aria-labelledby="roadmap-progress-title" hidden>
           <h2 id="roadmap-progress-title">Progresso do roadmap</h2>
           <div class="check-meters"></div>
+          <details class="painel-backup" id="backup-checklist"><summary>Backup do checklist</summary></details>
         </section>
+      </div>
+    </section>
+    <section class="shell painel-etapas" aria-labelledby="reference-title">
+      <h2 id="reference-title">Etapas do projeto</h2>
+      <div class="painel-grade">
+        <article class="painel-etapa" data-painel-etapa="1">
+          <div class="painel-etapa-corpo">
+            <span class="painel-numero">Etapa 1</span>
+            <h3>Fundação do sistema</h3>
+            <p>Acessos, cadastros e estrutura técnica.</p>
+            <div class="painel-metrica" data-metrica-etapa="1"></div>
+          </div>
+          <div class="painel-etapa-acoes">
+            <a href="#etapa-1" data-card-tarefas="1">Ver tarefas</a>
+            <span class="painel-print-count">6 prints nas tarefas</span>
+          </div>
+        </article>
+        <article class="painel-etapa" data-painel-etapa="2">
+          <div class="painel-etapa-corpo">
+            <span class="painel-numero">Etapa 2</span>
+            <h3>Módulos da V1</h3>
+            <p>Visitas, financeiro, compras e indicadores.</p>
+            <div class="painel-metrica" data-metrica-etapa="2"></div>
+          </div>
+          <div class="painel-etapa-acoes">
+            <a href="#etapa-2" data-card-tarefas="2">Ver tarefas</a>
+            <span class="painel-print-count">8 prints nas tarefas</span>
+          </div>
+        </article>
+        <article class="painel-etapa" data-painel-etapa="3">
+          <div class="painel-etapa-corpo">
+            <span class="painel-numero">Etapa 3</span>
+            <h3>Expansão por domínio</h3>
+            <p>Chamados, equipe, campanhas e conteúdos.</p>
+            <div class="painel-metrica" data-metrica-etapa="3"></div>
+          </div>
+          <div class="painel-etapa-acoes">
+            <a href="#etapa-3" data-card-tarefas="3">Ver tarefas</a>
+            <span class="painel-print-count">30 prints nas tarefas</span>
+          </div>
+        </article>
+        <article class="painel-etapa" data-painel-etapa="4">
+          <div class="painel-etapa-corpo">
+            <span class="painel-numero">Etapa 4</span>
+            <h3>Migração e homologação</h3>
+            <p>Cargas, conferência dos dados e virada.</p>
+            <div class="painel-metrica" data-metrica-etapa="4"></div>
+          </div>
+          <div class="painel-etapa-acoes">
+            <a href="#etapa-4" data-card-tarefas="4">Ver tarefas</a>
+            <span class="painel-print-count">13 prints nas tarefas</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <div class="shell workspace painel-trabalho">
+      <details class="painel-menu">
+        <summary>Frentes de trabalho e documentos</summary>
         <nav class="section-nav" aria-labelledby="workstreams-title">
           <h2 id="workstreams-title">Frentes de trabalho</h2>
           <a href="#entregas">Entregas e impedimentos</a>
@@ -403,7 +449,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <a href="#mig-modulos" data-section-link="mig-modulos">Demais módulos <span aria-label="6 tarefas">6</span></a>
 <a href="#virada" data-section-link="virada">Ensaio geral e virada <span aria-label="3 tarefas">3</span></a>
         </nav>
-      </aside>
+      </details>
       <div class="content" id="tarefas">
         <div class="toolbar" hidden>
           <label class="search-field">
@@ -435,8 +481,9 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         </div>
         <noscript><p>As tarefas continuam disponíveis. A busca, os filtros e as marcações precisam de JavaScript.</p></noscript>
 
+        <details class="painel-detalhes">
+          <summary id="entregas-title">Entregas e impedimentos</summary>
         <section class="api-overview" id="entregas" aria-labelledby="entregas-title">
-          <h2 id="entregas-title">Entregas e impedimentos</h2>
           <p>Este registro mostra o que foi entregue, como foi verificado e o que precisa de decisão. Ele também define a situação das tarefas registradas: uma entrega validada aparece como <strong>Concluído</strong> e um impedimento como <strong>Erro ou impedimento</strong>, em qualquer navegador. Nas demais tarefas, as marcações e observações do checklist são pessoais e ficam no navegador.</p>
           <ul id="lista-entregas">
             <li class="entrega" id="entrega-BASE-03" data-tarefa="BASE-03" data-resultado="validada">
@@ -492,9 +539,11 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             </li>
           </ul>
         </section>
+        </details>
 
+        <details class="painel-detalhes">
+          <summary id="api-dados-title">API do TeamMove e dados da migração</summary>
         <section class="api-overview" id="api-dados" aria-labelledby="api-dados-title">
-          <h2 id="api-dados-title">API do TeamMove e dados da migração</h2>
           <p>As Etapas 1 a 3 usam os modelos propostos abaixo para construir as telas com dados fictícios. Na Etapa 4, cada carga usa as rotas de leitura documentadas e as exportações complementares validadas por módulo. Abra <strong>API e estrutura de dados</strong> no início de cada frente.</p>
           <p><a href="https://api.teammove.app/docs/">Documentação oficial do TeamMove</a> · <a href="https://api.teammove.app/docs/swagger-ui-init.js">Contrato OpenAPI publicado</a></p>
           <div class="data-jumps" aria-label="Atalhos de dados">
@@ -531,6 +580,8 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
             <p><strong>Rodada complementar das telas V1.</strong> A coleção TeamMove - Consultas das telas V1 reuniu 24 consultas. Vinte retornaram HTTP 200 no Postman, considerando a renovação da sessão, e quatro dependeram de um contato ou de IDs de funil e oportunidade que a amostra não forneceu. A lista de associados, os títulos em aberto e os checklists tiveram dados de amostra. Na conferência no navegador, Compras ficou sem tela acessível no menu e o Funil de Vendas exibiu falta de permissão. A validação comercial da carga depende de amostras acessíveis à operação.</p>
           </section>
         </section>
+        </details>
+
 <div class="stage" id="etapa-1" data-stage-block="1">
 <header class="stage-head" aria-labelledby="etapa-1-title">
   <span class="stage-num" aria-hidden="true">1</span>
@@ -729,7 +780,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="BASE-06" data-stage="1">
   <details>
-    <summary><span class="task-code">BASE-06</span><span class="task-title">Preparar as interfaces iniciais</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">BASE-06</span><span class="task-heading"><span class="task-title">Preparar as interfaces iniciais</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie navegação web e mobile, tela de entrada e estrutura autenticada. Padronize carregamento, estado vazio, erro, navegação por teclado no web e leitura por tecnologias assistivas. Prepare a instalação interna em Android e iOS.</p>
       <dl class="task-meta">
@@ -737,6 +788,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A aplicação abre no web e em aparelhos Android e iOS. É possível percorrer a estrutura inicial e identificar os estados de carregamento, indisponibilidade e acesso restrito.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-BASE-06">Ver dados de BASE-06</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/configuracoes.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Central de Configurações em nova aba">
+              <img src="prints-teammove/configuracoes.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Central de Configurações">
+            </a>
+            <figcaption><strong>Central de Configurações</strong><p>Agrupamento e localização das áreas administrativas.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -857,7 +919,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="LOGIN-05" data-stage="1">
   <details>
-    <summary><span class="task-code">LOGIN-05</span><span class="task-title">Operar ativação, recuperação e revogação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">LOGIN-05</span><span class="task-heading"><span class="task-title">Operar ativação, recuperação e revogação</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente convite ou ativação e recuperação pelo provedor definido. Documente reativação, desligamento, encerramento de sessões e resposta a um dispositivo perdido. Registre os eventos administrativos sem guardar segredos nos logs.</p>
       <dl class="task-meta">
@@ -865,6 +927,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Uma conta de teste pode ser ativada, recuperar acesso e ter a sessão revogada. Após desligamento ou revogação, web e app deixam de acessar a API conforme a política aprovada.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-05">Ver dados de LOGIN-05</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/alterar-senha.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Alterar Senha em nova aba">
+              <img src="prints-teammove/alterar-senha.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Alterar Senha">
+            </a>
+            <figcaption><strong>Alterar Senha</strong><p>Campos e hierarquia visual do formulário de alteração de senha.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -941,7 +1014,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="USR-02" data-stage="1">
   <details>
-    <summary><span class="task-code">USR-02</span><span class="task-title">Criar a listagem e a ficha administrativa</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">USR-02</span><span class="task-heading"><span class="task-title">Criar a listagem e a ficha administrativa</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Entregue busca, filtros por situação, perfil e unidade, paginação e ficha administrativa. Exiba responsável, perfis, unidades e estado conforme o escopo do operador. Use dados fictícios com perfis e unidades distintos.</p>
       <dl class="task-meta">
@@ -949,12 +1022,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A listagem e a ficha exibem os campos essenciais. Usuário sem permissão deixa de consultar a tela e o registro pela API e por endereço direto após a integração com ACL.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-02">Ver dados de USR-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/usuarios.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Usuários em nova aba">
+              <img src="prints-teammove/usuarios.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Usuários">
+            </a>
+            <figcaption><strong>Usuários</strong><p>Busca, modos de visualização e campos da lista administrativa.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="USR-03" data-stage="1">
   <details>
-    <summary><span class="task-code">USR-03</span><span class="task-title">Implementar cadastro, edição e desativação</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">USR-03</span><span class="task-heading"><span class="task-title">Implementar cadastro, edição e desativação</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Permita cadastrar e alterar dados autorizados, ativar e desativar. Preserve vínculos históricos quando a pessoa sair da operação. Registre quem fez a mudança, quando e em qual registro.</p>
       <dl class="task-meta">
@@ -962,6 +1046,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A conta desativada permanece disponível nas consultas históricas autorizadas. A mudança administrativa gera auditoria e o login passa a recusar acesso conforme LOGIN-05.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USR-03">Ver dados de USR-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/atributos-usuarios.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Atributos de Usuários em nova aba">
+              <img src="prints-teammove/atributos-usuarios.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Atributos de Usuários">
+            </a>
+            <figcaption><strong>Atributos de Usuários</strong><p>Navegação e lista dos atributos do cadastro.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1046,7 +1141,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="PERF-02" data-stage="1">
   <details>
-    <summary><span class="task-code">PERF-02</span><span class="task-title">Criar a administração de perfis</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">PERF-02</span><span class="task-heading"><span class="task-title">Criar a administração de perfis</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente listagem pesquisável, detalhe, edição de metadados e associação à hierarquia. Registre alterações da hierarquia e mostre quantos usuários estão vinculados antes de uma mudança de estado.</p>
       <dl class="task-meta">
@@ -1054,6 +1149,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Um operador autorizado pode consultar e editar o perfil de teste. Tentativas de criar ciclos ou aplicar mudanças incompatíveis com os vínculos produzem um retorno claro.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-PERF-02">Ver dados de PERF-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/perfis-usuarios.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Perfil de Usuários em nova aba">
+              <img src="prints-teammove/perfis-usuarios.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Perfil de Usuários">
+            </a>
+            <figcaption><strong>Perfil de Usuários</strong><p>Área administrativa para localizar perfis e parâmetros de acesso.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1320,7 +1426,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="UNID-02" data-stage="1">
   <details>
-    <summary><span class="task-code">UNID-02</span><span class="task-title">Criar a listagem e a ficha de associados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">UNID-02</span><span class="task-heading"><span class="task-title">Criar a listagem e a ficha de associados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente busca, filtros por agrupador, UF e situação, criação e edição do cadastro de associados. Mostre identificadores, tipo de unidade e contatos conforme a permissão. Use a mesma ficha para receber os vínculos com histórico de visitas e posição financeira.</p>
       <dl class="task-meta">
@@ -1328,6 +1434,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>É possível cadastrar, editar e consultar um associado autorizado na mesma ficha. A lista reflete a situação do cadastro e mostra um aviso em caso de conflito de identificador.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-UNID-02">Ver dados de UNID-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/associados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Lista de Associados e ficha da unidade em nova aba">
+              <img src="prints-teammove/associados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Lista de Associados e ficha da unidade">
+            </a>
+            <figcaption><strong>Lista de Associados e ficha da unidade</strong><p>Busca, filtros e colunas para localizar um associado.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1418,7 +1535,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="CAD-01" data-stage="2">
   <details>
-    <summary><span class="task-code">CAD-01</span><span class="task-title">Migrar os catálogos e campos do associado</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAD-01</span><span class="task-heading"><span class="task-title">Migrar os catálogos e campos do associado</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue tipos de unidade, naturezas, agrupadores, tipos de agrupamento e classificações de contatos. Leve apenas os campos personalizados usados pelos fluxos da V1, com tipo, visibilidade e onde aparecem. Documente a regra de folga se ela afetar visitas.</p>
       <dl class="task-meta">
@@ -1426,6 +1543,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Cada campo levado à V1 tem uso confirmado por um fluxo. Campos ocultos e catálogos inativos referenciados permanecem consultáveis no histórico.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAD-01">Ver dados de CAD-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/configuracoes-associados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configurações de Associados em nova aba">
+              <img src="prints-teammove/configuracoes-associados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configurações de Associados">
+            </a>
+            <figcaption><strong>Configurações de Associados</strong><p>Abas, tipos e configurações do cadastro de associados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1559,7 +1687,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="VIS-01" data-stage="2">
   <details>
-    <summary><span class="task-code">VIS-01</span><span class="task-title">Fechar os tipos de atividade da V1</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VIS-01</span><span class="task-heading"><span class="task-title">Fechar os tipos de atividade da V1</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Selecione entre os 46 tipos aqueles usados no dia a dia da operação. Para cada tipo, registre campos obrigatórios, duração, vínculo com associado, checklist e permissões de Visualizar e Inserir. Concilie homônimos como Tarefa Simples e PLANO DE AÇÃO CRM pelo ID de catálogo.</p>
       <dl class="task-meta">
@@ -1567,6 +1695,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A operação aprova a lista de tipos da V1. Cada tipo tem chave própria, e os inativos referenciados pelo histórico continuam carregáveis.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-01">Ver dados de VIS-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/configuracoes-atividades.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configurações de Atividades em nova aba">
+              <img src="prints-teammove/configuracoes-atividades.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configurações de Atividades">
+            </a>
+            <figcaption><strong>Configurações de Atividades</strong><p>Organização dos tipos de atividade disponíveis para a agenda.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1585,7 +1724,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="VIS-03" data-stage="2">
   <details>
-    <summary><span class="task-code">VIS-03</span><span class="task-title">Implementar checklists com versão</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VIS-03</span><span class="task-heading"><span class="task-title">Implementar checklists com versão</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Migre templates, perguntas, alternativas, ordem e tipo de resposta dos checklists usados pelos tipos da V1. Grave em cada resposta a versão do questionário. Inclua aprovação de checklists e a faixa de pontuação quando o tipo exigir.</p>
       <dl class="task-meta">
@@ -1593,12 +1732,29 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Uma resposta antiga continua legível depois da edição do template. A aprovação respeita a permissão do perfil e fica registrada com autor e data.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-03">Ver dados de VIS-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/checklists.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Checklists operacionais em nova aba">
+              <img src="prints-teammove/checklists.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Checklists operacionais">
+            </a>
+            <figcaption><strong>Checklists operacionais</strong><p>Área de busca, filtros, exportação e listagem dos checklists.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="prints-teammove/configuracoes-checklists.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configurações de Checklists em nova aba">
+              <img src="prints-teammove/configuracoes-checklists.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configurações de Checklists">
+            </a>
+            <figcaption><strong>Configurações de Checklists</strong><p>Administração dos checklists, com navegação e ações de exportação.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="VIS-04" data-stage="2">
   <details>
-    <summary><span class="task-code">VIS-04</span><span class="task-title">Entregar a agenda no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VIS-04</span><span class="task-heading"><span class="task-title">Entregar a agenda no web</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Mostre atividades atrasadas, de hoje, de amanhã, agendadas, concluídas e canceladas. Filtre por responsável, unidade, período, tipo e situação. Permita agendar, reagendar, cancelar e reabrir, com seleção em lote quando a operação confirmar o uso.</p>
       <dl class="task-meta">
@@ -1606,6 +1762,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A agenda de um gestor mostra a equipe conforme a hierarquia. Os totais por situação conferem com a consulta da API para o mesmo filtro.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-04">Ver dados de VIS-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/agenda.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Agenda em nova aba">
+              <img src="prints-teammove/agenda.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Agenda">
+            </a>
+            <figcaption><strong>Agenda</strong><p>Categorias de prazo, busca e organização das atividades por dia.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1732,7 +1899,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="FIN-04" data-stage="2">
   <details>
-    <summary><span class="task-code">FIN-04</span><span class="task-title">Entregar a posição financeira no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">FIN-04</span><span class="task-heading"><span class="task-title">Entregar a posição financeira no web</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Liste associados com identificador, nome, CNPJ, agrupador, vencido e a vencer. Mostre indicadores de adimplência, busca, filtros por agrupador, UF e tipo de associado e o recorte entre todos em aberto e inadimplentes. Exiba a data de atualização.</p>
       <dl class="task-meta">
@@ -1740,6 +1907,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Os totais da tela conferem com a soma dos títulos para o mesmo filtro. Um perfil sem Visualizar Posição Financeira não recebe os dados.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-FIN-04">Ver dados de FIN-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/posicao-financeira.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Posição Financeira e títulos em nova aba">
+              <img src="prints-teammove/posicao-financeira.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Posição Financeira e títulos">
+            </a>
+            <figcaption><strong>Posição Financeira e títulos</strong><p>Filtros e disposição dos valores vencidos e a vencer por unidade.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1941,7 +2119,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="DASH-01" data-stage="2">
   <details>
-    <summary><span class="task-code">DASH-01</span><span class="task-title">Fechar o catálogo de cards</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">DASH-01</span><span class="task-heading"><span class="task-title">Fechar o catálogo de cards</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Liste os cards usados pela operação por perfil, partindo das opções de HOME em Perfil de Usuários, como Agenda, Resultados, Pedido, Transações, Resumo de atividades, Funil - Vendas e Incentivo mensal de adimplência. Atribua um dono de negócio a cada card.</p>
       <dl class="task-meta">
@@ -1949,6 +2127,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A operação aprova a lista de cards da V1 e indica quais perfis veem cada um. Os demais ficam registrados como fora da V1.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-01">Ver dados de DASH-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/indicadores.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Indicadores Personalizados em nova aba">
+              <img src="prints-teammove/indicadores.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Indicadores Personalizados">
+            </a>
+            <figcaption><strong>Indicadores Personalizados</strong><p>Área de seleção de período e importação de repasse.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -1980,7 +2169,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="DASH-04" data-stage="2">
   <details>
-    <summary><span class="task-code">DASH-04</span><span class="task-title">Entregar a dashboard no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">DASH-04</span><span class="task-heading"><span class="task-title">Entregar a dashboard no web</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Mostre os cards por perfil, com filtros, data de atualização e detalhamento até a lista de origem. Leve um resumo ao app somente se o papel de campo precisar dele.</p>
       <dl class="task-meta">
@@ -1988,6 +2177,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O detalhamento de cada card leva a uma lista cuja contagem ou soma confere com o número do card.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-DASH-04">Ver dados de DASH-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/home.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Home em nova aba">
+              <img src="prints-teammove/home.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Home">
+            </a>
+            <figcaption><strong>Home</strong><p>A Home abriu com o aviso de novidades. As fórmulas e os cards operacionais seguem para validação.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2237,7 +2437,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="CHA-01" data-stage="3">
   <details>
-    <summary><span class="task-code">CHA-01</span><span class="task-title">Implementar as configurações de Chamados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CHA-01</span><span class="task-heading"><span class="task-title">Implementar as configurações de Chamados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie os cadastros de departamentos e categorias, parâmetros gerais e de bloqueio, classificações, tipos de valor, produtos e workspaces. Inclua horários, dias de fechamento e feriados usados no prazo.</p>
       <dl class="task-meta">
@@ -2245,6 +2445,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Os catálogos guardam ordem, status e referência de origem. Regras de bloqueio e horários se reproduzem em casos de teste.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-01">Ver dados de CHA-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/configuracoes-chamados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configurações de Chamados em nova aba">
+              <img src="prints-teammove/configuracoes-chamados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configurações de Chamados">
+            </a>
+            <figcaption><strong>Configurações de Chamados</strong><p>Abas e controles das categorias de Chamados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2276,7 +2487,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="CHA-04" data-stage="3">
   <details>
-    <summary><span class="task-code">CHA-04</span><span class="task-title">Entregar lista, ficha e ações de tickets</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CHA-04</span><span class="task-heading"><span class="task-title">Entregar lista, ficha e ações de tickets</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente abertura, Meus Tickets, pendentes e filtros por data, criador, associado, categoria, responsável, perfil, status, avaliação, classificação e UF. Mostre os chamados na ficha do associado e implemente o envio de e-mail do chamado se confirmado.</p>
       <dl class="task-meta">
@@ -2284,12 +2495,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Um associado vê apenas os próprios chamados. A ficha do associado e a lista mostram os mesmos tickets da unidade.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-04">Ver dados de CHA-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/tickets.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Tickets em nova aba">
+              <img src="prints-teammove/tickets.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Tickets">
+            </a>
+            <figcaption><strong>Tickets</strong><p>Busca, filtros da fila e colunas da listagem.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CHA-05" data-stage="3">
   <details>
-    <summary><span class="task-code">CHA-05</span><span class="task-title">Montar o workspace de TI</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CHA-05</span><span class="task-heading"><span class="task-title">Montar o workspace de TI</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente a visão de solicitação e a bancada de atendimento com Kanban. Migre colunas, ordem, critérios de entrada e permissões por equipe. Confirme com o dono do processo se existe troca automatizada com o SIP.</p>
       <dl class="task-meta">
@@ -2297,12 +2519,29 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Mover um cartão altera classificação, status e histórico como documentado. A mesma demanda aparece de forma coerente nas duas visões.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-05">Ver dados de CHA-05</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/ti-solicitacao.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de TI — Solicitação em nova aba">
+              <img src="prints-teammove/ti-solicitacao.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: TI — Solicitação">
+            </a>
+            <figcaption><strong>TI — Solicitação</strong><p>Visão de solicitação do workspace, com ações e listagem.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="prints-teammove/ti-atendimento.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de TI — Atendimento em nova aba">
+              <img src="prints-teammove/ti-atendimento.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: TI — Atendimento">
+            </a>
+            <figcaption><strong>TI — Atendimento</strong><p>Cabeçalho de atendimento, indicadores e disposição da lista de trabalho.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CHA-06" data-stage="3">
   <details>
-    <summary><span class="task-code">CHA-06</span><span class="task-title">Entregar a dashboard de Chamados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CHA-06</span><span class="task-heading"><span class="task-title">Entregar a dashboard de Chamados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente evolução, entregas no prazo, satisfação, classificações e rankings, com filtros e exportação. Fixe a regra de cada agregação e o denominador.</p>
       <dl class="task-meta">
@@ -2310,6 +2549,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Casos de teste com tickets antecipados, no prazo, atrasados, em aberto e avaliados produzem os totais esperados.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CHA-06">Ver dados de CHA-06</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/dashboard-chamados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Dashboard de Chamados em nova aba">
+              <img src="prints-teammove/dashboard-chamados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Dashboard de Chamados">
+            </a>
+            <figcaption><strong>Dashboard de Chamados</strong><p>Controles de período e blocos de indicadores de Chamados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2374,7 +2624,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="CAR-01" data-stage="3">
   <details>
-    <summary><span class="task-code">CAR-01</span><span class="task-title">Implementar o Cluster de Associados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAR-01</span><span class="task-heading"><span class="task-title">Implementar o Cluster de Associados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente clusters, vigências, membros e frequência. Defina as faixas de Ok, Alerta, Crítico e Sem Histórico e qual atividade conta como válida. Trate mudança de cluster, visita cancelada, unidade nova e mais de uma visita no intervalo.</p>
       <dl class="task-meta">
@@ -2382,12 +2632,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A situação de cada unidade de teste segue as faixas aprovadas. Unidades sem cluster aparecem destacadas.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-01">Ver dados de CAR-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/cluster-associados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Cluster de Associados em nova aba">
+              <img src="prints-teammove/cluster-associados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Cluster de Associados">
+            </a>
+            <figcaption><strong>Cluster de Associados</strong><p>Busca, visão de carteira e cartões por cluster.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CAR-02" data-stage="3">
   <details>
-    <summary><span class="task-code">CAR-02</span><span class="task-title">Cadastrar jornadas de trabalho</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAR-02</span><span class="task-heading"><span class="task-title">Cadastrar jornadas de trabalho</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Cadastre horários por dia, fuso, intervalos e exceções, com vínculo ao perfil. Defina o tratamento de feriados e dias sem escala.</p>
       <dl class="task-meta">
@@ -2395,12 +2656,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Uma jornada parcial e um dia sem escala têm comportamento definido e aprovado.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-02">Ver dados de CAR-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/jornada.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Jornada em nova aba">
+              <img src="prints-teammove/jornada.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Jornada">
+            </a>
+            <figcaption><strong>Jornada</strong><p>Organização das regras e horários da jornada.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CAR-03" data-stage="3">
   <details>
-    <summary><span class="task-code">CAR-03</span><span class="task-title">Entregar a Gestão da Agenda</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAR-03</span><span class="task-heading"><span class="task-title">Entregar a Gestão da Agenda</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Calcule o aproveitamento mensal com realizado, planejado e tempo sem registro. Defina unidade de tempo, efeitos de cancelamento e retroatividade.</p>
       <dl class="task-meta">
@@ -2408,12 +2680,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O percentual de três usuários de teste confere com o cálculo feito à mão.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-03">Ver dados de CAR-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/gestao-agenda.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Gestão da Agenda em nova aba">
+              <img src="prints-teammove/gestao-agenda.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Gestão da Agenda">
+            </a>
+            <figcaption><strong>Gestão da Agenda</strong><p>Aproveitamento mensal e controles de consulta.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CAR-04" data-stage="3">
   <details>
-    <summary><span class="task-code">CAR-04</span><span class="task-title">Registrar check-in e acompanhar a equipe</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAR-04</span><span class="task-heading"><span class="task-title">Registrar check-in e acompanhar a equipe</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Defina quais eventos registram localização, com consentimento, retenção e quem consulta por equipe ou unidade. Implemente a visão por período com check-ins e pessoas sem registro.</p>
       <dl class="task-meta">
@@ -2421,12 +2704,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Um gestor vê apenas a própria equipe. A retenção e o consentimento estão aprovados antes da coleta.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-04">Ver dados de CAR-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/gestao-equipes.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Gestão de equipes em nova aba">
+              <img src="prints-teammove/gestao-equipes.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Gestão de equipes">
+            </a>
+            <figcaption><strong>Gestão de equipes</strong><p>Busca, filtros e estados para acompanhar a equipe.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CAR-05" data-stage="3">
   <details>
-    <summary><span class="task-code">CAR-05</span><span class="task-title">Implementar Campanhas de Atividade</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAR-05</span><span class="task-heading"><span class="task-title">Implementar Campanhas de Atividade</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Separe campanha, períodos publicados e ocorrências. Implemente cadastro, inativação, audiência e a visualização com progresso por unidade.</p>
       <dl class="task-meta">
@@ -2434,12 +2728,29 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Uma campanha com mais de um período mostra o progresso correto em cada um. Inativar a campanha não apaga atividades existentes.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-05">Ver dados de CAR-05</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/campanhas-atividade.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Campanhas de Atividade — Visualização em nova aba">
+              <img src="prints-teammove/campanhas-atividade.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Campanhas de Atividade — Visualização">
+            </a>
+            <figcaption><strong>Campanhas de Atividade — Visualização</strong><p>Busca e organização das campanhas de atividade.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="prints-teammove/cadastro-campanhas-atividade.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Campanhas de Atividade — Cadastro em nova aba">
+              <img src="prints-teammove/cadastro-campanhas-atividade.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Campanhas de Atividade — Cadastro">
+            </a>
+            <figcaption><strong>Campanhas de Atividade — Cadastro</strong><p>Listagem administrativa e acesso ao cadastro por campanha.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CAR-06" data-stage="3">
   <details>
-    <summary><span class="task-code">CAR-06</span><span class="task-title">Sincronizar com Outlook e Google Agenda</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CAR-06</span><span class="task-heading"><span class="task-title">Sincronizar com Outlook e Google Agenda</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Envie atividades ao calendário do usuário, na direção SpaceMaster para calendário. Cubra consentimento, reautorização, mudança de horário, cancelamento, fuso e reenvio sem duplicidade.</p>
       <dl class="task-meta">
@@ -2447,6 +2758,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Criar, reagendar e cancelar uma visita reflete no calendário de teste uma única vez.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-06">Ver dados de CAR-06</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/integracoes.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Integrações em nova aba">
+              <img src="prints-teammove/integracoes.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Integrações">
+            </a>
+            <figcaption><strong>Integrações</strong><p>Cartões e ações disponíveis para as integrações de calendário.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2511,7 +2833,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="VEN-01" data-stage="3">
   <details>
-    <summary><span class="task-code">VEN-01</span><span class="task-title">Implementar tipos e agrupadores</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VEN-01</span><span class="task-heading"><span class="task-title">Implementar tipos e agrupadores</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie os tipos de campanha e os agrupadores de perfis. Defina o comportamento de agrupadores sobrepostos.</p>
       <dl class="task-meta">
@@ -2519,6 +2841,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A regra de sobreposição está aprovada e coberta por casos de teste.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-01">Ver dados de VEN-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/configuracoes-campanhas.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configuração de Campanhas de Vendas em nova aba">
+              <img src="prints-teammove/configuracoes-campanhas.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configuração de Campanhas de Vendas">
+            </a>
+            <figcaption><strong>Configuração de Campanhas de Vendas</strong><p>Tipos e agrupadores usados nas campanhas.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2537,7 +2870,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="VEN-03" data-stage="3">
   <details>
-    <summary><span class="task-code">VEN-03</span><span class="task-title">Entregar o cadastro de campanhas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VEN-03</span><span class="task-heading"><span class="task-title">Entregar o cadastro de campanhas</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente criação, vigência, público, metas, estados, inativação e reativação, com histórico por vigência.</p>
       <dl class="task-meta">
@@ -2545,12 +2878,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Encerrar e reativar uma campanha preserva o histórico e não altera resultados fechados.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-03">Ver dados de VEN-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/cadastro-campanhas-vendas.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Campanhas de Vendas — Cadastro em nova aba">
+              <img src="prints-teammove/cadastro-campanhas-vendas.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Campanhas de Vendas — Cadastro">
+            </a>
+            <figcaption><strong>Campanhas de Vendas — Cadastro</strong><p>Lista administrativa e ações para editar campanhas.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="VEN-04" data-stage="3">
   <details>
-    <summary><span class="task-code">VEN-04</span><span class="task-title">Entregar os resultados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VEN-04</span><span class="task-heading"><span class="task-title">Entregar os resultados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Mostre campanhas vigentes e encerradas, com importação de resultados e valores conforme a permissão Visualizar valores.</p>
       <dl class="task-meta">
@@ -2558,6 +2902,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O resultado de uma campanha de teste confere com o cálculo feito à mão.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VEN-04">Ver dados de VEN-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/campanhas-vendas.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Campanhas — Visualização em nova aba">
+              <img src="prints-teammove/campanhas-vendas.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Campanhas — Visualização">
+            </a>
+            <figcaption><strong>Campanhas — Visualização</strong><p>Seleção de resultados, busca e filtros de campanhas.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2609,7 +2964,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="CONT-01" data-stage="3">
   <details>
-    <summary><span class="task-code">CONT-01</span><span class="task-title">Implementar a biblioteca de conteúdos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONT-01</span><span class="task-heading"><span class="task-title">Implementar a biblioteca de conteúdos</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie a árvore de pastas com ACL por pasta, tipos, anexos, links externos e favoritos. Defina como os links antigos serão preservados ou redirecionados na migração.</p>
       <dl class="task-meta">
@@ -2617,12 +2972,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Permissões herdadas seguem a regra aprovada em casos de teste. Abrir um conteúdo registra leitura apenas conforme a regra definida.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-01">Ver dados de CONT-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/conteudos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Conteúdos — Visualização em nova aba">
+              <img src="prints-teammove/conteudos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Conteúdos — Visualização">
+            </a>
+            <figcaption><strong>Conteúdos — Visualização</strong><p>Navegação da biblioteca e grade de conteúdos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CONT-02" data-stage="3">
   <details>
-    <summary><span class="task-code">CONT-02</span><span class="task-title">Importar listas de produtos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONT-02</span><span class="task-heading"><span class="task-title">Importar listas de produtos</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente a importação com colunas PRODUTO, PREÇO e ORDEM, uma lista por aba com o sufixo configurado. Defina sobrescrita, formatos monetários e duplicidade.</p>
       <dl class="task-meta">
@@ -2630,12 +2996,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Uma planilha de teste gera as listas esperadas, e reimportá-la segue a regra aprovada.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-02">Ver dados de CONT-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/configuracoes-conteudos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configuração de Conteúdos — Importação de produtos em nova aba">
+              <img src="prints-teammove/configuracoes-conteudos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configuração de Conteúdos — Importação de produtos">
+            </a>
+            <figcaption><strong>Configuração de Conteúdos — Importação de produtos</strong><p>Área de configuração e importação de produtos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CONT-03" data-stage="3">
   <details>
-    <summary><span class="task-code">CONT-03</span><span class="task-title">Implementar listas de transmissão</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONT-03</span><span class="task-heading"><span class="task-title">Implementar listas de transmissão</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Mapeie composição, critérios por perfil, usuário e unidade e regra de atualização. Defina se o envio usa uma cópia dos destinatários na data.</p>
       <dl class="task-meta">
@@ -2643,12 +3020,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A lista de teste resolve os destinatários esperados antes e depois de uma mudança de vínculo.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-03">Ver dados de CONT-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/listas-transmissao.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Listas de transmissão em nova aba">
+              <img src="prints-teammove/listas-transmissao.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Listas de transmissão">
+            </a>
+            <figcaption><strong>Listas de transmissão</strong><p>Pesquisa, listagem e entrada para gestão de destinatários.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CONT-04" data-stage="3">
   <details>
-    <summary><span class="task-code">CONT-04</span><span class="task-title">Implementar comunicados e grupos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONT-04</span><span class="task-heading"><span class="task-title">Implementar comunicados e grupos</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie grupos com código, audiência e estado e o feed com assunto, corpo, data, grupo, anexos e autoria.</p>
       <dl class="task-meta">
@@ -2656,12 +3044,29 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O feed respeita grupos e audiência, inclusive de grupos inativos, e uma publicação dispara apenas os avisos previstos na matriz.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-04">Ver dados de CONT-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/comunicados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Comunicados em nova aba">
+              <img src="prints-teammove/comunicados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Comunicados">
+            </a>
+            <figcaption><strong>Comunicados</strong><p>Filtros e disposição do feed de comunicados.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="prints-teammove/configuracoes-comunicados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configuração de Comunicados — Grupos em nova aba">
+              <img src="prints-teammove/configuracoes-comunicados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configuração de Comunicados — Grupos">
+            </a>
+            <figcaption><strong>Configuração de Comunicados — Grupos</strong><p>Organização dos grupos de comunicados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="CONT-05" data-stage="3">
   <details>
-    <summary><span class="task-code">CONT-05</span><span class="task-title">Entregar a dashboard de audiência</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONT-05</span><span class="task-heading"><span class="task-title">Entregar a dashboard de audiência</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Defina deduplicação por pessoa, sessão e conteúdo, retenção e a diferença entre acesso e leitura. Implemente Top 10 Categorias, ranking e linha do tempo.</p>
       <dl class="task-meta">
@@ -2669,6 +3074,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A contagem de uma amostra de eventos confere com a regra aprovada.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONT-05">Ver dados de CONT-05</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/audiencia.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Dashboard de Audiência em nova aba">
+              <img src="prints-teammove/audiencia.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Dashboard de Audiência">
+            </a>
+            <figcaption><strong>Dashboard de Audiência</strong><p>Organização de audiência e controles dos indicadores.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2702,7 +3118,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="EAD-01" data-stage="3">
   <details>
-    <summary><span class="task-code">EAD-01</span><span class="task-title">Implementar cursos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">EAD-01</span><span class="task-heading"><span class="task-title">Implementar cursos</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie cursos com módulos, aulas, capa, avaliações e quem pode ver. Confirme a origem dos vídeos e os formatos de avaliação.</p>
       <dl class="task-meta">
@@ -2710,12 +3126,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Um curso de teste mostra a estrutura e a audiência configuradas.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-EAD-01">Ver dados de EAD-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/cursos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Cursos — Administração em nova aba">
+              <img src="prints-teammove/cursos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Cursos — Administração">
+            </a>
+            <figcaption><strong>Cursos — Administração</strong><p>Área de administração e entrada para criar cursos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="EAD-02" data-stage="3">
   <details>
-    <summary><span class="task-code">EAD-02</span><span class="task-title">Implementar as trilhas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">EAD-02</span><span class="task-heading"><span class="task-title">Implementar as trilhas</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Crie trilhas com ordem dos itens, precedência e público.</p>
       <dl class="task-meta">
@@ -2723,12 +3150,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A ordem e a precedência de uma trilha de teste funcionam como configuradas.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-EAD-02">Ver dados de EAD-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/trilhas.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Trilhas — Administração em nova aba">
+              <img src="prints-teammove/trilhas.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Trilhas — Administração">
+            </a>
+            <figcaption><strong>Trilhas — Administração</strong><p>Lista de trilhas e acesso ao cadastro.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="EAD-03" data-stage="3">
   <details>
-    <summary><span class="task-code">EAD-03</span><span class="task-title">Entregar o catálogo do aluno</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">EAD-03</span><span class="task-heading"><span class="task-title">Entregar o catálogo do aluno</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente catálogo, matrícula, retomada, conclusão e certificados, conforme confirmado. Defina o efeito de editar um curso com alunos em andamento.</p>
       <dl class="task-meta">
@@ -2736,6 +3174,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Um usuário com acesso conclui um curso de teste, e outro sem acesso não o encontra.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-EAD-03">Ver dados de EAD-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/ead.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de EAD — Catálogo do aluno em nova aba">
+              <img src="prints-teammove/ead.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: EAD — Catálogo do aluno">
+            </a>
+            <figcaption><strong>EAD — Catálogo do aluno</strong><p>Catálogo do aluno, busca e apresentação do curso.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2788,7 +3237,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="USO-02" data-stage="3">
   <details>
-    <summary><span class="task-code">USO-02</span><span class="task-title">Entregar o histórico de acessos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">USO-02</span><span class="task-heading"><span class="task-title">Entregar o histórico de acessos</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Mostre resumo, mapa diário e visões Todos, Web e App para a equipe acompanhada, com seleção de período.</p>
       <dl class="task-meta">
@@ -2796,12 +3245,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O mapa e a lista conferem entre si no mesmo período e escopo.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-02">Ver dados de USO-02</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/historico-acessos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Histórico de acessos em nova aba">
+              <img src="prints-teammove/historico-acessos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Histórico de acessos">
+            </a>
+            <figcaption><strong>Histórico de acessos</strong><p>Resumo e visualização temporal dos acessos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="USO-03" data-stage="3">
   <details>
-    <summary><span class="task-code">USO-03</span><span class="task-title">Entregar o report semanal</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">USO-03</span><span class="task-heading"><span class="task-title">Entregar o report semanal</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Calcule usuários ativos, taxa de uso e percentuais diários, com perfis excluídos configuráveis. Defina dias considerados, semana de referência e denominador.</p>
       <dl class="task-meta">
@@ -2809,12 +3269,29 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Semanas com feriado, usuário desativado e sem eventos produzem o resultado aprovado.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-03">Ver dados de USO-03</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/report-semanal.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Report Semanal em nova aba">
+              <img src="prints-teammove/report-semanal.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Report Semanal">
+            </a>
+            <figcaption><strong>Report Semanal</strong><p>Seleção de período, destaques e cartões do relatório.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="prints-teammove/configuracoes-report.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configuração do Report Semanal em nova aba">
+              <img src="prints-teammove/configuracoes-report.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configuração do Report Semanal">
+            </a>
+            <figcaption><strong>Configuração do Report Semanal</strong><p>Controles administrativos do relatório semanal.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="USO-04" data-stage="3">
   <details>
-    <summary><span class="task-code">USO-04</span><span class="task-title">Mostrar dispositivos conectados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">USO-04</span><span class="task-heading"><span class="task-title">Mostrar dispositivos conectados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Liste sessões ativas e último uso, com encerramento de uma sessão ou de todas as outras.</p>
       <dl class="task-meta">
@@ -2822,6 +3299,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Encerrar uma sessão no web interrompe o acesso daquele aparelho na requisição seguinte.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-USO-04">Ver dados de USO-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/dispositivos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Dispositivos conectados em nova aba">
+              <img src="prints-teammove/dispositivos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Dispositivos conectados">
+            </a>
+            <figcaption><strong>Dispositivos conectados</strong><p>Abas e organização dos cartões de dispositivos e acessos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2869,7 +3357,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="CONTA-01" data-stage="3">
   <details>
-    <summary><span class="task-code">CONTA-01</span><span class="task-title">Entregar perfil e preferências</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONTA-01</span><span class="task-heading"><span class="task-title">Entregar perfil e preferências</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Implemente identificação, contatos, aniversário, assinatura de e-mail, Não perturbe e preferências por módulo.</p>
       <dl class="task-meta">
@@ -2877,6 +3365,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>As preferências de um usuário de teste valem no web e no app.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONTA-01">Ver dados de CONTA-01</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/perfil-preferencias.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Perfil e preferências em nova aba">
+              <img src="prints-teammove/perfil-preferencias.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Perfil e preferências">
+            </a>
+            <figcaption><strong>Perfil e preferências</strong><p>Campos, preferências e ações disponíveis em Minha conta.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -2908,7 +3407,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="CONTA-04" data-stage="3">
   <details>
-    <summary><span class="task-code">CONTA-04</span><span class="task-title">Decidir Novidades e Agentes de IA</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">CONTA-04</span><span class="task-heading"><span class="task-title">Decidir Novidades e Agentes de IA</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Verifique se há conteúdo interno em Novidades que precise ser preservado. Levante o que a seção Agentes de IA faz hoje e quem usa.</p>
       <dl class="task-meta">
@@ -2916,6 +3415,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Há uma decisão registrada para cada item: migrar, substituir ou descontinuar.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CONTA-04">Ver dados de CONTA-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/novidades.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Novidades em nova aba">
+              <img src="prints-teammove/novidades.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Novidades">
+            </a>
+            <figcaption><strong>Novidades</strong><p>Organização dos cartões de novidades.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -3034,7 +3544,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="MIG-04" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-04</span><span class="task-title">Perfis e permissões</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-04</span><span class="task-heading"><span class="task-title">Perfis e permissões</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Confira os 63 perfis, as marcações da aba Permissões e as atividades permitidas com o estado do TeamMove na data da extração. Aplique as mudanças feitas no legado desde a Etapa 1.</p>
       <dl class="task-meta">
@@ -3042,12 +3552,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Perfis, marcações e atividades permitidas conferem com o TeamMove na data da extração.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-04">Ver dados de MIG-04</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/perfis-usuarios.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Perfil de Usuários em nova aba">
+              <img src="prints-teammove/perfis-usuarios.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Perfil de Usuários">
+            </a>
+            <figcaption><strong>Perfil de Usuários</strong><p>Conferir perfis de origem e testar o acesso com a configuração migrada.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-05" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-05</span><span class="task-title">Usuários</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-05</span><span class="task-heading"><span class="task-title">Usuários</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Mapeie os campos da extração para o cadastro novo. Preserve inativos referenciados e IDs de origem e vincule perfis e responsáveis. Classifique conflitos e linhas rejeitadas e prepare o convite dos usuários para a virada.</p>
       <dl class="task-meta">
@@ -3055,12 +3576,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Contagens e vínculos conferem com a origem. Reexecutar a carga preserva contas e vínculos, e nenhum usuário recebe convite antes da virada.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-05">Ver dados de MIG-05</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/usuarios.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Usuários em nova aba">
+              <img src="prints-teammove/usuarios.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Usuários">
+            </a>
+            <figcaption><strong>Usuários</strong><p>Comparar os campos do cadastro e os vínculos usados na listagem.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-06" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-06</span><span class="task-title">Associados e contatos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-06</span><span class="task-heading"><span class="task-title">Associados e contatos</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue a base completa de associados com ID da unidade, origem, catálogos, campos personalizados, contatos e inativos. Aplique as regras de duplicidade definidas na Etapa 2 e vincule usuários às unidades.</p>
       <dl class="task-meta">
@@ -3068,6 +3600,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Contagens e vínculos reconciliam com a origem. A Lista de Associados e a Posição Financeira resolvem o mesmo registro nos casos conferidos.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-06">Ver dados de MIG-06</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/associados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Lista de Associados e ficha da unidade em nova aba">
+              <img src="prints-teammove/associados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Lista de Associados e ficha da unidade">
+            </a>
+            <figcaption><strong>Lista de Associados e ficha da unidade</strong><p>Usar a lista e a busca para reconciliar identificadores de associados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -3116,7 +3659,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="MIG-08" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-08</span><span class="task-title">Agenda e visitas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-08</span><span class="task-heading"><span class="task-title">Agenda e visitas</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue atividades, estados, cancelamentos e reaberturas dentro da janela histórica, preservando tipos e usuários inativos.</p>
       <dl class="task-meta">
@@ -3124,12 +3667,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Contagens por unidade, tipo, período e estado reconciliam com a origem. A agenda de três usuários confere com o TeamMove.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-08">Ver dados de MIG-08</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/agenda.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Agenda em nova aba">
+              <img src="prints-teammove/agenda.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Agenda">
+            </a>
+            <figcaption><strong>Agenda</strong><p>Comparar categorias de prazo e a organização das visitas.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-09" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-09</span><span class="task-title">Checklists e respostas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-09</span><span class="task-heading"><span class="task-title">Checklists e respostas</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue templates com suas versões, respostas e aprovações, mantendo em cada resposta a versão do questionário usada.</p>
       <dl class="task-meta">
@@ -3137,12 +3691,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A exportação de respostas do TeamMove e a da SpaceMaster coincidem para a mesma amostra.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-09">Ver dados de MIG-09</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/checklists.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Checklists operacionais em nova aba">
+              <img src="prints-teammove/checklists.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Checklists operacionais">
+            </a>
+            <figcaption><strong>Checklists operacionais</strong><p>Conferir os filtros e a exportação usados para validar checklists.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-10" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-10</span><span class="task-title">Posição financeira e títulos</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-10</span><span class="task-heading"><span class="task-title">Posição financeira e títulos</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Faça a carga inicial pela importação da Etapa 2 e concilie quantidade e valores por unidade e situação na mesma data de referência.</p>
       <dl class="task-meta">
@@ -3150,6 +3715,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O financeiro assina a conciliação. Cada divergência tem causa e decisão registradas.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-10">Ver dados de MIG-10</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/posicao-financeira.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Posição Financeira e títulos em nova aba">
+              <img src="prints-teammove/posicao-financeira.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Posição Financeira e títulos">
+            </a>
+            <figcaption><strong>Posição Financeira e títulos</strong><p>Usar a posição de origem para comparar períodos, títulos e totais.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -3181,7 +3757,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="MIG-13" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-13</span><span class="task-title">Dashboard inicial</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-13</span><span class="task-heading"><span class="task-title">Dashboard inicial</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Compare cada card com o TeamMove ou com a referência oficial em três recortes: um período, uma unidade e um recorte filtrado. Separe divergência de dado de divergência de regra.</p>
       <dl class="task-meta">
@@ -3189,6 +3765,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Os três recortes conferem para cada card, ou a divergência tem causa e decisão do dono registradas.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-13">Ver dados de MIG-13</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/home.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Home em nova aba">
+              <img src="prints-teammove/home.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Home">
+            </a>
+            <figcaption><strong>Home</strong><p>Verificar a Home com um perfil que exiba os cartões operacionais.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -3222,7 +3809,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <div class="task-list">
 <article class="task" id="MIG-14" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-14</span><span class="task-title">Chamados e TI</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-14</span><span class="task-heading"><span class="task-title">Chamados e TI</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue as configurações antes dos tickets. Depois carregue tickets, mensagens, anexos conforme a retenção, avaliações, prazos e a posição no Kanban.</p>
       <dl class="task-meta">
@@ -3230,12 +3817,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Contagens por status, categoria e unidade reconciliam, e a dashboard de Chamados confere com o TeamMove nos mesmos filtros.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-14">Ver dados de MIG-14</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/tickets.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Tickets em nova aba">
+              <img src="prints-teammove/tickets.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Tickets">
+            </a>
+            <figcaption><strong>Tickets</strong><p>Conferir visibilidade, categorias e estados dos chamados migrados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-15" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-15</span><span class="task-title">Carteira e campo</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-15</span><span class="task-heading"><span class="task-title">Carteira e campo</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue clusters e vigências, jornadas e campanhas de atividade com seus períodos.</p>
       <dl class="task-meta">
@@ -3243,12 +3841,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>A situação das unidades no cluster e o aproveitamento de três usuários conferem com o TeamMove no mesmo mês.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-15">Ver dados de MIG-15</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/cluster-associados.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Cluster de Associados em nova aba">
+              <img src="prints-teammove/cluster-associados.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Cluster de Associados">
+            </a>
+            <figcaption><strong>Cluster de Associados</strong><p>Comparar unidade, carteira e agrupamentos depois da carga.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-16" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-16</span><span class="task-title">Campanhas de vendas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-16</span><span class="task-heading"><span class="task-title">Campanhas de vendas</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue tipos, agrupadores, campanhas, metas e resultados históricos.</p>
       <dl class="task-meta">
@@ -3256,12 +3865,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O resultado de uma campanha encerrada confere com o TeamMove no mesmo período.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-16">Ver dados de MIG-16</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/campanhas-vendas.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Campanhas — Visualização em nova aba">
+              <img src="prints-teammove/campanhas-vendas.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Campanhas — Visualização">
+            </a>
+            <figcaption><strong>Campanhas — Visualização</strong><p>Conferir campanhas, períodos e resultados.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-17" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-17</span><span class="task-title">Conteúdos e comunicados</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-17</span><span class="task-heading"><span class="task-title">Conteúdos e comunicados</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue pastas antes dos arquivos, preserve ou redirecione links antigos e carregue listas de produtos, listas de transmissão, grupos, comunicados e os eventos de audiência que permanecem.</p>
       <dl class="task-meta">
@@ -3269,12 +3889,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>Permissões por pasta e o feed conferem com o TeamMove, e a carga não gera avisos nem eventos de leitura.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-17">Ver dados de MIG-17</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/conteudos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Conteúdos — Visualização em nova aba">
+              <img src="prints-teammove/conteudos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Conteúdos — Visualização">
+            </a>
+            <figcaption><strong>Conteúdos — Visualização</strong><p>Conferir hierarquia e visibilidade dos conteúdos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-18" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-18</span><span class="task-title">EAD</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-18</span><span class="task-heading"><span class="task-title">EAD</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue cursos, trilhas, matrículas, progresso e conclusões sem gerar eventos novos.</p>
       <dl class="task-meta">
@@ -3282,12 +3913,23 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O progresso de uma amostra de alunos confere com o TeamMove.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-18">Ver dados de MIG-18</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/ead.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de EAD — Catálogo do aluno em nova aba">
+              <img src="prints-teammove/ead.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: EAD — Catálogo do aluno">
+            </a>
+            <figcaption><strong>EAD — Catálogo do aluno</strong><p>Comparar o catálogo e o estado das trilhas e cursos.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
 <article class="task" id="MIG-19" data-stage="4">
   <details>
-    <summary><span class="task-code">MIG-19</span><span class="task-title">Acessos, uso e conta</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">MIG-19</span><span class="task-heading"><span class="task-title">Acessos, uso e conta</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Carregue o histórico de acessos conforme a retenção decidida, os perfis excluídos do report semanal e as preferências dos usuários.</p>
       <dl class="task-meta">
@@ -3295,6 +3937,17 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Critério de aceite</dt><dd>O report de uma semana migrada confere com o TeamMove, e as preferências de uma amostra de usuários conferem.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-MIG-19">Ver dados de MIG-19</a></dd></div>
       </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/historico-acessos.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Histórico de acessos em nova aba">
+              <img src="prints-teammove/historico-acessos.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Histórico de acessos">
+            </a>
+            <figcaption><strong>Histórico de acessos</strong><p>Conferir o recorte usado na validação dos registros de acesso.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </details>
 </article>
@@ -3381,6 +4034,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 (() => {
   "use strict";
   const checklist = window.SpaceMasterChecklist;
+
   const tasks = [...document.querySelectorAll(".task")];
   const sections = [...document.querySelectorAll(".workstream")];
   const stages = [...document.querySelectorAll("[data-stage-block]")];
@@ -3396,7 +4050,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   const taskKey = task => "tarefa:" + task.id;
   const stageKey = stage => "etapa:" + stage.dataset.stageBlock;
   let activeFilter = "all";
-  let activeStage = "all";
+  let activeStage = "1";
 
   const plural = n => n === 1 ? "1 tarefa" : n + " tarefas";
 
@@ -3427,6 +4081,13 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     }
     for (const b of statusButtons) b.setAttribute("aria-pressed", String(b.dataset.filter === activeFilter));
     for (const b of stageButtons) b.setAttribute("aria-pressed", String(b.dataset.stageFilter === activeStage));
+    for (const card of document.querySelectorAll("[data-painel-etapa]")) {
+      const selected = card.dataset.painelEtapa === activeStage;
+      card.dataset.ativa = String(selected);
+      const link = card.querySelector("[data-card-tarefas]");
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
     empty.hidden = visible !== 0;
     const done = tasks.filter(task => checklist.status(taskKey(task)) === "done").length;
     status.textContent = visible + " de " + tasks.length + " tarefas visíveis. " + done + " concluídas.";
@@ -3434,9 +4095,8 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 
   const progress = document.querySelector("#roadmap-progress");
   const meters = progress.querySelector(".check-meters");
-  checklist.meter(meters, "Etapas concluídas", stages.map(stageKey));
   checklist.meter(meters, "Tarefas concluídas", tasks.map(taskKey));
-  checklist.backup(progress);
+  checklist.backup(document.querySelector("#backup-checklist"));
 
   for (const stage of stages) {
     const number = stage.dataset.stageBlock;
@@ -3447,7 +4107,8 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     header.querySelector("h2").parentElement.append(panel);
     checklist.track(stageKey(stage), panel, title);
     const group = tasks.filter(task => task.dataset.stage === number);
-    checklist.meter(panel, "Tarefas da " + title, group.map(taskKey));
+    const card = document.querySelector('[data-metrica-etapa="' + number + '"]');
+    checklist.meter(card, "Concluídas", group.map(taskKey));
   }
 
   for (const task of tasks) {
@@ -3472,10 +4133,14 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     if (hiddenUp(target)) {
       search.value = "";
       activeFilter = "all";
-      if (block && activeStage !== "all" && activeStage !== block.dataset.stageBlock) activeStage = "all";
+      if (block && activeStage !== "all") activeStage = block.dataset.stageBlock;
       refresh();
       if (hiddenUp(target)) { activeStage = "all"; refresh(); }
     }
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS" && !target.closest("summary")) parent.open = true;
+    }
+    if (target.id === "entregas-title" || target.id === "api-dados-title") target.parentElement.open = true;
     if (target.classList.contains("task")) target.querySelector("details").open = true;
     if (target.classList.contains("data-panel")) target.open = true;
     const group = target.closest(".workstream");
@@ -3483,12 +4148,21 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       if (group && link.dataset.sectionLink === group.id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
+    return target;
   };
   document.addEventListener("click", event => {
     const anchor = event.target.closest('a[href^="#"]');
-    if (anchor) reveal(anchor.hash);
+    if (!anchor) return;
+    if (anchor.dataset.cardTarefas) {
+      activeStage = anchor.dataset.cardTarefas;
+      activeFilter = "all";
+      search.value = "";
+      refresh();
+    }
+    reveal(anchor.hash);
   });
-  window.addEventListener("hashchange", () => reveal(location.hash));
+  const followHash = () => reveal(location.hash)?.scrollIntoView({behavior: "instant"});
+  window.addEventListener("hashchange", followHash);
 
   let closedForPrint = [];
   window.addEventListener("beforeprint", () => {
@@ -3503,7 +4177,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   document.querySelector(".toolbar").hidden = false;
   progress.hidden = false;
   refresh();
-  if (location.hash) reveal(location.hash);
+  if (location.hash) requestAnimationFrame(followHash);
 })();
 </script>
 </body>
