@@ -28,6 +28,38 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-USR-02" data-tarefa="USR-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-USR-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-USR-02-titulo"><a class="entrega-codigo" href="index.html#USR-02">USR-02</a> Criar a listagem e a ficha administrativa</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>A lista e a ficha de usuários estão prontas no web, com busca, filtros, paginação e os campos essenciais, e foram conferidas com a API e o banco de teste. O critério de aceite também pede que quem não tem permissão deixe de consultar as telas depois da integração com o controle de acesso, que ainda não existe. O responsável de cada pessoa depende da hierarquia entre usuários.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Aplicar a permissão por perfil, com a <a href="index.html#ACL-04">ACL-04</a>.</strong> Definir quem consulta usuários e com qual alcance (a organização inteira ou só a própria equipe). A API passa a recusar a lista e a ficha para quem não pode.</li>
+              <li><strong>Mostrar o responsável, com a <a href="index.html#USR-04">USR-04</a>.</strong> A coluna da lista e o campo da ficha dependem da hierarquia entre usuários.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#USR-02" aria-label="Ver demanda USR-02">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Configurações virou a central do TeamMove, com busca, as quatro áreas e os 13 itens: Usuários abre a lista, e os demais mostram a tarefa que os entrega. Em Configurações › Usuários, o web lista as contas da organização. A busca procura por nome, e-mail ou cargo, sem diferenciar acentos, e há filtros por situação, perfil e unidade. Os filtros ficam no endereço, então o link, o recarregar e o voltar do navegador mantêm a lista. No computador a lista é uma tabela; no celular, cartões. A ficha mostra os dados da conta, a situação do login e o último acesso, e os perfis e as unidades vigentes e encerrados. Uma conta de outra organização não aparece. A API ganhou três rotas de consulta.</dd></div>
+              <div><dt>Verificação</dt><dd>Um roteiro no Chrome, em tela larga e de celular, contra a API e um banco de teste conferiu a lista, a busca, os filtros, a lista vazia, a página inexistente, o voltar do navegador, as fichas e a conta sem vínculo: 23 verificações aprovadas. Com 36 contas, a paginação mostrou 25 e 11 linhas. A central de Configurações passou por mais 13 verificações. Foram 254 testes automatizados, 50 testes do banco e 24 testes da API com o banco, todos aprovados.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. A conclusão depende da ACL-04 e da USR-04.</dd></div>
+              <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 15/12/2026: até a ACL-04, toda conta liberada consulta os usuários da própria organização. O responsável aparece em preparação até a USR-04. As telas ficam só no web, como no TeamMove. A lista abre com as contas ativas. A busca não diferencia acentos e não usa índice por enquanto. Os filtros mostram todos os perfis e unidades, com os inativos marcados. O endereço é /configuracoes/usuarios, como no TeamMove. A central de Configurações traz os 13 itens do TeamMove, e os que ainda não têm tela mostram a tarefa que os entrega.</dd></div>
+              <div><dt>Pendências</dt><dd>Cadastro e edição chegam na <a href="index.html#USR-03">USR-03</a>. As visões em árvore e cartões do TeamMove ficam para depois da USR-04. Atributos de Usuários ainda não tem tarefa no roadmap. Rever o desempenho com o volume real. Conferir com leitor de tela. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#USR-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/USR-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#usuarios">Telas de usuários</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#usuarios">Rotas de usuários</a> <a href="estrutura-banco.html#demanda-USR-02">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-LOGIN-03" data-tarefa="LOGIN-03" data-resultado="parcial">
         <article aria-labelledby="entrega-LOGIN-03-titulo">
           <header class="entrega-topo">
