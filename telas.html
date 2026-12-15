@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roadmap da SpaceMaster resumido em telas: o que cada etapa entrega, em formato de apresentação.">
+  <title>Telas por etapa — SpaceMaster</title>
+  <link rel="stylesheet" href="acompanhamento.css">
+  <style>
+:root {
+  color-scheme: light;
+  --sombra: 5px 5px 0 var(--masterone-preto);
+  --pontos-claro: radial-gradient(color-mix(in srgb, var(--masterone-cinza) 22%, transparent) 1.1px, transparent 1.3px);
+  --pontos-escuro: radial-gradient(color-mix(in srgb, var(--masterone-geada) 18%, transparent) 1.1px, transparent 1.3px);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (min-width: 900px) and (min-height: 640px) { html { scroll-snap-type: y proximity; } }
+body { margin: 0; color: var(--masterone-preto); background: var(--masterone-off-white); line-height: 1.45; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--masterone-cinza); outline-offset: 3px; }
+.escuro :focus-visible { outline-color: var(--masterone-geada); }
+
+/* Barra do apresentador */
+.barra {
+  position: fixed; z-index: 5; inset: 14px 18px auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  pointer-events: none;
+}
+.barra > * { pointer-events: auto; }
+.barra-botao {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;
+  border: 2px solid var(--masterone-preto); border-radius: 8px; box-shadow: 3px 3px 0 var(--masterone-preto);
+  background: var(--masterone-off-white); color: var(--masterone-preto);
+  font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+}
+.barra-botao:hover { background: var(--masterone-geada); }
+.barra-botao:active { transform: translate(3px, 3px); box-shadow: none; }
+
+.pontos-nav {
+  position: fixed; z-index: 5; right: 18px; top: 50%; transform: translateY(-50%);
+  display: grid; gap: 10px; margin: 0; padding: 0; list-style: none;
+  mix-blend-mode: difference; /* os pontos ficam visíveis nos slides claros e escuros */
+}
+.pontos-nav a {
+  display: block; width: 14px; height: 14px; border: 2px solid var(--masterone-off-white); border-radius: 50%;
+  background: transparent;
+}
+.pontos-nav a[aria-current="true"] { background: var(--masterone-off-white); }
+
+/* Slides */
+.slide {
+  min-height: 100vh; min-height: 100svh;
+  padding: clamp(64px, 8vh, 96px) clamp(20px, 6vw, 96px) clamp(40px, 6vh, 72px);
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 4vh, 44px);
+  scroll-snap-align: start;
+  background: var(--masterone-off-white) var(--pontos-claro) 0 0 / 22px 22px;
+  border-bottom: 4px solid var(--masterone-preto);
+}
+.escuro { color: var(--masterone-off-white); background: var(--masterone-preto) var(--pontos-escuro) 0 0 / 22px 22px; border-bottom-color: var(--masterone-geada); }
+.slide-conteudo { width: min(1320px, 100%); margin-inline: auto; }
+
+.rotulo { display: inline-block; font: 700 12px/1.3 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Capa */
+.capa h1 { margin: 18px 0 28px; font-size: clamp(44px, 7.6vw, 112px); line-height: .94; letter-spacing: -.065em; font-weight: 820; max-width: 13ch; }
+.capa .rotulo { color: var(--masterone-geada); }
+.capa-intro { margin: 0; max-width: 44ch; color: var(--masterone-geada); font-size: clamp(16px, 1.7vw, 22px); }
+.capa-etapas { margin: clamp(32px, 6vh, 64px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.capa-etapas a {
+  display: grid; gap: 4px; height: 100%; padding: 18px 20px; text-decoration: none;
+  border: 2px solid var(--masterone-geada); border-radius: 12px; box-shadow: 5px 5px 0 var(--masterone-geada);
+  background: var(--masterone-cinza); color: var(--masterone-off-white);
+}
+.capa-etapas a:hover { background: color-mix(in srgb, var(--masterone-cinza) 80%, var(--masterone-geada)); }
+.capa-numero { font: 800 15px/1.2 ui-monospace, Consolas, monospace; color: var(--masterone-geada); }
+.capa-etapas strong { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.15; letter-spacing: -.03em; }
+.capa-etapas span:last-child { color: var(--masterone-geada); font-size: 14px; }
+
+/* Cabeçalho de etapa */
+.etapa-topo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(18px, 3vw, 44px); }
+.etapa-numero {
+  font-size: clamp(84px, 13vw, 190px); line-height: .78; font-weight: 850; letter-spacing: -.08em;
+  color: transparent; -webkit-text-stroke: 3px var(--masterone-preto);
+}
+.escuro .etapa-numero { -webkit-text-stroke-color: var(--masterone-geada); }
+.etapa-topo h2 { margin: 6px 0 8px; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.055em; font-weight: 800; }
+.etapa-topo p { margin: 0; max-width: 60ch; color: var(--masterone-cinza); font-size: clamp(15px, 1.4vw, 19px); }
+.escuro .etapa-topo p, .escuro .rotulo { color: var(--masterone-geada); }
+.contagem {
+  display: inline-block; margin-left: 10px; padding: 3px 10px; border: 2px solid currentColor; border-radius: 100vw;
+  font: 700 12px/1.3 ui-monospace, Consolas, monospace; letter-spacing: .04em; text-transform: none; vertical-align: 1px;
+}
+
+/* Cartões de tela */
+.telas { margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tela a {
+  display: grid; align-content: start; gap: 6px; height: 100%; padding: 18px 20px 20px; text-decoration: none;
+  background: var(--masterone-superficie); border: 2px solid var(--masterone-preto); border-radius: 12px; box-shadow: var(--sombra);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.tela a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--masterone-preto); }
+.tela strong { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.15; letter-spacing: -.035em; }
+.tela span { color: var(--masterone-cinza); font-size: 14px; }
+.tela-indice { font: 700 11px/1 ui-monospace, Consolas, monospace; color: var(--masterone-cinza); letter-spacing: .08em; }
+
+/* Etapa 3: telas em ondas */
+.ondas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.onda { background: var(--masterone-superficie); border: 2px solid var(--masterone-preto); border-radius: 12px; box-shadow: var(--sombra); overflow: hidden; }
+.onda h3 { margin: 0; padding: 12px 16px; background: var(--masterone-preto); color: var(--masterone-off-white); font-size: 16px; letter-spacing: -.02em; }
+.onda h3 .rotulo { display: block; margin-bottom: 2px; color: var(--masterone-geada); font-size: 11px; }
+.onda ul { margin: 0; padding: 4px 0; list-style: none; }
+.onda li + li { border-top: 1px solid var(--masterone-geada); }
+.onda li a { display: block; padding: 8px 16px; font-size: 15px; font-weight: 650; text-decoration: none; }
+.onda li a:hover { background: var(--masterone-area); text-decoration: underline; }
+.faixa {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; padding: 12px 16px;
+  border: 2px dashed var(--masterone-preto); border-radius: 12px; background: var(--masterone-off-white); font-size: 15px;
+}
+.faixa strong { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.faixa a { font-weight: 650; }
+.faixa em { color: var(--masterone-cinza); font-style: normal; }
+
+/* Etapa 4: ordem de carga */
+.fluxo { margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; counter-reset: fase; }
+.fase {
+  position: relative; display: grid; align-content: start; gap: 10px; padding: 18px;
+  border: 2px solid var(--masterone-geada); border-radius: 12px; box-shadow: 5px 5px 0 var(--masterone-geada); background: var(--masterone-cinza);
+  counter-increment: fase;
+}
+.fase + .fase::before {
+  content: ""; position: absolute; left: -22px; top: 30px; width: 14px; height: 14px;
+  border-top: 3px solid var(--masterone-geada); border-right: 3px solid var(--masterone-geada); transform: rotate(45deg);
+}
+.fase h3 { margin: 0; font-size: 18px; line-height: 1.15; letter-spacing: -.03em; }
+.fase h3::before { content: counter(fase, decimal-leading-zero); display: block; margin-bottom: 6px; font: 800 13px/1 ui-monospace, Consolas, monospace; color: var(--masterone-geada); }
+.fase ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.fase li { font-size: 14px; color: var(--masterone-geada); }
+.fase li::before { content: "— "; }
+.fase a { color: var(--masterone-off-white); text-decoration-color: var(--masterone-geada); }
+.nota-final { margin: 0; color: var(--masterone-geada); font-size: 15px; max-width: 70ch; }
+
+@media (max-width: 1100px) {
+  .capa-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .telas, .ondas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fluxo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fase + .fase::before { display: none; }
+}
+@media (max-width: 640px) {
+  .capa-etapas, .telas, .ondas, .fluxo { grid-template-columns: 1fr; }
+  .etapa-topo { grid-template-columns: 1fr; }
+  .pontos-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tela a, .barra-botao { transition: none; }
+  .tela a:hover { transform: none; }
+  .barra-botao:active { transform: none; box-shadow: 3px 3px 0 var(--masterone-preto); }
+}
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  .barra, .pontos-nav { display: none; }
+  .slide { min-height: auto; padding: 8mm; border: 0; break-after: page; justify-content: flex-start; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+  </style>
+</head>
+<body>
+  <div class="barra">
+    <a class="barra-botao" href="index.html">← Roadmap completo</a>
+    <button class="barra-botao" type="button" id="tela-cheia" hidden>Tela cheia</button>
+  </div>
+
+  <nav aria-label="Etapas da apresentação">
+    <ol class="pontos-nav">
+      <li><a href="#capa" aria-label="Capa"></a></li>
+      <li><a href="#etapa-1" aria-label="Etapa 1"></a></li>
+      <li><a href="#etapa-2" aria-label="Etapa 2"></a></li>
+      <li><a href="#etapa-3" aria-label="Etapa 3"></a></li>
+      <li><a href="#etapa-4" aria-label="Etapa 4"></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- Capa -->
+    <section class="slide escuro capa" id="capa" aria-labelledby="capa-titulo">
+      <div class="slide-conteudo">
+        <span class="rotulo">SpaceMaster · Roadmap de telas</span>
+        <h1 id="capa-titulo">O que cada etapa entrega</h1>
+        <p class="capa-intro">As telas que a operação passa a usar em cada etapa, da fundação à virada com os dados reais do TeamMove.</p>
+        <ol class="capa-etapas">
+          <li><a href="#etapa-1"><span class="capa-numero">01</span><strong>Fundação do sistema</strong><span data-contagem="etapa-1"></span></a></li>
+          <li><a href="#etapa-2"><span class="capa-numero">02</span><strong>Módulos da V1</strong><span data-contagem="etapa-2"></span></a></li>
+          <li><a href="#etapa-3"><span class="capa-numero">03</span><strong>Expansão por domínio</strong><span data-contagem="etapa-3"></span></a></li>
+          <li><a href="#etapa-4"><span class="capa-numero">04</span><strong>Migração e homologação</strong><span>Dados reais nas telas</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Etapa 1 -->
+    <section class="slide" id="etapa-1" aria-labelledby="etapa-1-titulo">
+      <div class="slide-conteudo">
+        <header class="etapa-topo">
+          <span class="etapa-numero" aria-hidden="true">01</span>
+          <div>
+            <span class="rotulo">Etapa 1 <span class="contagem" data-contagem="etapa-1"></span></span>
+            <h2 id="etapa-1-titulo">Fundação do sistema</h2>
+            <p>Acesso, cadastros e a estrutura sobre a qual todas as outras telas são construídas.</p>
+          </div>
+        </header>
+      </div>
+      <ul class="slide-conteudo telas">
+        <li class="tela"><a href="index.html#LOGIN-02"><strong>Entrar</strong><span>Login e logout no web e no app</span></a></li>
+        <li class="tela"><a href="index.html#LOGIN-05"><strong>Ativação e recuperação</strong><span>Convite, recuperação de senha e revogação de acesso</span></a></li>
+        <li class="tela"><a href="index.html#BASE-06"><strong>Início e menu</strong><span>Estrutura autenticada no web e no app</span></a></li>
+        <li class="tela"><a href="index.html#USR-02"><strong>Usuários</strong><span>Lista, ficha, cadastro e desativação</span></a></li>
+        <li class="tela"><a href="index.html#PERF-02"><strong>Perfis</strong><span>Catálogo, hierarquia e usuários vinculados</span></a></li>
+        <li class="tela"><a href="index.html#UNID-02"><strong>Lista de Associados</strong><span>Lista e ficha única da unidade</span></a></li>
+      </ul>
+    </section>
+
+    <!-- Etapa 2 -->
+    <section class="slide" id="etapa-2" aria-labelledby="etapa-2-titulo">
+      <div class="slide-conteudo">
+        <header class="etapa-topo">
+          <span class="etapa-numero" aria-hidden="true">02</span>
+          <div>
+            <span class="rotulo">Etapa 2 <span class="contagem" data-contagem="etapa-2"></span></span>
+            <h2 id="etapa-2-titulo">Módulos da V1</h2>
+            <p>As telas do dia a dia: ficha completa do associado, visitas, financeiro, compras, indicadores e Negócios.</p>
+          </div>
+        </header>
+      </div>
+      <ul class="slide-conteudo telas">
+        <li class="tela"><a href="index.html#CAD-03"><strong>Ficha do associado</strong><span>Cadastro, pessoas, visitas, financeiro e compras</span></a></li>
+        <li class="tela"><a href="index.html#CAD-04"><strong>Associados no app</strong><span>Busca e ficha resumida para a visita</span></a></li>
+        <li class="tela"><a href="index.html#VIS-04"><strong>Agenda</strong><span>Agendar, reagendar, cancelar e reabrir</span></a></li>
+        <li class="tela"><a href="index.html#VIS-05"><strong>Visitas no app</strong><span>Registrar e concluir a visita com o checklist</span></a></li>
+        <li class="tela"><a href="index.html#VIS-03"><strong>Checklists</strong><span>Modelos com perguntas, versão e pontuação</span></a></li>
+        <li class="tela"><a href="index.html#FIN-04"><strong>Posição Financeira</strong><span>Vencidos e a vencer por associado, com os títulos</span></a></li>
+        <li class="tela"><a href="index.html#COMP-04"><strong>Compras</strong><span>Consulta por unidade e período</span></a></li>
+        <li class="tela"><a href="index.html#DASH-04"><strong>Dashboard inicial</strong><span>Indicadores calculados no servidor</span></a></li>
+        <li class="tela"><a href="index.html#NEG-05"><strong>Negócios</strong><span>Lista, detalhe, ações por etapa e histórico</span></a></li>
+      </ul>
+    </section>
+
+    <!-- Etapa 3 -->
+    <section class="slide" id="etapa-3" aria-labelledby="etapa-3-titulo">
+      <div class="slide-conteudo">
+        <header class="etapa-topo">
+          <span class="etapa-numero" aria-hidden="true">03</span>
+          <div>
+            <span class="rotulo">Etapa 3 <span class="contagem" data-contagem="etapa-3"></span></span>
+            <h2 id="etapa-3-titulo">Expansão por domínio</h2>
+            <p>Os demais módulos do TeamMove, liberados em três ondas sobre a base da V1.</p>
+          </div>
+        </header>
+      </div>
+      <div class="slide-conteudo">
+        <div class="ondas">
+          <section class="onda" aria-labelledby="onda-1">
+            <h3 id="onda-1"><span class="rotulo">Onda 1</span>Atendimento e TI</h3>
+            <ul>
+              <li class="tela-item"><a href="index.html#CHA-04">Chamados · Tickets</a></li>
+              <li class="tela-item"><a href="index.html#CHA-06">Chamados · Dashboard</a></li>
+              <li class="tela-item"><a href="index.html#CHA-05">TI · Solicitação</a></li>
+              <li class="tela-item"><a href="index.html#CHA-05">TI · Atendimento (Kanban)</a></li>
+              <li class="tela-item"><a href="index.html#CHA-01">Configurações de Chamados</a></li>
+            </ul>
+          </section>
+          <section class="onda" aria-labelledby="onda-2">
+            <h3 id="onda-2"><span class="rotulo">Onda 2</span>Campo e gestão</h3>
+            <ul>
+              <li class="tela-item"><a href="index.html#CAR-01">Cluster de Associados</a></li>
+              <li class="tela-item"><a href="index.html#CAR-02">Jornadas de trabalho</a></li>
+              <li class="tela-item"><a href="index.html#CAR-03">Gestão Agenda</a></li>
+              <li class="tela-item"><a href="index.html#CAR-04">Gestão de equipes (check-in)</a></li>
+              <li class="tela-item"><a href="index.html#CAR-05">Campanhas de Atividade</a></li>
+              <li class="tela-item"><a href="index.html#CAR-06">Agendas externas (Outlook e Google)</a></li>
+              <li class="tela-item"><a href="index.html#VEN-03">Campanhas · Cadastro</a></li>
+              <li class="tela-item"><a href="index.html#VEN-04">Campanhas · Visualização</a></li>
+              <li class="tela-item"><a href="index.html#USO-02">Acessos · Histórico</a></li>
+              <li class="tela-item"><a href="index.html#USO-03">Report semanal</a></li>
+              <li class="tela-item"><a href="index.html#USO-04">Dispositivos conectados</a></li>
+            </ul>
+          </section>
+          <section class="onda" aria-labelledby="onda-3">
+            <h3 id="onda-3"><span class="rotulo">Onda 3</span>Comunicação e treinamento</h3>
+            <ul>
+              <li class="tela-item"><a href="index.html#CONT-01">Conteúdos · Visualização</a></li>
+              <li class="tela-item"><a href="index.html#CONT-05">Conteúdos · Audiência</a></li>
+              <li class="tela-item"><a href="index.html#CONT-03">Listas de transmissão</a></li>
+              <li class="tela-item"><a href="index.html#CONT-02">Listas de produtos</a></li>
+              <li class="tela-item"><a href="index.html#CONT-04">Comunicados</a></li>
+              <li class="tela-item"><a href="index.html#EAD-02">EAD · Trilhas</a></li>
+              <li class="tela-item"><a href="index.html#EAD-01">EAD · Cursos</a></li>
+              <li class="tela-item"><a href="index.html#EAD-03">EAD · Catálogo do aluno</a></li>
+            </ul>
+          </section>
+        </div>
+        <p class="faixa">
+          <strong>Em todas as ondas</strong>
+          <a class="tela-item" href="index.html#CONTA-01">Perfil e preferências</a>
+          <span aria-hidden="true">·</span>
+          <a class="tela-item" href="index.html#CONTA-04">Novidades e Agentes de IA</a> <em>(a decidir)</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Etapa 4 -->
+    <section class="slide escuro" id="etapa-4" aria-labelledby="etapa-4-titulo">
+      <div class="slide-conteudo">
+        <header class="etapa-topo">
+          <span class="etapa-numero" aria-hidden="true">04</span>
+          <div>
+            <span class="rotulo">Etapa 4 · Sem telas novas</span>
+            <h2 id="etapa-4-titulo">Migração e homologação</h2>
+            <p>Com as telas prontas, os dados reais do TeamMove entram tela por tela, nesta ordem, com conferência e aceite da operação.</p>
+          </div>
+        </header>
+      </div>
+      <ol class="slide-conteudo fluxo">
+        <li class="fase">
+          <h3><a href="index.html#preparo">Preparação</a></h3>
+          <ul><li>Escopo e responsáveis</li><li>Extrações e processo de carga</li><li>Avisos e integrações desligados</li></ul>
+        </li>
+        <li class="fase">
+          <h3><a href="index.html#mig-cadastros">Acesso e cadastros</a></h3>
+          <ul><li>Perfis e permissões</li><li>Usuários</li><li>Associados e contatos</li></ul>
+        </li>
+        <li class="fase">
+          <h3><a href="index.html#mig-v1">Telas da V1</a></h3>
+          <ul><li>Agenda e visitas</li><li>Checklists</li><li>Posição financeira</li><li>Compras</li><li>Negócios</li><li>Dashboard inicial</li></ul>
+        </li>
+        <li class="fase">
+          <h3><a href="index.html#mig-modulos">Demais módulos</a></h3>
+          <ul><li>Chamados e TI</li><li>Carteira e campo</li><li>Campanhas de vendas</li><li>Conteúdos e comunicados</li><li>EAD</li><li>Acessos, uso e conta</li></ul>
+        </li>
+        <li class="fase">
+          <h3><a href="index.html#virada">Ensaio geral e virada</a></h3>
+          <ul><li>Ensaio completo</li><li>Plano de corte e retorno</li><li>Entrada em operação</li></ul>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Contagem de telas por etapa, lida dos próprios cartões.
+      document.querySelectorAll('[data-contagem]').forEach(function (alvo) {
+        var etapa = document.getElementById(alvo.dataset.contagem);
+        var total = etapa ? etapa.querySelectorAll('.tela, .tela-item').length : 0;
+        alvo.textContent = total + (total === 1 ? ' tela' : ' telas');
+      });
+
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var pontos = document.querySelectorAll('.pontos-nav a');
+      var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function atual() {
+        var indice = 0, menor = Infinity;
+        slides.forEach(function (s, i) {
+          var d = Math.abs(s.getBoundingClientRect().top);
+          if (d < menor) { menor = d; indice = i; }
+        });
+        return indice;
+      }
+      function ir(indice) {
+        var n = Math.max(0, Math.min(slides.length - 1, indice));
+        slides[n].scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      // Setas laterais e passadores de slide (PageUp/PageDown).
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var mapa = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
+        if (e.key === 'Home') { e.preventDefault(); ir(0); return; }
+        if (e.key === 'End') { e.preventDefault(); ir(slides.length - 1); return; }
+        if (!(e.key in mapa)) return;
+        e.preventDefault();
+        ir(atual() + mapa[e.key]);
+      });
+
+      if ('IntersectionObserver' in window) {
+        var observador = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (entrada) {
+            if (!entrada.isIntersecting) return;
+            var id = entrada.target.id;
+            pontos.forEach(function (p) {
+              if (p.getAttribute('href') === '#' + id) p.setAttribute('aria-current', 'true');
+              else p.removeAttribute('aria-current');
+            });
+          });
+        }, { threshold: 0.5 });
+        slides.forEach(function (s) { observador.observe(s); });
+      }
+
+      var botao = document.getElementById('tela-cheia');
+      if (document.fullscreenEnabled) {
+        botao.hidden = false;
+        botao.addEventListener('click', function () {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else document.documentElement.requestFullscreen();
+        });
+        document.addEventListener('fullscreenchange', function () {
+          botao.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
