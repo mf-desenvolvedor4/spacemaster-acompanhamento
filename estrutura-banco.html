@@ -301,7 +301,7 @@
 </div></details>
 <details class="model-card" id="tabela-usuario_unidade" data-index-item data-kind="table" data-stages="1,2,3,4">
 <summary><code class="name">usuario_unidade</code><span class="meta">Etapa 1 · Proposta</span></summary>
-<div class="card-body"><p>Vínculo operacional da conta com o cadastro do associado.</p>
+<div class="card-body"><p>Vínculo operacional da conta com o cadastro do associado. Na <a href="entregas.html#entrega-UNID-03">UNID-03</a> passou a ser importado do portfólio do TeamMove (<code>origem = teammove</code>, papel nulo), ao lado dos vínculos criados na SpaceMaster, que a importação não toca.</p>
 <div class="table-wrap" role="region" aria-label="Campos de usuario_unidade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>usuario_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
@@ -2456,6 +2456,7 @@
 <summary><code>UNID-03</code>Vincular contas às unidades do cadastro<span class="meta">Gravação</span></summary>
 <div class="card-body"><p>Vínculo ativo ou encerrado de uma conta com as unidades autorizadas.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-usuario_unidade" title="Tabela proposta">usuario_unidade</a></li><li><a href="#tabela-usuario_perfil" title="Tabela proposta">usuario_perfil</a></li><li><a href="#tabela-usuario" title="Tabela proposta">usuario</a></li><li><a href="#tabela-hierarquia_usuario" title="Tabela proposta">hierarquia_usuario</a></li><li><a href="#tabela-unidade" title="Tabela proposta">unidade</a></li></ul>
+<h4>Situação</h4><p>Parcial em 15/12/2026: a importação do TeamMove trouxe a rede inteira (2.218 unidades) e gravou 9.456 vínculos conta–unidade em <code>usuario_unidade</code> (origem <code>teammove</code>, papel nulo), para 1.474 contas. A ficha do associado mostra as pessoas e a ficha do usuário, as unidades. Perfis amplos (admin e independente) ficam fora do vínculo. Falta aplicar o escopo na autorização (ACL-04) e testar o acesso entre unidades (UNID-04). Sem migração. <a href="entregas.html#entrega-UNID-03">Ver entrega</a>.</p>
 <a class="task-source" href="index.html#UNID-03">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-UNID-04" data-index-item data-kind="task" data-stages="1">
