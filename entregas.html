@@ -28,6 +28,40 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-LOGIN-05" data-tarefa="LOGIN-05" data-resultado="parcial">
+        <article aria-labelledby="entrega-LOGIN-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-LOGIN-05-titulo"><a class="entrega-codigo" href="index.html#LOGIN-05">LOGIN-05</a> Operar ativação, recuperação e revogação</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>No web, uma conta cadastrada já pode receber o convite, criar a senha, recuperar o acesso e ter as sessões encerradas ou o acesso revogado. Como o envio de e-mail ficou para depois, por decisão do responsável, o link aparece na tela para quem administra copiar e entregar à pessoa. Cada ação fica na auditoria, sem guardar o link. As checagens de tipos passaram. Os testes automatizados e a conferência no navegador ainda faltam, e a recuperação pelo app ficou para depois, por decisão do responsável.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Rodar os testes</strong> de ativação, recuperação, link vencido, usado e substituído, conta desativada, revogação, encerramento de sessões e conta sem permissão, e conferir as telas no navegador e no app.</li>
+              <li><strong>Levar "Esqueci minha senha" ao app, quando o app voltar à pauta.</strong> Por decisão do responsável em 15/12/2026, o app fica para depois; até lá, ele orienta a procurar um administrador.</li>
+              <li><strong>Enviar os links por e-mail, com a <a href="index.html#BASE-05">BASE-05</a>.</strong> Até lá, fora do ambiente de desenvolvimento, só quem administra gera o link.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#LOGIN-05" aria-label="Ver demanda LOGIN-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-LOGIN-05">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Na edição do usuário, a seção <strong>Acesso à plataforma</strong> mostra a situação do login, as sessões abertas e o link pendente, e tem <strong>Gerar link de ativação</strong>, <strong>Gerar link de recuperação</strong>, <strong>Encerrar sessões</strong> e <strong>Revogar acesso</strong>. O link aparece completo, com o vencimento e o botão <strong>Copiar</strong>. A pessoa abre o link, vê de quem é a conta, cria a senha com as regras marcadas enquanto digita e segue para a entrada com o e-mail preenchido. <strong>Esqueci minha senha</strong>, na entrada do web, abre o pedido do link; em desenvolvimento, o link aparece ali mesmo. O link vale uma vez: 72 horas para ativação e 30 minutos para recuperação, e um link novo cancela o anterior. Redefinir a senha encerra todas as sessões. Revogar tira o login e mantém a conta e o histórico. A documentação explica desligamento, reativação e o que fazer com um aparelho perdido.</dd></div>
+              <div><dt>Verificação</dt><dd>Checagem de tipos do web, da API e do app aprovada, e pacote de contratos compilado. Testes e roteiro no navegador adiados a pedido do responsável.</dd></div>
+              <div><dt>Decisão</dt><dd>Em 15/12/2026, o responsável decidiu deixar o envio de e-mail para depois e mostrar o link na tela. O link não vai para o log da API.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. O envio de e-mail depende da hospedagem da BASE-05, e a regra de quem administra, da ACL-02 e da ACL-04.</dd></div>
+              <div><dt>Pendências</dt><dd>Recuperação no app, alteração de senha com sessão e encerrar as próprias sessões. Nenhuma tabela foi alterada; a ficha do usuário ganhou as sessões abertas e o link pendente.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-05">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-05.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autenticacao.md#operacao">Operação do acesso</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#acesso-usuario">Rotas de acesso</a> <a href="estrutura-banco.html#demanda-LOGIN-05">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-PERF-02" data-tarefa="PERF-02" data-resultado="parcial">
         <article aria-labelledby="entrega-PERF-02-titulo">
           <header class="entrega-topo">
@@ -70,10 +104,10 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Em Configurações › Usuários, quem administra vê <strong>Novo usuário</strong> e, ao clicar numa pessoa, abre o formulário de edição. O formulário tem Identificação (nome, nome curto e e-mail de contato), Perfis e unidades (etiquetas com remover e um seletor com busca para adicionar), Hierarquia (o responsável, entre as contas ativas fora da equipe da pessoa) e Controle de acesso (um interruptor para ativar ou desativar). Os itens do TeamMove ainda sem contrato estão juntos em <strong>Em preparação</strong>. A conta nasce sem login, e o convite chega com a LOGIN-05. Desativar encerra as sessões e mantém os vínculos. A conta em uso não pode se desativar nem ficar sem perfil e unidade ativos. A ficha de consulta, com o histórico dos vínculos, continua disponível pelo formulário.</dd></div>
+              <div><dt>Resultado</dt><dd>Em Configurações › Usuários, quem administra vê <strong>Novo usuário</strong> e, ao clicar numa pessoa, abre o formulário de edição. O formulário tem Identificação (nome, nome curto e e-mail de contato), Perfis e unidades (etiquetas com remover e um seletor com busca para adicionar), Hierarquia (o responsável, entre as contas ativas fora da equipe da pessoa) e Controle de acesso (um interruptor para ativar ou desativar). Os itens do TeamMove ainda sem contrato estão juntos em <strong>Em preparação</strong>. A conta nasce sem login; o convite, a recuperação e a revogação ficam na seção <strong>Acesso à plataforma</strong> desde a <a href="#entrega-LOGIN-05">LOGIN-05</a>. Desativar encerra as sessões e mantém os vínculos. A conta em uso não pode se desativar nem ficar sem perfil e unidade ativos. A ficha de consulta, com o histórico dos vínculos, continua disponível pelo formulário.</dd></div>
               <div><dt>Verificação</dt><dd>Checagem de tipos do web e da API aprovada. Testes e roteiro no navegador adiados a pedido do responsável.</dd></div>
               <div><dt>Impedimento</dt><dd>Nenhum para o código. A regra definitiva de quem grava depende da ACL-02 e da ACL-04.</dd></div>
-              <div><dt>Pendências</dt><dd>Foto, telefones, agrupadores, ERP e códigos de API, whitelabel, licenças, senha e boas-vindas ainda não têm contrato. O e-mail de contato pode se repetir, como no legado, e a repetição vai para a conciliação. Nenhuma tabela foi alterada nesta etapa.</dd></div>
+              <div><dt>Pendências</dt><dd>Foto, telefones, agrupadores, ERP e códigos de API, whitelabel e licenças ainda não têm contrato, e o envio dos links por e-mail depende da BASE-05. O e-mail de contato pode se repetir, como no legado, e a repetição vai para a conciliação. Nenhuma tabela foi alterada nesta etapa.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#USR-03">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/USR-03.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#usuarios">Telas de usuários</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#usuarios">Rotas de usuários</a> <a href="estrutura-banco.html#demanda-USR-03">Estrutura de banco</a></dd></div>
             </dl>
           </details>
@@ -224,7 +258,7 @@
               <div><dt>Animações em 15/12/2026</dt><dd>Na tela Entrar, os pontos deslizam continuamente na diagonal para baixo e à direita, atrás dos textos, da marca e dos ícones. O cartão flutua com a sombra rígida e pausa ao receber foco. As duas animações ficam desativadas com a preferência por movimento reduzido. O Chrome confirmou a sobreposição do conteúdo sobre o fundo, o movimento, a pausa, o teclado e a largura de 390 px. O build e os 14 testes do web passaram.</dd></div>
               <div><dt>Impedimento</dt><dd>Nenhum.</dd></div>
               <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 14/12/2026: com a API fora do ar ao abrir, o web avisa e não manda para a entrada; se a API não responder ao sair, a sessão continua e o aviso aparece; componentes do shadcn com a base Base UI, que virou o padrão dele; quem sai e entra de novo volta à página onde estava; botão para mostrar a senha; estilo Neo Brutalism na entrada, sem o cabeçalho preto; cores e ícones nos alertas.</dd></div>
-              <div><dt>Pendências</dt><dd>O cookie em homologação e produção depende da hospedagem da <a href="index.html#BASE-05">BASE-05</a>. A recuperação de senha chega na <a href="index.html#LOGIN-05">LOGIN-05</a>; até lá, o link orienta a procurar um administrador. A logo entra depois. Falta conferir no Safari, no Firefox e com leitor de tela. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Pendências</dt><dd>O cookie em homologação e produção depende da hospedagem da <a href="index.html#BASE-05">BASE-05</a>. A recuperação de senha chegou com a <a href="#entrega-LOGIN-05">LOGIN-05</a> em 15/12/2026. A logo entra depois. Falta conferir no Safari, no Firefox e com leitor de tela. Nenhuma tabela foi alterada.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#sessao-web">Entrada e sessão no web</a> <a href="estrutura-banco.html#demanda-LOGIN-02">Estrutura de banco</a></dd></div>
             </dl>
           </details>
