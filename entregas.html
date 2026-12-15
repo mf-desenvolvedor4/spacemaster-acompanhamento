@@ -28,6 +28,39 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-UNID-02" data-tarefa="UNID-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-UNID-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-UNID-02-titulo"><a class="entrega-codigo" href="index.html#UNID-02">UNID-02</a> Listagem e ficha de associados</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>A área <strong>Associados</strong> já funciona no web: lista com busca, filtros e ordenação, ficha completa, cadastro e edição. O critério de aceite foi conferido no banco local, que agora tem só os 16 associados reais do TeamMove, completos (os fictícios foram removidos a pedido do responsável): cadastrar, editar e consultar na mesma ficha, a situação na lista e o aviso quando o CNPJ ou um código externo se repete. Falta a regra definitiva de quem consulta e grava, que depende do modelo de autorização, e os testes automatizados ficam para quando o responsável pedir.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Aplicar a permissão com a <a href="index.html#ACL-02">ACL-02</a> e a <a href="index.html#ACL-04">ACL-04</a>.</strong> Hoje toda conta liberada consulta e só a Conta Dev local grava. Falta o escopo por unidade própria e alheia.</li>
+              <li><strong>Rodar os testes</strong> das cinco rotas e conferir as telas no navegador.</li>
+              <li><strong>Homologar com amostras anonimizadas</strong> os inativos, tipos, agrupadores e códigos externos, e decidir natureza, campos personalizados, clusters e mapa.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#UNID-02" aria-label="Ver demanda UNID-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-UNID-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>No menu <strong>Associados</strong>, a lista segue a tela do TeamMove: busca por nome, razão social, identificador, cidade ou CNPJ, filtros de situação (ativos por padrão), UF, agrupador e tipo de unidade, e as colunas Identificador, Nome, UF, Cidade e Agrupador, que ordenam a lista. Os selos <strong>Inativo</strong> e <strong>CNPJ repetido</strong> aparecem ao lado do nome. A ficha mostra cadastro, endereço, identificadores com a origem no TeamMove, contatos e pessoas vinculadas, e avisa quando o CNPJ ou um código externo está em outro associado, com link para ele. Quem administra cadastra e edita: o identificador é único, o CNPJ é conferido e uma edição feita por outra pessoa no meio do caminho é recusada. Cada gravação fica na auditoria, sem os valores.</dd></div>
+              <div><dt>Verificação</dt><dd>Checagem de tipos do web, da API e do app aprovada. A importação do TeamMove passou a trazer tipos, agrupadores e a ficha completa de cada associado (razão social, CNPJ, e-mail, endereço e coordenadas) e foi executada no banco local: 16 associados, 7 tipos, 30 agrupadores e os clusters (1 grupo, 4 clusters e 3 associados com cluster, que aparecem na coluna Clusters e na ficha), sem alteração na repetição. A migração 0010 criou as tabelas de cluster. Os registros fictícios saíram do banco local, e a Conta Dev passou para o perfil Dev Master, com as mesmas características da Direção fictícia. As rotas foram conferidas com os 16 associados reais, e as gravações, numa transação desfeita no fim, sem deixar dados. Testes automatizados e roteiro no navegador adiados a pedido do responsável.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. A regra definitiva de permissão depende da ACL-02 e da ACL-04.</dd></div>
+              <div><dt>Pendências</dt><dd>A situação da carteira em cada cluster segue com a CAR-01. Telefone, participação, metragem e o código de referência do agrupador vêm do TeamMove, mas ainda não têm lugar no modelo. Natureza, campos personalizados, clusters, edição de contatos e de códigos externos, mapa e geocodificação ainda não têm contrato. A busca e a ficha no app ficam com a CAD-04. A migração 0010 criou grupo_cluster, cluster e unidade_cluster.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#UNID-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/UNID-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#associados">Telas de associados</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#associados">Rotas de associados</a> <a href="estrutura-banco.html#demanda-UNID-02">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-LOGIN-05" data-tarefa="LOGIN-05" data-resultado="parcial">
         <article aria-labelledby="entrega-LOGIN-05-titulo">
           <header class="entrega-topo">

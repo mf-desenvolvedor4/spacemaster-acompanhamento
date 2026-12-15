@@ -1297,6 +1297,7 @@
 <section class="group" id="dominio-carteira" data-group aria-labelledby="dominio-title-carteira"><div class="group-head"><h3 id="dominio-title-carteira">Carteira, jornadas, check-ins e campanhas de atividade</h3><small>Etapa 3</small></div><div class="card-list"><details class="model-card" id="tabela-grupo_cluster" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">grupo_cluster</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Organiza clusters e seu contexto de carteira.</p>
+<p>Criada pela migração 0010 na <a href="entregas.html#entrega-UNID-02">UNID-02</a>, para a importação completa do TeamMove. Guarda a estrutura; a situação da carteira continua com a <a href="#demanda-CAR-01">CAR-01</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de grupo_cluster" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
@@ -1307,6 +1308,7 @@
 <details class="model-card" id="tabela-cluster" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">cluster</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Regra de classificação por frequência e atividade válida.</p>
+<p>Criada pela migração 0010 na <a href="entregas.html#entrega-UNID-02">UNID-02</a>, para a importação completa do TeamMove. Guarda a estrutura; a situação da carteira continua com a <a href="#demanda-CAR-01">CAR-01</a>. A frequência vem de <code>qtDays</code> e <code>criterios</code> fica vazio até a homologação.</p>
 <div class="table-wrap" role="region" aria-label="Campos de cluster" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>grupo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-grupo_cluster">grupo_cluster</a></td></tr>
@@ -1320,13 +1322,15 @@
 <details class="model-card" id="tabela-unidade_cluster" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">unidade_cluster</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Associação de uma unidade ao cluster com vigência.</p>
+<p>Criada pela migração 0010 na <a href="entregas.html#entrega-UNID-02">UNID-02</a>, para a importação completa do TeamMove. Guarda a estrutura; a situação da carteira continua com a <a href="#demanda-CAR-01">CAR-01</a>. A vigência usa <code>timestamptz</code>, como <code>usuario_unidade</code>, e o vínculo guarda a origem.</p>
 <div class="table-wrap" role="region" aria-label="Campos de unidade_cluster" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>unidade_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-unidade">unidade</a></td></tr>
 <tr><th scope="row"><code>cluster_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-cluster">cluster</a></td></tr>
-<tr><th scope="row"><code>inicio_em</code></th><td><code>date</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>fim_em</code></th><td><code>date</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Impedir sobreposição quando a regra do agrupador exigir exclusividade.</p>
+<tr><th scope="row"><code>origem</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>inicio_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>fim_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Um vínculo em aberto por unidade e cluster. Impedir sobreposição quando a regra do agrupador exigir exclusividade.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-01" title="Implementar o Cluster de Associados">CAR-01</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-jornada" data-index-item data-kind="table" data-stages="3,4">
@@ -2444,6 +2448,7 @@
 <details class="task-card" id="demanda-UNID-02" data-index-item data-kind="task" data-stages="1">
 <summary><code>UNID-02</code>Criar a listagem e a ficha de associados<span class="meta">Tela</span></summary>
 <div class="card-body"><p>Lista e ficha inicial de associados no escopo da conta.</p>
+<h4>Situação</h4><p>Parcial em 15/12/2026: a lista lê <code>unidade</code> com <code>tipo_unidade</code> e <code>grupo_unidade</code>, com busca, filtros de situação, UF, agrupador e tipo e o aviso de CNPJ repetido. A ficha junta <code>referencia_legado</code>, <code>codigo_externo_unidade</code> (com a repetição em outros associados), <code>contato</code> e as contas de <code>usuario_unidade</code> vigentes. O cadastro e a edição gravam <code>unidade</code>, com código único na organização, CNPJ conferido e versão por <code>atualizado_em</code>, e registram <code>evento_auditoria</code> (recurso <code>unidade</code>) sem valores. A migração 0010 cria <code>grupo_cluster</code>, <code>cluster</code> e <code>unidade_cluster</code>, e a lista e a ficha mostram os clusters vigentes. Ficam de fora <code>valor_campo_unidade</code>, natureza, a situação da carteira por cluster e a edição de contatos e códigos externos. Faltam o escopo por permissão (ACL-02 e ACL-04) e os testes de integração. <a href="entregas.html#entrega-UNID-02">Ver entrega</a>.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-unidade" title="Tabela proposta">unidade</a></li><li><a href="#tabela-tipo_unidade" title="Tabela proposta">tipo_unidade</a></li><li><a href="#tabela-grupo_unidade" title="Tabela proposta">grupo_unidade</a></li><li><a href="#tabela-contato" title="Tabela proposta">contato</a></li><li><a href="#tabela-valor_campo_unidade" title="Tabela proposta">valor_campo_unidade</a></li><li><a href="#consulta-acesso_efetivo" title="Contrato de consulta">Decisão de acesso</a></li><li><a href="#tabela-usuario"><code>usuario</code></a></li><li><a href="#tabela-identidade"><code>identidade</code></a></li><li><a href="#tabela-sessao"><code>sessao</code></a></li><li><a href="#tabela-usuario_equipe"><code>usuario_equipe</code></a></li><li><a href="#tabela-hierarquia_usuario"><code>hierarquia_usuario</code></a></li><li><a href="#tabela-perfil"><code>perfil</code></a></li><li><a href="#tabela-usuario_perfil"><code>usuario_perfil</code></a></li><li><a href="#tabela-usuario_unidade"><code>usuario_unidade</code></a></li><li><a href="#tabela-permissao"><code>permissao</code></a></li><li><a href="#tabela-perfil_permissao"><code>perfil_permissao</code></a></li><li><a href="#tabela-regra_visibilidade"><code>regra_visibilidade</code></a></li><li><a href="#tabela-restricao_perfil"><code>restricao_perfil</code></a></li><li><a href="#tabela-perfil_tipo_atividade"><code>perfil_tipo_atividade</code></a></li></ul>
 <a class="task-source" href="index.html#UNID-02">Abrir tarefa no roadmap</a>
 </div></details>
