@@ -28,6 +28,90 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-PERF-02" data-tarefa="PERF-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-PERF-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-PERF-02-titulo"><a class="entrega-codigo" href="index.html#PERF-02">PERF-02</a> Administração de perfis</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>O que foi entregue</h3>
+            <p>Catálogo com busca, hierarquia, lista e contagem de vínculos. A Conta Dev pode cadastrar perfis e editar nome, cor, pai e situação no ambiente local. Permissões, visualizações, atividades e restrições do TeamMove estão disponíveis como configuração importada.</p>
+            <h3>O que falta para concluir</h3>
+            <p>Homologar a autorização por perfil e escopo, a edição das marcações e a duplicação completa. A carga local foi repetida sem alterações. A checagem de tipos, os testes com dados fictícios e o acesso pelo Chrome local passaram.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#PERF-02" aria-label="Ver demanda PERF-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-PERF-02">Ficha de dados</a>
+          </div>
+        </article>
+      </li>
+      <li class="entrega" id="entrega-USR-03" data-tarefa="USR-03" data-resultado="parcial">
+        <article aria-labelledby="entrega-USR-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-USR-03-titulo"><a class="entrega-codigo" href="index.html#USR-03">USR-03</a> Cadastro, edição e desativação de usuários</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>O cadastro de usuários está completo na tela e na API: <strong>Novo usuário</strong> cadastra a pessoa com perfis, unidades e responsável, e a edição troca esses vínculos e ativa ou desativa a conta. Remover um vínculo encerra a vigência e mantém o histórico, e cada gravação fica na auditoria. Os campos do formulário ganharam o padrão visual do projeto, e não parecem mais desabilitados. As checagens de tipos passaram. Os testes automatizados e a conferência no navegador ficam para quando o responsável pedir.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Rodar os testes</strong> da criação e da troca de vínculos, com histórico, auditoria, ciclo de responsável, conta em uso e outra organização, e conferir a tela no navegador.</li>
+              <li><strong>Regra de quem cadastra e edita, com a <a href="index.html#ACL-02">ACL-02</a> e a <a href="index.html#ACL-04">ACL-04</a>.</strong> Hoje só a Conta Dev do ambiente local grava.</li>
+              <li><strong>Confirmar com a operação</strong> se a conta cadastrada pela tela é do tipo interno.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#USR-03" aria-label="Ver demanda USR-03">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Em Configurações › Usuários, quem administra vê <strong>Novo usuário</strong> e, ao clicar numa pessoa, abre o formulário de edição. O formulário tem Identificação (nome, nome curto e e-mail de contato), Perfis e unidades (etiquetas com remover e um seletor com busca para adicionar), Hierarquia (o responsável, entre as contas ativas fora da equipe da pessoa) e Controle de acesso (um interruptor para ativar ou desativar). Os itens do TeamMove ainda sem contrato estão juntos em <strong>Em preparação</strong>. A conta nasce sem login, e o convite chega com a LOGIN-05. Desativar encerra as sessões e mantém os vínculos. A conta em uso não pode se desativar nem ficar sem perfil e unidade ativos. A ficha de consulta, com o histórico dos vínculos, continua disponível pelo formulário.</dd></div>
+              <div><dt>Verificação</dt><dd>Checagem de tipos do web e da API aprovada. Testes e roteiro no navegador adiados a pedido do responsável.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. A regra definitiva de quem grava depende da ACL-02 e da ACL-04.</dd></div>
+              <div><dt>Pendências</dt><dd>Foto, telefones, agrupadores, ERP e códigos de API, whitelabel, licenças, senha e boas-vindas ainda não têm contrato. O e-mail de contato pode se repetir, como no legado, e a repetição vai para a conciliação. Nenhuma tabela foi alterada nesta etapa.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#USR-03">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/USR-03.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#usuarios">Telas de usuários</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#usuarios">Rotas de usuários</a> <a href="estrutura-banco.html#demanda-USR-03">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
+      <li class="entrega" id="entrega-USR-04" data-tarefa="USR-04" data-resultado="parcial">
+        <article aria-labelledby="entrega-USR-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-USR-04-titulo"><a class="entrega-codigo" href="index.html#USR-04">USR-04</a> Vincular perfis, unidades e responsáveis</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>O responsável de cada pessoa já é guardado, com histórico, e aparece na lista, na ficha e no organograma, como no TeamMove. O critério de aceite pede também que um operador autorizado associe e remova vínculos pela tela, que o servidor recuse a atribuição fora do alcance de quem atribui e que a alteração fique na auditoria. Isso depende do cadastro de usuários e do modelo de autorização, ainda abertos.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Associar, trocar e remover pela ficha: feito com a <a href="#entrega-USR-03">USR-03</a> em 15/12/2026.</strong> Responsável, perfil e unidade, com auditoria. Faltam os testes dessa troca.</li>
+              <li><strong>Recusar a atribuição fora do alcance, com a <a href="index.html#ACL-02">ACL-02</a>, a <a href="index.html#PERF-02">PERF-02</a> e a <a href="index.html#UNID-03">UNID-03</a>.</strong> O servidor passa a recusar o perfil, a unidade ou o responsável que o operador não pode atribuir.</li>
+              <li><strong>Esclarecer com a operação os 19 usuários cujo responsável não está na lista do TeamMove.</strong></li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#USR-04" aria-label="Ver demanda USR-04">Ver demanda</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>O banco ganhou o responsável de cada conta, com início e fim: trocar de responsável encerra o anterior e mantém o histórico. Cada pessoa tem um responsável por vez, nunca a si mesma, e o banco recusa qualquer volta na cadeia. A importação do TeamMove passou a trazer o responsável: no banco local, 1.615 pessoas ganharam responsável. Na lista de usuários, a coluna Responsável leva à ficha dele, e a ficha mostra o responsável atual, os anteriores e a equipe direta. A visão em árvore virou o organograma do TeamMove: um quadro com zoom, arraste, minimapa e tela cheia, que abre nos primeiros níveis. Cada gestor tem um botão para abrir ou esconder a equipe, quem não tem equipe fica em colunas abaixo do gestor, e a busca destaca e mostra a pessoa procurada. A tela de Usuários ocupa a largura disponível, com 16 a 24 px de margem lateral. A checagem de tipos e os 50 testes do web passaram após o ajuste.</dd></div>
+              <div><dt>Verificação</dt><dd>Um roteiro no Chrome, em tela larga e de celular, com os 1.631 usuários ativos do banco local, conferiu a coluna Responsável, a árvore, abrir e esconder equipes, abrir tudo, a busca, a tela cheia, o minimapa, a ficha a partir da árvore e o caminho de volta: 19 verificações aprovadas. O roteiro achou dois problemas, já corrigidos: o clique no nome e no botão dos nós não funcionava, e no celular um botão cobria outro. Foram 286 testes automatizados, 58 testes do banco e 27 testes da API com o banco, todos aprovados. O banco recusou todos os ciclos testados, inclusive em gravações simultâneas.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. A conclusão depende da USR-03, da ACL-02, da PERF-02 e da UNID-03.</dd></div>
+              <div><dt>Decisões</dt><dd>Em 15/12/2026, o responsável escolheu o organograma em quadro, como no TeamMove. Ficam para aceite: o responsável com histórico, no mesmo modelo dos vínculos de perfil e unidade; a importação do responsável do TeamMove para o banco local; e as colunas de até 10 pessoas para quem não tem equipe, com o organograma abrindo até cerca de 120 pessoas.</dd></div>
+              <div><dt>Pendências</dt><dd>A hierarquia ainda não muda o que cada pessoa vê; isso depende da regra de acesso da <a href="index.html#ACL-04">ACL-04</a>. As equipes esperam o cadastro próprio. Rever o desempenho da árvore com o volume de todas as organizações. Conferir o organograma com leitor de tela. Tabela nova: hierarquia_usuario.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#USR-04">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/USR-04.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#usuarios">Telas de usuários</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#usuarios">Rotas de usuários</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/banco.md#hierarquia-de-responsaveis">Hierarquia no banco</a> <a href="estrutura-banco.html#demanda-USR-04">Estrutura de banco</a> <a href="estrutura-banco.html#tabela-hierarquia_usuario">Tabela hierarquia_usuario</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-BASE-07" data-tarefa="BASE-07" data-resultado="parcial">
         <article aria-labelledby="entrega-BASE-07-titulo">
           <header class="entrega-topo">
@@ -51,10 +135,10 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Um comando de desenvolvimento entra no TeamMove só para leitura e grava os perfis e os usuários no banco da máquina, com o perfil de cada um. Repetir o comando atualiza os dados sem duplicar. A primeira execução mostrou que o formato real das consultas de usuários e perfis é diferente do que estava documentado, e a documentação foi corrigida. Foram importados 106 perfis, 86 deles com perfil pai, e 1.634 usuários, 5 desativados, sem nenhum registro recusado. A lista de usuários passou a mostrar os dados reais.</dd></div>
-              <div><dt>Verificação</dt><dd>A segunda execução atualizou os mesmos 106 perfis e 1.634 usuários, sem criar nenhum registro novo. A tela de usuários, aberta com a Conta Dev, mostrou 1.631 contas ativas. Os testes usam apenas dados fictícios: 11 de unidade e 2 de gravação num banco descartável. Foram 267 testes automatizados aprovados, e a verificação de segredos não encontrou problemas. O comando é recusado fora do ambiente de desenvolvimento.</dd></div>
+              <div><dt>Resultado</dt><dd>Um comando de desenvolvimento entra no TeamMove só para leitura e grava os perfis e os usuários no banco da máquina, com o perfil de cada um. Repetir o comando atualiza os dados sem duplicar. A primeira execução mostrou que o formato real das consultas de usuários e perfis é diferente do que estava documentado, e a documentação foi corrigida. Foram importados 106 perfis, 86 deles com perfil pai, e 1.634 usuários, 5 desativados, sem nenhum registro recusado. A lista de usuários passou a mostrar os dados reais. O ensaio do catálogo básico de unidades também foi executado localmente. A carga repetida preservou os IDs, e a retirada da carga fictícia aguarda conciliação dos vínculos das contas de desenvolvimento.</dd></div>
+              <div><dt>Verificação</dt><dd>A segunda execução atualizou os mesmos 106 perfis e 1.634 usuários, sem criar nenhum registro novo. A tela de usuários, aberta com a Conta Dev, mostrou 1.631 contas ativas. Os testes usam apenas dados fictícios: 11 de unidade e 2 de gravação num banco descartável. Foram 267 testes automatizados aprovados, e a verificação de segredos não encontrou problemas. O comando é recusado fora do ambiente de desenvolvimento. O ensaio de unidades passou pela checagem de tipos, por 26 testes unitários, 59 testes do banco descartável e 28 testes de integração da API.</dd></div>
               <div><dt>Decisões</dt><dd>Em 15/12/2026, o responsável autorizou importar os dados reais de usuários e perfis só para o banco local de desenvolvimento. Esses dados não vão para commits, testes nem para este painel. A pedido dele, as contas fictícias do banco local foram removidas antes da importação, menos a Conta Dev. Uma conta fictícia ficou porque é autora de um registro de auditoria, que não pode ser apagado.</dd></div>
-              <div><dt>Pendências</dt><dd>O responsável de cada usuário já vem do TeamMove, mas só pode ser gravado com a hierarquia da <a href="index.html#USR-04">USR-04</a>. Cargo, tipo, vendedor e código de API não vêm na consulta de usuários. A foto do usuário ainda não tem onde ser guardada. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Pendências</dt><dd>O responsável de cada usuário passou a ser gravado com a hierarquia da <a href="#entrega-USR-04">USR-04</a>. Cargo, tipo, vendedor e código de API não vêm na consulta de usuários. A foto do usuário ainda não tem onde ser guardada. Nenhuma tabela foi alterada.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#BASE-07">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/BASE-07.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/banco.md#importacao-do-teammove">Comando de importação</a> <a href="estrutura-banco.html#demanda-BASE-07">Estrutura de banco</a></dd></div>
             </dl>
           </details>
@@ -69,11 +153,10 @@
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
             <h3>Por que ficou parcial</h3>
-            <p>A lista e a ficha de usuários estão prontas no web, com busca, filtros, paginação e os campos essenciais, e foram conferidas com a API e o banco de teste. O critério de aceite também pede que quem não tem permissão deixe de consultar as telas depois da integração com o controle de acesso, que ainda não existe. O responsável de cada pessoa depende da hierarquia entre usuários.</p>
+            <p>A lista e a ficha de usuários estão prontas no web, com busca, filtros, paginação e os campos essenciais, e foram conferidas com a API e o banco de teste. O critério de aceite também pede que quem não tem permissão deixe de consultar as telas depois da integração com o controle de acesso, que ainda não existe. O responsável de cada pessoa e a visão em árvore chegaram com a <a href="#entrega-USR-04">USR-04</a>.</p>
             <h3>O que falta para concluir</h3>
             <ol>
               <li><strong>Aplicar a permissão por perfil, com a <a href="index.html#ACL-04">ACL-04</a>.</strong> Definir quem consulta usuários e com qual alcance (a organização inteira ou só a própria equipe). A API passa a recusar a lista e a ficha para quem não pode.</li>
-              <li><strong>Mostrar o responsável, com a <a href="index.html#USR-04">USR-04</a>.</strong> A coluna da lista e o campo da ficha dependem da hierarquia entre usuários.</li>
             </ol>
           </section>
           <div class="entrega-acoes">
@@ -82,11 +165,11 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Configurações virou a central do TeamMove, com busca, as quatro áreas e os 13 itens: Usuários abre a lista, e os demais mostram a tarefa que os entrega. Em Configurações › Usuários, o web lista as contas da organização. A busca procura por nome, e-mail ou cargo, sem diferenciar acentos, e há filtros por situação, perfil e unidade. Os filtros ficam no endereço, então o link, o recarregar e o voltar do navegador mantêm a lista. A tela segue a distribuição do TeamMove: busca larga, o botão Novo usuário (que chega com a USR-03) e a troca entre lista e cartões. Abaixo do nome aparece o perfil, com a cor dele. No celular, a lista é sempre em cartões. A paginação segue o modelo do TeamMove e virou o padrão do projeto: números das páginas com reticências, Anterior e Próxima e 50 itens por página, com 25 e 100 no seletor. A ficha mostra os dados da conta, a situação do login e o último acesso, e os perfis e as unidades vigentes e encerrados. Uma conta de outra organização não aparece. A API ganhou três rotas de consulta.</dd></div>
-              <div><dt>Verificação</dt><dd>Um roteiro no Chrome, em tela larga e de celular, contra a API e um banco de teste conferiu a lista, a busca, os filtros, a lista vazia, a página inexistente, o voltar do navegador, as fichas, a troca entre lista e cartões e a conta sem vínculo: 28 verificações aprovadas. Com 36 contas, a paginação mostrou 25 e 11 linhas. A central de Configurações passou por mais 13 verificações. A nova paginação foi conferida com os 1.631 usuários importados no banco local: 19 verificações aprovadas. Foram 256 testes automatizados, 50 testes do banco e 24 testes da API com o banco, todos aprovados.</dd></div>
-              <div><dt>Impedimento</dt><dd>Nenhum para o código. A conclusão depende da ACL-04 e da USR-04.</dd></div>
+              <div><dt>Resultado</dt><dd>Configurações virou a central do TeamMove, com busca, as quatro áreas e os 13 itens: Usuários abre a lista, e os demais mostram a tarefa que os entrega. Em Configurações › Usuários, o web lista as contas da organização. A busca procura por nome, e-mail ou cargo, sem diferenciar acentos, e há filtros por situação, perfil e unidade. Os filtros ficam no endereço, então o link, o recarregar e o voltar do navegador mantêm a lista. A tela segue a distribuição do TeamMove: busca larga, o botão Novo usuário (que chega com a USR-03) e a troca entre lista e cartões. Abaixo do nome aparece o perfil, com a cor dele. No celular, a lista é sempre em cartões. A paginação segue o modelo do TeamMove e virou o padrão do projeto: números das páginas com reticências, Anterior e Próxima e 50 itens por página, com 25 e 100 no seletor. A ficha mostra os dados da conta, a situação do login e o último acesso, e os perfis e as unidades vigentes e encerrados. Uma conta de outra organização não aparece. A API ganhou três rotas de consulta. Veja a <a href="estrutura-banco.html#demanda-USR-02">ficha de dados</a>. Os quatro cabeçalhos ordenam toda a lista antes da paginação. Cliques sucessivos alternam entre crescente, decrescente e padrão. Os seletores de situação, perfil, unidade e itens por página têm busca dentro do menu, padrão adotado para o web.</dd></div>
+              <div><dt>Verificação</dt><dd>Um roteiro no Chrome, em tela larga e de celular, contra a API e um banco de teste conferiu a lista, a busca, os filtros, a lista vazia, a página inexistente, o voltar do navegador, as fichas, a troca entre lista e cartões e a conta sem vínculo: 28 verificações aprovadas. Com 36 contas, a paginação mostrou 25 e 11 linhas. A central de Configurações passou por mais 13 verificações. A nova paginação foi conferida com os 1.631 usuários importados no banco local: 19 verificações aprovadas. Foram 256 testes automatizados, 50 testes do banco e 24 testes da API com o banco, todos aprovados. A ordenação passou na checagem de tipos, em 240 testes de contratos, web e API e em 28 testes da API com o banco fictício. Para os seletores, passaram a checagem de tipos, os 51 testes do web e um roteiro no Chrome com dados fictícios, por teclado e em tela de celular.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. A conclusão depende da ACL-04.</dd></div>
               <div><dt>Decisões aprovadas</dt><dd>Aprovadas em 15/12/2026: até a ACL-04, toda conta liberada consulta os usuários da própria organização. O responsável aparece em preparação até a USR-04. As telas ficam só no web, como no TeamMove. A lista abre com as contas ativas. A busca não diferencia acentos e não usa índice por enquanto. Os filtros mostram todos os perfis e unidades, com os inativos marcados. O endereço é /configuracoes/usuarios, como no TeamMove. A central de Configurações traz os 13 itens do TeamMove, e os que ainda não têm tela mostram a tarefa que os entrega. A paginação no modelo do TeamMove é o padrão de todas as listas.</dd></div>
-              <div><dt>Pendências</dt><dd>Cadastro e edição chegam na <a href="index.html#USR-03">USR-03</a>. As visões em árvore e cartões do TeamMove ficam para depois da USR-04. Atributos de Usuários ainda não tem tarefa no roadmap. Rever o desempenho com o volume real. Conferir com leitor de tela. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Pendências</dt><dd>Cadastro e edição chegam na <a href="index.html#USR-03">USR-03</a>. O responsável e a árvore foram entregues na <a href="#entrega-USR-04">USR-04</a>. Atributos de Usuários ainda não tem tarefa no roadmap. Rever o desempenho com o volume real. Conferir com leitor de tela. Nenhuma tabela foi alterada.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#USR-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/USR-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#usuarios">Telas de usuários</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#usuarios">Rotas de usuários</a> <a href="estrutura-banco.html#demanda-USR-02">Estrutura de banco</a></dd></div>
             </dl>
           </details>
