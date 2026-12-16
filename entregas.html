@@ -337,14 +337,15 @@
           <header class="entrega-topo">
             <h2 id="entrega-LOGIN-05-titulo"><a class="entrega-codigo" href="index.html#LOGIN-05">LOGIN-05</a> Operar ativação, recuperação e revogação</h2>
             <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
             <h3>Por que ficou parcial</h3>
             <p>No web, uma conta cadastrada já pode receber o convite, criar a senha, recuperar o acesso e ter as sessões encerradas ou o acesso revogado. Como o envio de e-mail ficou para depois, por decisão do responsável, o link aparece na tela para quem administra copiar e entregar à pessoa. Cada ação fica na auditoria, sem guardar o link. As checagens de tipos passaram. Os testes automatizados e a conferência no navegador ainda faltam, e a recuperação pelo app ficou para depois, por decisão do responsável.</p>
+            <p>Em 16/12/2026, a pessoa passou a trocar a própria senha e a encerrar as próprias sessões em <strong>Alterar senha</strong>, no menu da conta.</p>
             <h3>O que falta para concluir</h3>
             <ol>
-              <li><strong>Rodar os testes</strong> de ativação, recuperação, link vencido, usado e substituído, conta desativada, revogação, encerramento de sessões e conta sem permissão, e conferir as telas no navegador e no app.</li>
+              <li><strong>Rodar os testes</strong> de ativação, recuperação, link vencido, usado e substituído, conta desativada, revogação, encerramento de sessões, troca da própria senha e conta sem permissão, e conferir as telas no navegador e no app.</li>
               <li><strong>Levar "Esqueci minha senha" ao app, quando o app voltar à pauta.</strong> Por decisão do responsável em 15/12/2026, o app fica para depois; até lá, ele orienta a procurar um administrador.</li>
               <li><strong>Enviar os links por e-mail, com a <a href="index.html#BASE-05">BASE-05</a>.</strong> Até lá, fora do ambiente de desenvolvimento, só quem administra gera o link.</li>
             </ol>
@@ -359,8 +360,9 @@
               <div><dt>Resultado</dt><dd>Na edição do usuário, a seção <strong>Acesso à plataforma</strong> mostra a situação do login, as sessões abertas e o link pendente, e tem <strong>Gerar link de ativação</strong>, <strong>Gerar link de recuperação</strong>, <strong>Encerrar sessões</strong> e <strong>Revogar acesso</strong>. O link aparece completo, com o vencimento e o botão <strong>Copiar</strong>. A pessoa abre o link, vê de quem é a conta, cria a senha com as regras marcadas enquanto digita e segue para a entrada com o e-mail preenchido. <strong>Esqueci minha senha</strong>, na entrada do web, abre o pedido do link; em desenvolvimento, o link aparece ali mesmo. O link vale uma vez: 72 horas para ativação e 30 minutos para recuperação, e um link novo cancela o anterior. Redefinir a senha encerra todas as sessões. Revogar tira o login e mantém a conta e o histórico. A documentação explica desligamento, reativação e o que fazer com um aparelho perdido.</dd></div>
               <div><dt>Verificação</dt><dd>Checagem de tipos do web, da API e do app aprovada, e pacote de contratos compilado. Testes e roteiro no navegador adiados a pedido do responsável.</dd></div>
               <div><dt>Decisão</dt><dd>Em 15/12/2026, o responsável decidiu deixar o envio de e-mail para depois e mostrar o link na tela. O link não vai para o log da API.</dd></div>
-              <div><dt>Impedimento</dt><dd>Nenhum para o código. O envio de e-mail depende da hospedagem da BASE-05, A regra de quem administra foi aplicada pela ACL-04: Usuários › Inserir/Editar na conta alvo.</dd></div>
-              <div><dt>Pendências</dt><dd>Recuperação no app, alteração de senha com sessão e encerrar as próprias sessões. Nenhuma tabela foi alterada; a ficha do usuário ganhou as sessões abertas e o link pendente.</dd></div>
+              <div><dt>Impedimento</dt><dd>Nenhum para o código. O envio de e-mail depende da hospedagem da BASE-05. A regra de quem administra foi aplicada pela ACL-04: Usuários › Inserir/Editar na conta alvo.</dd></div>
+              <div><dt>Própria conta</dt><dd>Em 16/12/2026, a área <strong>Alterar senha</strong> passou a trocar a senha com a senha atual e a listar as sessões abertas, com <strong>Encerrar</strong> em cada uma e <strong>Encerrar as outras</strong>. Na troca, só a sessão em uso continua. A senha atual errada conta como tentativa de entrada e bloqueia a conta na quinta vez. Conferido com a base fictícia: sessões encerradas deixam de valer, a senha antiga é recusada e o bloqueio funciona.</dd></div>
+              <div><dt>Pendências</dt><dd>Recuperação no app e envio de e-mail. Nenhuma tabela foi alterada.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-05">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-05.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autenticacao.md#operacao">Operação do acesso</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#acesso-usuario">Rotas de acesso</a> <a href="estrutura-banco.html#demanda-LOGIN-05">Estrutura de banco</a></dd></div>
             </dl>
           </details>
@@ -371,11 +373,12 @@
           <header class="entrega-topo">
             <h2 id="entrega-PERF-02-titulo"><a class="entrega-codigo" href="index.html#PERF-02">PERF-02</a> Administração de perfis</h2>
             <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
             <h3>O que foi entregue</h3>
             <p>Catálogo com busca, hierarquia, lista e contagem de vínculos. Quem tem Usuários › Inserir/Editar com alcance da organização cadastra perfis e edita nome, cor, pai e situação (regra da ACL-04). Permissões, visualizações, atividades e restrições do TeamMove estão disponíveis como configuração importada.</p>
+            <p>O ajuste visual reuniu <strong>Usuários</strong> e <strong>Novo perfil</strong> no cabeçalho, destacou a visualização ativa e deu mais espaço ao cadastro em telas largas. Em telas estreitas, catálogo e cadastro ficam empilhados. O build e os 51 testes web passaram. No Chrome com perfis fictícios, foram conferidos o layout de 320 a 1440 px, a abertura do cadastro e a sessão de consulta.</p>
             <h3>O que falta para concluir</h3>
             <p>Homologar a autorização por perfil e escopo, a edição das marcações e a duplicação completa. A carga local foi repetida sem alterações. A checagem de tipos, os testes com dados fictícios e o acesso pelo Chrome local passaram.</p>
           </section>
