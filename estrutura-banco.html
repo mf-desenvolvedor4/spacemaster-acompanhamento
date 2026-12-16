@@ -2417,7 +2417,7 @@
 <details class="task-card" id="demanda-PERF-04" data-index-item data-kind="task" data-stages="1">
 <summary><code>PERF-04</code>Carregar os 63 perfis de referência<span class="meta">Carga</span></summary>
 <div class="card-body"><p>Carregar os 63 perfis de referência preservando hierarquia e identidade de origem.</p>
-<p>O catálogo já carregado confere com a API oficial em ID, estado e pai. A conferência dos 63 nomes do inventário histórico encontrou duas ambiguidades. A carga preserva a identidade pela referência de origem.</p>
+<p>O catálogo já carregado confere com a API oficial em ID, estado e pai. A conferência dos 63 nomes do inventário histórico encontrou duas ambiguidades, resolvidas pelas permissões mais próximas das de perfis parecidos: Associado Ourinhos ficou com o ID 57 e Associado Maceió, com o ID 103. A carga preserva a identidade pela referência de origem.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-perfil" title="Tabela proposta">perfil</a></li><li><a href="#tabela-referencia_legado" title="Tabela proposta">referencia_legado</a></li></ul>
 <a class="task-source" href="index.html#PERF-04">Abrir tarefa no roadmap</a>
 <a class="task-source" href="entregas.html#entrega-PERF-04">Abrir registro da entrega</a>
@@ -2446,7 +2446,9 @@
 <summary><code>ACL-03</code>Migrar marcações e validar a regra efetiva<span class="meta">Carga</span></summary>
 <div class="card-body"><p>Concilia marcações, homônimos e exceções. Preserva o valor de origem.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-perfil_permissao" title="Tabela proposta">perfil_permissao</a></li><li><a href="#tabela-perfil_tipo_atividade" title="Tabela proposta">perfil_tipo_atividade</a></li><li><a href="#tabela-evento_auditoria" title="Tabela proposta">evento_auditoria</a></li><li><a href="#tabela-referencia_legado" title="Tabela proposta">referencia_legado</a></li></ul>
+<h4>Situação</h4><p>Parcial em 16/12/2026. Cada caso de <code>conciliacao_permissao</code> tem uma decisão registrada na matriz de permissões. Ação com grupo desmarcado, item sem marca e chave fora do formulário negam. A carga <code>--permissoes</code> é desfeita se algum desses casos resultar em acesso. Na base local, nenhum dos 957 casos com perfil é concedido. Sem tabela nova. Decididos em 16/12/2026: itens sem frente fora do escopo por enquanto, Gestão da Carteira sem aba libera as três abas, como no TeamMove, e perfis homônimos resolvidos na PERF-04.</p>
 <a class="task-source" href="index.html#ACL-03">Abrir tarefa no roadmap</a>
+<a class="task-source" href="entregas.html#entrega-ACL-03">Abrir registro da entrega</a>
 </div></details>
 <details class="task-card" id="demanda-ACL-04" data-index-item data-kind="task" data-stages="1">
 <summary><code>ACL-04</code>Aplicar as permissões na API<span class="meta">Regra</span></summary>

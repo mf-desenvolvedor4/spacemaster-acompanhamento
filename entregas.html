@@ -28,6 +28,34 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-ACL-03" data-tarefa="ACL-03" data-resultado="parcial">
+        <article aria-labelledby="entrega-ACL-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-ACL-03-titulo"><a class="entrega-codigo" href="index.html#ACL-03">ACL-03</a> Migrar marcações e validar a regra efetiva</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>Cada caso de conciliação das permissões tem uma decisão aprovada ou registrada, e nenhuma configuração ambígua resulta em acesso. Faltam os testes automatizados e a homologação com a operação.</p>
+            <h3>O que falta para concluir</h3>
+            <p>Criar os testes automatizados da trava, quando forem pedidos. Conferir com a operação, na ACL-06, as diferenças intencionais com o TeamMove em Chamados e no perfil Geral.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#ACL-03" aria-label="Ver demanda ACL-03">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-ACL-03">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A matriz de permissões passou a ter uma tabela com o tratamento de cada caso, a origem da decisão e o que falta. A carga de permissões é desfeita se uma marca ambígua resultar em acesso.</dd></div>
+              <div><dt>Verificação</dt><dd>Na base local, nenhum dos 957 casos com perfil gera concessão. A carga repetida não gravou nenhuma linha. No ensaio, a reativação forçada das chaves fora do formulário acionou a trava. A transação foi desfeita.</dd></div>
+              <div><dt>Decisões</dt><dd>Itens sem frente ficam fora do escopo por enquanto. A Gestão da Carteira segue o TeamMove: sem aba marcada, as três abas ficam liberadas. Os perfis homônimos ficam com as permissões mais próximas das de perfis parecidos (<a href="index.html#PERF-04">PERF-04</a>).</dd></div>
+              <div><dt>Pendências</dt><dd>Testes automatizados e conferência das diferenças com o TeamMove na <a href="index.html#ACL-06">ACL-06</a>.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-PERF-04" data-tarefa="PERF-04" data-resultado="parcial">
         <article aria-labelledby="entrega-PERF-04-titulo">
           <header class="entrega-topo">
@@ -37,9 +65,9 @@
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
             <h3>Por que ficou parcial</h3>
-            <p>Os perfis já carregados no banco local foram conferidos com a API oficial. Dois nomes do inventário histórico têm mais de um candidato na origem e exigem confirmação pela operação.</p>
+            <p>Os perfis já carregados no banco local foram conferidos com a API oficial. Os 63 nomes do inventário têm um ID de origem cada. Os dois nomes com mais de um candidato foram resolvidos pelas permissões mais próximas das de perfis parecidos: Associado Ourinhos ficou com o ID 57 e Associado Maceió, com o ID 103. Falta o ensaio em homologação.</p>
             <h3>O que falta para concluir</h3>
-            <p>Conferir as correspondências com a operação, registrar as exceções e repetir a carga da amostra em homologação para confirmar que os IDs e a hierarquia foram preservados.</p>
+            <p>Repetir a carga da amostra em homologação, quando o ambiente da BASE-05 existir, para confirmar que os IDs e a hierarquia foram preservados.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#PERF-04" aria-label="Ver demanda PERF-04">Ver demanda</a>
