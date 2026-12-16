@@ -275,7 +275,7 @@
             <p>Cada conta ganhou o escopo de unidade do TeamMove: o vínculo conta–unidade é importado do portfólio de cada conta, a ficha do associado mostra as pessoas e a ficha do usuário mostra as unidades. A mesma pessoa pode ter vínculo com várias unidades, e o encerrado é desconsiderado. O escopo já vale na autorização da API desde a <a href="#entrega-ACL-04">ACL-04</a>: uma conta da unidade A não lê a unidade B. Faltam os testes entre unidades e o papel do vínculo.</p>
             <h3>O que falta para concluir</h3>
             <ol>
-              <li><strong>Testar o acesso entre unidades</strong> na <a href="index.html#UNID-04">UNID-04</a>. O escopo por unidade já está aplicado na API pela <a href="#entrega-ACL-04">ACL-04</a>.</li>
+              <li><strong>Conferir o acesso entre unidades nos clientes</strong> na <a href="index.html#UNID-04">UNID-04</a>. O teste da API confirmou que o fim de um vínculo retira acesso àquela unidade na sessão em uso, preservando o acesso à outra unidade e o histórico.</li>
               <li><strong>Definir o papel do vínculo</strong> (responsável, equipe de loja) com a amostra da operação; hoje entra com papel nulo.</li>
             </ol>
           </section>
@@ -304,11 +304,10 @@
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
             <h3>Por que ficou parcial</h3>
-            <p>A área <strong>Associados</strong> já funciona no web com busca, filtros, ficha, cadastro e edição. A carga local passou a incluir os contatos e códigos de API que a origem forneceu para as unidades cadastradas. A ACL-04 aplicou a regra de acesso. A homologação e os testes de integração das rotas seguem pendentes.</p>
+            <p>A área <strong>Associados</strong> funciona no web com busca, filtros, ficha, cadastro e edição. Os testes da API com dados fictícios confirmaram cadastro, edição, conflito de código repetido e consulta pela mesma chave. A ACL-04 conferiu o alcance e a visibilidade do CNPJ.</p>
             <h3>O que falta para concluir</h3>
             <ol>
-              <li><strong>Permissão aplicada pela <a href="#entrega-ACL-04">ACL-04</a>.</strong> A consulta e a gravação seguem o perfil e o alcance de cada conta, e o CNPJ segue a permissão própria. Falta o teste automatizado.</li>
-              <li><strong>Rodar os testes</strong> das cinco rotas e conferir as telas no navegador.</li>
+              <li><strong>Completar a verificação</strong> da rota de filtros e conferir as telas no navegador.</li>
               <li><strong>Homologar com amostras anonimizadas</strong> os inativos, tipos, agrupadores e códigos externos, e decidir natureza, campos personalizados, clusters e mapa.</li>
             </ol>
           </section>
@@ -386,22 +385,16 @@
           </div>
         </article>
       </li>
-      <li class="entrega" id="entrega-USR-03" data-tarefa="USR-03" data-resultado="parcial">
+      <li class="entrega" id="entrega-USR-03" data-tarefa="USR-03" data-resultado="validada">
         <article aria-labelledby="entrega-USR-03-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-USR-03-titulo"><a class="entrega-codigo" href="index.html#USR-03">USR-03</a> Cadastro, edição e desativação de usuários</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
             <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>O cadastro de usuários está completo na tela e na API: <strong>Novo usuário</strong> cadastra a pessoa com perfis, unidades e responsável, e a edição troca esses vínculos e ativa ou desativa a conta. Remover um vínculo encerra a vigência e mantém o histórico, e cada gravação fica na auditoria. Os campos do formulário ganharam o padrão visual do projeto, e não parecem mais desabilitados. As checagens de tipos passaram. Os testes automatizados e a conferência no navegador ficam para quando o responsável pedir.</p>
-            <p>Em 16/12/2026, por decisão do responsável, a conta cadastrada pela tela passou a nascer do tipo interno, e o formulário ganhou o campo <strong>Cargo</strong>, opcional.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Conferir no navegador.</strong> Os testes de integração cobrem criação, troca de vínculos, desativação, histórico e autoria da auditoria. A API recusou desativar a conta administrativa em uso e criar um ciclo de responsáveis, preservando o cadastro.</li>
-              <li><strong>Regra de quem cadastra e edita aplicada pela <a href="#entrega-ACL-04">ACL-04</a>.</strong> Grava quem tem Usuários › Inserir/Editar, só nas unidades do próprio alcance.</li>
-            </ol>
+          <section class="entrega-resumo" aria-label="Resumo da entrega validada">
+            <h3>O que foi validado</h3>
+            <p>O Chrome confirmou o cadastro de uma conta interna com cargo, a edição, a desativação e a consulta do histórico. O formulário protege a conta em uso, e os testes da API confirmam a revogação da sessão após desativação e a autoria na auditoria.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#USR-03" aria-label="Ver demanda USR-03">Ver demanda</a>
@@ -419,22 +412,16 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-USR-04" data-tarefa="USR-04" data-resultado="parcial">
+      <li class="entrega" id="entrega-USR-04" data-tarefa="USR-04" data-resultado="validada">
         <article aria-labelledby="entrega-USR-04-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-USR-04-titulo"><a class="entrega-codigo" href="index.html#USR-04">USR-04</a> Vincular perfis, unidades e responsáveis</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>O responsável de cada pessoa já é guardado, com histórico, e aparece na lista, na ficha e no organograma, como no TeamMove. O critério de aceite pede também que um operador autorizado associe e remova vínculos pela tela, que o servidor recuse a atribuição fora do alcance de quem atribui e que a alteração fique na auditoria. Isso depende do cadastro de usuários e do modelo de autorização, ainda abertos.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Associar, trocar e remover pela ficha:</strong> feito com a <a href="#entrega-USR-03">USR-03</a>. Os testes de integração confirmam troca de perfil e unidade, troca e remoção do responsável, bloqueio de ciclos, histórico e autoria na auditoria. Falta conferir a troca pela tela.</li>
-              <li><strong>Recusar a atribuição fora do alcance, com a <a href="index.html#ACL-02">ACL-02</a>, a <a href="index.html#PERF-02">PERF-02</a> e a <a href="index.html#UNID-03">UNID-03</a>.</strong> O servidor passa a recusar o perfil, a unidade ou o responsável que o operador não pode atribuir.</li>
-              <li><strong>Esclarecer com a operação os 19 usuários cujo responsável não está na lista do TeamMove.</strong></li>
-            </ol>
+          <section class="entrega-resumo" aria-label="Resumo da entrega validada">
+            <h3>O que foi validado</h3>
+            <p>O Chrome confirmou a troca de perfil, unidade e responsável e a remoção do responsável. A API recusa ciclos e a atribuição de um novo responsável fora do alcance. A conciliação dos 19 responsáveis ausentes da lista do legado continua com a operação.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#USR-04" aria-label="Ver demanda USR-04">Ver demanda</a>
