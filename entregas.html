@@ -28,6 +28,38 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-ACL-02" data-tarefa="ACL-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-ACL-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-ACL-02-titulo"><a class="entrega-codigo" href="index.html#ACL-02">ACL-02</a> Definir o modelo de autorização</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>O modelo de autorização foi definido e aprovado pelo responsável. A API libera uma ação só com a marca explícita do perfil, com o grupo marcado, e dentro do alcance da conta. Perfil independente enxerga todas as unidades, e os demais só as unidades vinculadas. Registro fora do alcance responde como inexistente (404). A decisão já existe no servidor e conferiu nos 16 casos testados com contas reais. Faltam os testes automatizados, adiados a pedido do responsável. A aplicação nas rotas é a <a href="index.html#ACL-04">ACL-04</a>.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Criar os testes automatizados</strong> da decisão e da carga do contexto, quando o responsável pedir.</li>
+              <li><strong>Confirmar com a operação</strong> que restrições de dia e horário ficam fora da V1. Hoje nenhum perfil as usa.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#ACL-02" aria-label="Ver demanda ACL-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-ACL-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>O documento <code>docs/autorizacao.md</code> define as entradas da decisão, o alcance, a regra de grupo e ação, vários perfis, tipos de atividade e as respostas, com a matriz de decisões. A migração 0012 criou <code>perfil.alcance</code>, e os 16 perfis independentes do TeamMove ficaram com alcance da organização (as 15 contas administradoras estão neles). No servidor, <code>decidir</code> e <code>decidirTipoAtividade</code> respondem permite, 403 ou 404, e <code>escopoDaAcao</code> dá o filtro das listagens. O contexto é lido do banco a cada requisição: vínculo encerrado e conta desativada valem na hora.</dd></div>
+              <div><dt>Verificação</dt><dd>A decisão rodou contra contas reais do banco local, numa transação desfeita ao final, e os 16 casos conferiram: própria unidade, outra unidade (404), perfil sem regra (403), alcance da organização, grupo desmarcado, tipo de atividade, escopos sobrepostos, vínculo de unidade e de perfil encerrados e conta desativada. A base ficou como estava. Checagens de tipos da API e do banco aprovadas. Testes automatizados adiados a pedido do responsável.</dd></div>
+              <div><dt>Decisão</dt><dd>Aprovado pelo responsável em 16/12/2026. Perfil independente alcança a organização, e a hierarquia não amplia o alcance. A ação exige o grupo marcado, e ausência de marca nega. Fora do alcance a resposta é 404, e sem a ação num registro visível, 403. A ACL-02 entrega modelo, migração e decisão no servidor, sem aplicar nas rotas.</dd></div>
+              <div><dt>Pendências</dt><dd>Aplicar nas rotas e trocar a regra provisória da Conta Dev (ACL-04). O perfil Dev Master precisa de marcas e alcance. Restrições de dia e horário, equipes, itens que ignoram a hierarquia e unidade inativa ficam registrados no modelo.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#ACL-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/ACL-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autorizacao.md">Modelo de autorização</a> <a href="estrutura-banco.html#tabela-perfil">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-ACL-01" data-tarefa="ACL-01" data-resultado="parcial">
         <article aria-labelledby="entrega-ACL-01-titulo">
           <header class="entrega-topo">
