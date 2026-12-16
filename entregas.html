@@ -28,6 +28,39 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-ACL-01" data-tarefa="ACL-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-ACL-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-ACL-01-titulo"><a class="entrega-codigo" href="index.html#ACL-01">ACL-01</a> Transformar as permissões atuais em uma matriz</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <h3>Por que ficou parcial</h3>
+            <p>As permissões do TeamMove viraram uma matriz versionada no banco. Os 138 itens da aba Permissões e o Visualizar/Inserir dos 46 tipos de atividade têm nome de origem, módulo, etapa, frente do roadmap e comportamento a validar. Os casos a reconciliar ficam destacados, e a conferência com o anexo bateu em 62 dos 63 perfis. A matriz <strong>não concede acesso</strong>. Faltam os testes automatizados, adiados a pedido do responsável, e a confirmação de cada comportamento na homologação.</p>
+            <h3>O que falta para concluir</h3>
+            <ol>
+              <li><strong>Criar os testes automatizados</strong> da carga, das regras das tabelas e da visão de conciliação, quando o responsável pedir.</li>
+              <li><strong>Decidir os 35 itens sem frente no roadmap</strong> com a operação, entre eles WhatsApp, VoIP, Projetos, Busca de empresas e Cargos.</li>
+              <li><strong>Reconciliar os casos destacados</strong> na <a href="index.html#ACL-03">ACL-03</a>: ação marcada com o grupo desmarcado, item sem marca que nasce marcado e marcas em chaves que saíram do formulário.</li>
+            </ol>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#ACL-01" aria-label="Ver demanda ACL-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-ACL-01">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A migração 0011 criou <code>permissao</code>, <code>perfil_permissao</code>, <code>tipo_atividade</code>, <code>perfil_tipo_atividade</code> e a visão <code>conciliacao_permissao</code>. A carga <code>npm run db:importar-teammove -- --permissoes</code> usa a configuração dos perfis já importada, sem nova consulta ao TeamMove. Ela gravou <strong>138 itens</strong> em 29 módulos, 25 chaves que saíram do formulário, <strong>11.251 marcas</strong> de 106 perfis, 46 tipos de atividade e 4.876 permissões por tipo. A matriz versionada (<code>docs/matriz-permissoes.md</code>) mostra cada item com o comportamento a validar. Ficaram destacados para reconciliação: 105 ações marcadas com o grupo desmarcado (22 perfis, quase todas em Chamados), 21 itens sem marca que nascem marcados, 831 marcas fora do formulário, 5 itens com pai fora do catálogo, 35 itens sem frente e 2 pares de tipos homônimos (Tarefa Simples e PLANO DE AÇÃO CRM).</dd></div>
+              <div><dt>Verificação</dt><dd>No banco local, uma segunda carga gravou zero linhas. Contra o anexo do roadmap, a aba Permissões ficou igual em 62 dos 63 perfis. O perfil Geral não tem marca em Editar briefing de chamados, que o anexo mostra marcado: o item nasce marcado, e a tela parece exibir o padrão. Os tipos de atividade ficaram iguais nos 63 perfis, com Visualizar e Inserir conferidos separadamente. Checagem de tipos do banco aprovada. Testes automatizados adiados a pedido do responsável.</dd></div>
+              <div><dt>Decisão</dt><dd>O responsável aprovou criar as quatro tabelas e importar as marcações já nesta tarefa. A aba Visualizações fica com a PERF-03. A marca de cada perfil vem de <code>profile.actionsPermissions</code>. O <code>value</code> do catálogo é o padrão de perfil novo e foi guardado à parte. A ausência de marca é preservada e não equivale a desmarcado.</dd></div>
+              <div><dt>Pendências</dt><dd>Testes automatizados. Confirmar cada comportamento na homologação (ACL-03 e ACL-06). Restrições de dias e horários ficam com a ACL-02. A matriz ainda não tem tela nem rota na API. Há dois perfis ativos com o mesmo nome (Associado Maceió), caso que fica com a PERF-04.</dd></div>
+              <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#ACL-01">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/ACL-01.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/matriz-permissoes.md">Matriz versionada</a> <a href="estrutura-banco.html#tabela-permissao">Estrutura de banco</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-UNID-03" data-tarefa="UNID-03" data-resultado="parcial">
         <article aria-labelledby="entrega-UNID-03-titulo">
           <header class="entrega-topo">
