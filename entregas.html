@@ -263,21 +263,16 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-UNID-03" data-tarefa="UNID-03" data-resultado="parcial">
+      <li class="entrega" id="entrega-UNID-03" data-tarefa="UNID-03" data-resultado="validada">
         <article aria-labelledby="entrega-UNID-03-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-UNID-03-titulo"><a class="entrega-codigo" href="index.html#UNID-03">UNID-03</a> Vincular contas às unidades do cadastro</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>Cada conta ganhou o escopo de unidade do TeamMove: o vínculo conta–unidade é importado do portfólio de cada conta, a ficha do associado mostra as pessoas e a ficha do usuário mostra as unidades. A mesma pessoa pode ter vínculo com várias unidades, e o encerrado é desconsiderado. O escopo já vale na autorização da API desde a <a href="#entrega-ACL-04">ACL-04</a>: uma conta da unidade A não lê a unidade B. Faltam os testes entre unidades e o papel do vínculo.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Conferir o acesso entre unidades nos clientes</strong> na <a href="index.html#UNID-04">UNID-04</a>. O teste da API confirmou que o fim de um vínculo retira acesso àquela unidade na sessão em uso, preservando o acesso à outra unidade e o histórico.</li>
-              <li><strong>Definir o papel do vínculo</strong> (responsável, equipe de loja) com a amostra da operação; hoje entra com papel nulo.</li>
-            </ol>
+          <section class="entrega-resumo" aria-label="Resumo da entrega validada">
+            <h3>O que foi validado</h3>
+            <p>Na API e no Chrome, a mesma sessão perdeu o acesso à unidade cujo vínculo foi encerrado e manteve acesso à outra. O histórico permaneceu na ficha. O papel dos vínculos importados depende de amostra da operação, e a verificação no app segue na UNID-04.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#UNID-03" aria-label="Ver demanda UNID-03">Ver demanda</a>
@@ -287,7 +282,7 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>A importação do TeamMove ganhou dois recortes. Com <code>--unidades --rede</code>, o catálogo passou a vir da união do portfólio de todas as contas e trouxe a rede inteira: <strong>2.218 unidades</strong> (1.424 ativas, 794 inativas), cada uma com a ficha completa. Com <code>--vinculos</code>, o portfólio de cada conta comum virou vínculo em <code>usuario_unidade</code>: <strong>9.456 vínculos</strong> para 1.474 contas, cobrindo 2.217 das 2.218 unidades. As contas administradoras e independentes, que acessam milhares de unidades pela regra do perfil, ficam de fora do vínculo por decisão do responsável. Na tela, a ficha do associado mostra as pessoas e a ficha do usuário mostra as unidades, agora preenchidas com os dados reais. A coluna <strong>Clusters</strong> da lista passou a ordenar (pelo primeiro cluster). Em resposta à falha do <code>loggedUser</code> do TeamMove, ficou documentado que a nossa API tira o escopo só da sessão, nunca de um parâmetro do cliente — a auditoria confirmou que já era assim.</dd></div>
-              <div><dt>Verificação</dt><dd>Checagens de tipos do web, da API, do app, do banco e dos contratos aprovadas, e verificação de segredos sem problemas. No banco local: a lista de associados traz 2.218 unidades, 16 UFs e 30 agrupadores; a lista, os filtros e uma amostra de 25 fichas passaram na validação de resposta do contrato, todas com pessoas vinculadas. Nenhum vínculo aberto ficou duplicado e a Conta Dev manteve perfil e unidade ativos. Nenhuma unidade ficou desconhecida ao importar os vínculos. Testes automatizados adiados a pedido do responsável.</dd></div>
+              <div><dt>Verificação</dt><dd>Checagens de tipos do web, da API, do app, do banco e dos contratos aprovadas, e verificação de segredos sem problemas. No banco local: a lista de associados traz 2.218 unidades, 16 UFs e 30 agrupadores; a lista, os filtros e uma amostra de 25 fichas passaram na validação de resposta do contrato, todas com pessoas vinculadas. Nenhum vínculo aberto ficou duplicado e a Conta Dev manteve perfil e unidade ativos. Nenhuma unidade ficou desconhecida ao importar os vínculos. Testes automatizados adiados a pedido do responsável. Passaram 39 testes de integração da API e 59 do banco com dados fictícios. No Chrome, o encerramento de um vínculo retirou acesso à unidade sem encerrar a sessão.</dd></div>
               <div><dt>Impedimento</dt><dd>Nenhum para o código. A API do TeamMove responde o portfólio de outra conta ao trocar o <code>loggedUser</code>; foi usado só com a autorização do responsável, que conduz a migração, e deve ser comunicado ao responsável pelo TeamMove.</dd></div>
               <div><dt>Pendências</dt><dd>O escopo por unidade na autorização foi aplicado pela ACL-04, e o acesso amplo dos perfis independentes virou o alcance da organização (ACL-02). Os testes entre unidades são a UNID-04. O papel do vínculo entra nulo até a definição da operação. A ficha e os vínculos no app ficam com a CAD-04. Sem migração.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#UNID-03">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/UNID-03.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/banco.md#importacao-do-teammove">Importação do TeamMove</a> <a href="estrutura-banco.html#tabela-usuario_unidade">Estrutura de banco</a></dd></div>
@@ -295,21 +290,16 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-UNID-02" data-tarefa="UNID-02" data-resultado="parcial">
+      <li class="entrega" id="entrega-UNID-02" data-tarefa="UNID-02" data-resultado="validada">
         <article aria-labelledby="entrega-UNID-02-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-UNID-02-titulo"><a class="entrega-codigo" href="index.html#UNID-02">UNID-02</a> Listagem e ficha de associados</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>A área <strong>Associados</strong> funciona no web com busca, filtros, ficha, cadastro e edição. Os testes da API com dados fictícios confirmaram cadastro, edição, conflito de código repetido e consulta pela mesma chave. A ACL-04 conferiu o alcance e a visibilidade do CNPJ.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Completar a verificação</strong> da rota de filtros e conferir as telas no navegador.</li>
-              <li><strong>Homologar com amostras anonimizadas</strong> os inativos, tipos, agrupadores e códigos externos, e decidir natureza, campos personalizados, clusters e mapa.</li>
-            </ol>
+          <section class="entrega-resumo" aria-label="Resumo da entrega validada">
+            <h3>O que foi validado</h3>
+            <p>No Chrome com dados fictícios, foi possível cadastrar, editar e consultar o associado pela mesma ficha. A lista refletiu a inativação e o cadastro com identificador repetido mostrou o aviso de conflito. Os testes da API também conferiram os filtros de UF. A paridade dos campos complementares segue com a operação.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#UNID-02" aria-label="Ver demanda UNID-02">Ver demanda</a>
@@ -319,7 +309,7 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>No menu <strong>Associados</strong>, a lista segue a tela do TeamMove: busca por nome, razão social, identificador, cidade ou CNPJ, filtros de situação (ativos por padrão), UF, agrupador e tipo de unidade, e as colunas Identificador, Nome, UF, Cidade e Agrupador, que ordenam a lista. Os selos <strong>Inativo</strong> e <strong>CNPJ repetido</strong> aparecem ao lado do nome. A ficha mostra cadastro, endereço, identificadores com a origem no TeamMove, contatos e pessoas vinculadas, e avisa quando o CNPJ ou um código externo está em outro associado, com link para ele. Quem administra cadastra e edita: o identificador é único, o CNPJ é conferido e uma edição feita por outra pessoa no meio do caminho é recusada. Cada gravação fica na auditoria, sem os valores.</dd></div>
-              <div><dt>Verificação</dt><dd>Checagem de tipos do web, da API e do app aprovada. A importação do TeamMove passou a trazer tipos, agrupadores e a ficha completa de cada associado (razão social, CNPJ, e-mail, endereço e coordenadas) e foi executada no banco local: 16 associados, 7 tipos, 30 agrupadores e os clusters (1 grupo, 4 clusters e 3 associados com cluster, que aparecem na coluna Clusters e na ficha), sem alteração na repetição. A migração 0010 criou as tabelas de cluster. Os registros fictícios saíram do banco local, e a Conta Dev passou para o perfil Dev Master, com as mesmas características da Direção fictícia. As rotas foram conferidas com os 16 associados reais, e as gravações, numa transação desfeita no fim, sem deixar dados. Testes automatizados e roteiro no navegador adiados a pedido do responsável. Depois, na UNID-03, o catálogo foi ampliado para a rede inteira (2.218 unidades).</dd></div>
+              <div><dt>Verificação</dt><dd>Checagem de tipos do web, da API e do app aprovada. A importação do TeamMove passou a trazer tipos, agrupadores e a ficha completa de cada associado (razão social, CNPJ, e-mail, endereço e coordenadas) e foi executada no banco local: 16 associados, 7 tipos, 30 agrupadores e os clusters (1 grupo, 4 clusters e 3 associados com cluster, que aparecem na coluna Clusters e na ficha), sem alteração na repetição. A migração 0010 criou as tabelas de cluster. Os registros fictícios saíram do banco local, e a Conta Dev passou para o perfil Dev Master, com as mesmas características da Direção fictícia. As rotas foram conferidas com os 16 associados reais, e as gravações, numa transação desfeita no fim, sem deixar dados. Depois, na UNID-03, o catálogo foi ampliado para a rede inteira (2.218 unidades). Passaram 39 testes de integração da API e 59 do banco com dados fictícios. No Chrome, cadastro, edição, inativação, busca e conflito de identificador foram conferidos.</dd></div>
               <div><dt>Impedimento</dt><dd>Nenhum para o código. A permissão foi aplicada pela ACL-04.</dd></div>
               <div><dt>Pendências</dt><dd>A situação da carteira em cada cluster segue com a CAR-01. Telefone, participação, metragem e o código de referência do agrupador vêm do TeamMove, mas ainda não têm lugar no modelo. Natureza, campos personalizados, clusters, edição de contatos e de códigos externos, mapa e geocodificação ainda não têm contrato. A busca e a ficha no app ficam com a CAD-04. A migração 0010 criou grupo_cluster, cluster e unidade_cluster.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#UNID-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/UNID-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/interfaces.md#associados">Telas de associados</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#associados">Rotas de associados</a> <a href="estrutura-banco.html#demanda-UNID-02">Estrutura de banco</a></dd></div>
