@@ -553,14 +553,35 @@
 <h4>Integridade e validação</h4><p>Criada na UNID-01. O contato pertence à ficha de uma unidade da mesma organização. A carga preserva o estado ativo e guarda o ID em <code>referencia_legado</code> (entidade <code>contato</code>). IDs repetidos na origem precisam de revisão. <a href="#demanda-UNID-02">Ver carga local na UNID-02</a>.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-BASE-07" title="Validar o modelo com amostras anonimizadas">BASE-07</a></li><li><a href="#demanda-BASE-08" title="Montar a base fictícia de referência">BASE-08</a></li><li><a href="#demanda-UNID-02" title="Criar a listagem e a ficha de associados">UNID-02</a></li><li><a href="#demanda-CAD-03" title="Consolidar a ficha do associado">CAD-03</a></li><li><a href="#demanda-CAD-04" title="Levar a busca e a ficha ao app">CAD-04</a></li><li><a href="#demanda-VIS-05" title="Executar visitas no app">VIS-05</a></li><li><a href="#demanda-FIN-05" title="Mostrar os títulos na ficha">FIN-05</a></li><li><a href="#demanda-COMP-04" title="Entregar a consulta de compras">COMP-04</a></li><li><a href="#demanda-MIG-06" title="Associados e contatos">MIG-06</a></li></ul>
 </div></details></div></section>
-<section class="group" id="dominio-tipos-atividade" data-group aria-labelledby="dominio-title-tipos-atividade"><div class="group-head"><h3 id="dominio-title-tipos-atividade">Catálogo de atividades</h3><small>Etapa 1</small></div><div class="card-list"><details class="model-card" id="tabela-tipo_atividade" data-index-item data-kind="table" data-stages="1,2,3,4">
+<section class="group" id="dominio-tipos-atividade" data-group aria-labelledby="dominio-title-tipos-atividade"><div class="group-head"><h3 id="dominio-title-tipos-atividade">Catálogo de atividades</h3><small>Etapa 1</small></div><div class="card-list"><details class="model-card" id="tabela-agrupador_tipo_atividade" data-index-item data-kind="table" data-stages="2">
+<summary><code class="name">agrupador_tipo_atividade</code><span class="meta">Etapa 2 · Criada</span></summary>
+<div class="card-body"><p>Agrupador dos tipos de atividade, como em Configurações Atividades do TeamMove (<code>activityKindGoalGroup</code>).</p>
+<p>Criada pela migração 0013 na <a href="entregas.html#entrega-VIS-01">VIS-01</a>, com aprovação do responsável em 17/12/2026.</p>
+<div class="table-wrap" role="region" aria-label="Campos de agrupador_tipo_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>icone</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>cor</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>meta</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Cada tipo fica em no máximo um agrupador, por <code>tipo_atividade.agrupador_id</code>. Excluir o agrupador deixa os tipos dele Sem agrupamento. O ID de origem fica em <code>referencia_legado</code>. Criação, edição e exclusão ficam em <code>evento_auditoria</code>.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-01" title="Fechar os tipos de atividade da V1">VIS-01</a></li></ul>
+</div></details><details class="model-card" id="tabela-tipo_atividade" data-index-item data-kind="table" data-stages="1,2,3,4">
 <summary><code class="name">tipo_atividade</code><span class="meta">Etapa 1 · Proposta</span></summary>
 <div class="card-body"><p>Tipo de atividade usado nas permissões da fundação e nos fluxos de campo.</p>
-<p>Criada pela migração 0011 na <a href="entregas.html#entrega-ACL-01">ACL-01</a> com ID de origem, nome e estado dos 46 tipos do TeamMove. As demais colunas da proposta entram com a <a href="#demanda-VIS-02">VIS-02</a>.</p>
+<p>Criada pela migração 0011 na <a href="entregas.html#entrega-ACL-01">ACL-01</a> com ID de origem, nome e estado dos 46 tipos do TeamMove. A migração 0013 da <a href="entregas.html#entrega-VIS-01">VIS-01</a> acrescentou categoria, ícone, cor, ordem, agrupador e a configuração bruta da origem. As regras com coluna própria entram com a <a href="#demanda-VIS-02">VIS-02</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de tipo_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>categoria</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>icone</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>cor</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>agrupador_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-agrupador_tipo_atividade">agrupador_tipo_atividade</a></td></tr>
+<tr><th scope="row"><code>ordem_agrupador</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>configuracao_legado</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
 <h4>Integridade e validação</h4><p>O ID de origem fica em <code>referencia_legado</code> (entidade <code>tipo_atividade</code>). Nomes podem se repetir e preservam a grafia da origem, inclusive espaços: homônimos (Tarefa Simples e PLANO DE AÇÃO CRM) ficam com IDs distintos e aparecem no caso <code>tipo_homonimo</code> da conciliação.</p>
@@ -2548,9 +2569,10 @@
 </div></details></div></div>
 <div class="task-front" data-group><h4>Visitas</h4><div class="card-list"><details class="task-card" id="demanda-VIS-01" data-index-item data-kind="task" data-stages="2">
 <summary><code>VIS-01</code>Fechar os tipos de atividade da V1<span class="meta">Contrato</span></summary>
-<div class="card-body"><p>Escolhe os tipos da V1 e valida obrigatoriedade, duração e permissão por ID.</p>
+<div class="card-body"><p>Escolhe os tipos da V1 e valida obrigatoriedade, duração e permissão por ID.</p><p>A proposta leva os 17 tipos ativos para a V1 e mantém os 29 inativos carregáveis para o histórico, com Visualizar e Inserir por ID de origem. As regras de cada tipo vieram do TeamMove e ficam na configuração bruta até a VIS-02. A tela <strong>Configurações Atividades</strong> mostra os tipos em cartões por agrupador e administra os agrupadores. A migração 0013 criou <a href="#tabela-agrupador_tipo_atividade">agrupador_tipo_atividade</a> e as colunas de aparência e origem em <code>tipo_atividade</code>.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-tipo_atividade" title="Tabela proposta">tipo_atividade</a></li><li><a href="#tabela-perfil_tipo_atividade" title="Tabela proposta">perfil_tipo_atividade</a></li><li><a href="#tabela-checklist_modelo" title="Tabela proposta">checklist_modelo</a></li></ul>
 <a class="task-source" href="index.html#VIS-01">Abrir tarefa no roadmap</a>
+<a class="task-source" href="entregas.html#entrega-VIS-01">Abrir registro da entrega</a>
 </div></details>
 <details class="task-card" id="demanda-VIS-02" data-index-item data-kind="task" data-stages="2">
 <summary><code>VIS-02</code>Modelar atividades e estados<span class="meta">Gravação</span></summary>
