@@ -864,10 +864,10 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">LOGIN-05</span><span class="task-heading"><span class="task-title">Operar ativação, recuperação e revogação</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Implemente convite ou ativação e recuperação pelo provedor definido. Documente reativação, desligamento, encerramento de sessões e resposta a um dispositivo perdido. Registre os eventos administrativos sem guardar segredos nos logs.</p>
+      <p class="postman-note"><strong>Decisão de escopo · API central de usuários.</strong> A API central fará a consulta ao cadastro e a liberação de acesso à SpaceMaster. A operação de ativação, recuperação e revogação segue nesse fluxo externo. A LOGIN-05 está concluída por essa decisão.</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#LOGIN-02" title="Etapa 1 — Implementar login e logout no web" aria-label="Etapa 1, LOGIN-02 — Implementar login e logout no web">LOGIN-02</a> <a href="#LOGIN-03" title="Etapa 1 — Implementar login e logout no mobile" aria-label="Etapa 1, LOGIN-03 — Implementar login e logout no mobile">LOGIN-03</a> <a href="#LOGIN-04" title="Etapa 1 — Validar sessão na API" aria-label="Etapa 1, LOGIN-04 — Validar sessão na API">LOGIN-04</a> <a href="#USR-03" title="Etapa 1 — Implementar cadastro, edição e desativação" aria-label="Etapa 1, USR-03 — Implementar cadastro, edição e desativação">USR-03</a></dd></div>
-        <div><dt>Critério de aceite</dt><dd>Uma conta de teste pode ser ativada, recuperar acesso e ter a sessão revogada. Após desligamento ou revogação, web e app deixam de acessar a API conforme a política aprovada.</dd></div>
+        <div><dt>Critério de aceite</dt><dd>Registrar a responsabilidade da API central. A definição do contrato e a verificação integrada do acesso seguem na <a href="#LOGIN-06">LOGIN-06</a>.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-LOGIN-05">Ver dados de LOGIN-05</a></dd></div>
       </dl>
       <div class="task-prints">

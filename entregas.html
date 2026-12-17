@@ -143,7 +143,7 @@
               <div><dt>Resultado</dt><dd>A matriz de permissões passou a ter uma tabela com o tratamento de cada caso, a origem da decisão e o que falta. A carga de permissões é desfeita se uma marca ambígua resultar em acesso.</dd></div>
               <div><dt>Verificação</dt><dd>Na base local, nenhum dos 957 casos com perfil gera concessão. A carga repetida não gravou nenhuma linha. No ensaio, a reativação forçada das chaves fora do formulário acionou a trava. A transação foi desfeita.</dd></div>
               <div><dt>Decisões</dt><dd>Itens sem frente ficam fora do escopo por enquanto. A Gestão da Carteira segue o TeamMove: sem aba marcada, as três abas ficam liberadas. Os perfis homônimos ficam com as permissões mais próximas das de perfis parecidos (<a href="index.html#PERF-04">PERF-04</a>).</dd></div>
-              <div><dt>Pendências</dt><dd>Testes automatizados e conferência das diferenças com o TeamMove na <a href="index.html#ACL-06">ACL-06</a>.</dd></div>
+              <div><dt>Pendências</dt><dd>Automatizar o teste da trava contra concessões ambíguas e conferir as diferenças com o TeamMove na <a href="index.html#ACL-06">ACL-06</a>. A <a href="index.html#ACL-01">ACL-01</a> já testou os seis casos da visão de conciliação.</dd></div>
             </dl>
           </details>
         </article>
@@ -267,22 +267,13 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-ACL-02" data-tarefa="ACL-02" data-resultado="parcial">
+      <li class="entrega" id="entrega-ACL-02" data-tarefa="ACL-02" data-resultado="validada">
         <article aria-labelledby="entrega-ACL-02-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-ACL-02-titulo"><a class="entrega-codigo" href="index.html#ACL-02">ACL-02</a> Definir o modelo de autorização</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>O modelo de autorização foi definido e aprovado pelo responsável. A API libera uma ação só com a marca explícita do perfil, com o grupo marcado, e dentro do alcance da conta. Perfil independente enxerga todas as unidades, e os demais só as unidades vinculadas. Registro fora do alcance responde como inexistente (404). A decisão já existe no servidor e conferiu nos 16 casos testados com contas reais. Faltam os testes automatizados, adiados a pedido do responsável. A aplicação nas rotas é a <a href="index.html#ACL-04">ACL-04</a>.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Criar os testes automatizados</strong> da decisão e da carga do contexto, quando o responsável pedir.</li>
-              <li><strong>Confirmar com a operação</strong> que restrições de dia e horário ficam fora da V1. Hoje nenhum perfil as usa.</li>
-            </ol>
-          </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#ACL-02" aria-label="Ver demanda ACL-02">Ver demanda</a>
             <a class="painel-botao" href="estrutura-banco.html#demanda-ACL-02">Ficha de dados</a>
@@ -291,31 +282,21 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>O documento <code>docs/autorizacao.md</code> define as entradas da decisão, o alcance, a regra de grupo e ação, vários perfis, tipos de atividade e as respostas, com a matriz de decisões. A migração 0012 criou <code>perfil.alcance</code>, e os 16 perfis independentes do TeamMove ficaram com alcance da organização (as 15 contas administradoras estão neles). No servidor, <code>decidir</code> e <code>decidirTipoAtividade</code> respondem permite, 403 ou 404, e <code>escopoDaAcao</code> dá o filtro das listagens. O contexto é lido do banco a cada requisição: vínculo encerrado e conta desativada valem na hora.</dd></div>
-              <div><dt>Verificação</dt><dd>A decisão rodou contra contas reais do banco local, numa transação desfeita ao final, e os 16 casos conferiram: própria unidade, outra unidade (404), perfil sem regra (403), alcance da organização, grupo desmarcado, tipo de atividade, escopos sobrepostos, vínculo de unidade e de perfil encerrados e conta desativada. A base ficou como estava. Checagens de tipos da API e do banco aprovadas. Testes automatizados adiados a pedido do responsável.</dd></div>
+              <div><dt>Verificação</dt><dd>Três novos testes de integração verificaram a carga do contexto e as decisões de acesso com dados fictícios. Cobriram unidade própria e alheia, alcance da organização, permissão ausente, escopos sobrepostos, revogação, conta desativada e Visualizar e Inserir por tipo. A suíte da API passou com 49 testes.</dd></div>
               <div><dt>Decisão</dt><dd>Aprovado pelo responsável em 16/12/2026. Perfil independente alcança a organização, e a hierarquia não amplia o alcance. A ação exige o grupo marcado, e ausência de marca nega. Fora do alcance a resposta é 404, e sem a ação num registro visível, 403. A ACL-02 entrega modelo, migração e decisão no servidor, sem aplicar nas rotas.</dd></div>
-              <div><dt>Pendências</dt><dd>A aplicação nas rotas foi feita na <a href="#entrega-ACL-04">ACL-04</a>, e o perfil Dev Master ganhou marcas e alcance. Restrições de dia e horário, equipes, itens que ignoram a hierarquia e unidade inativa ficam registrados no modelo.</dd></div>
+              <div><dt>Homologação</dt><dd>A aplicação nas rotas foi concluída na <a href="#entrega-ACL-04">ACL-04</a>. A conferência com perfis de referência segue na <a href="index.html#ACL-06">ACL-06</a>. Restrições de horário, equipes e as demais lacunas seguem registradas no modelo.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#ACL-02">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/ACL-02.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autorizacao.md">Modelo de autorização</a> <a href="estrutura-banco.html#tabela-perfil">Estrutura de banco</a></dd></div>
             </dl>
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-ACL-01" data-tarefa="ACL-01" data-resultado="parcial">
+      <li class="entrega" id="entrega-ACL-01" data-tarefa="ACL-01" data-resultado="validada">
         <article aria-labelledby="entrega-ACL-01-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-ACL-01-titulo"><a class="entrega-codigo" href="index.html#ACL-01">ACL-01</a> Transformar as permissões atuais em uma matriz</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>As permissões do TeamMove viraram uma matriz versionada no banco. Os 138 itens da aba Permissões e o Visualizar/Inserir dos 46 tipos de atividade têm nome de origem, módulo, etapa, frente do roadmap e comportamento a validar. Os casos a reconciliar ficam destacados, e a conferência com o anexo bateu em 62 dos 63 perfis. A matriz <strong>não concede acesso</strong>. Faltam os testes automatizados, adiados a pedido do responsável, e a confirmação de cada comportamento na homologação.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Criar os testes automatizados</strong> da carga, das regras das tabelas e da visão de conciliação, quando o responsável pedir.</li>
-              <li><strong>Decidir os 35 itens sem frente no roadmap</strong> com a operação, entre eles WhatsApp, VoIP, Projetos, Busca de empresas e Cargos.</li>
-              <li><strong>Reconciliar os casos destacados</strong> na <a href="index.html#ACL-03">ACL-03</a>: ação marcada com o grupo desmarcado, item sem marca que nasce marcado e marcas em chaves que saíram do formulário.</li>
-            </ol>
-          </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#ACL-01" aria-label="Ver demanda ACL-01">Ver demanda</a>
             <a class="painel-botao" href="estrutura-banco.html#demanda-ACL-01">Ficha de dados</a>
@@ -324,9 +305,9 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>A migração 0011 criou <code>permissao</code>, <code>perfil_permissao</code>, <code>tipo_atividade</code>, <code>perfil_tipo_atividade</code> e a visão <code>conciliacao_permissao</code>. A carga <code>npm run db:importar-teammove -- --permissoes</code> usa a configuração dos perfis já importada, sem nova consulta ao TeamMove. Ela gravou <strong>138 itens</strong> em 29 módulos, 25 chaves que saíram do formulário, <strong>11.251 marcas</strong> de 106 perfis, 46 tipos de atividade e 4.876 permissões por tipo. A matriz versionada (<code>docs/matriz-permissoes.md</code>) mostra cada item com o comportamento a validar. Ficaram destacados para reconciliação: 105 ações marcadas com o grupo desmarcado (22 perfis, quase todas em Chamados), 21 itens sem marca que nascem marcados, 831 marcas fora do formulário, 5 itens com pai fora do catálogo, 35 itens sem frente e 2 pares de tipos homônimos (Tarefa Simples e PLANO DE AÇÃO CRM).</dd></div>
-              <div><dt>Verificação</dt><dd>No banco local, uma segunda carga gravou zero linhas. Contra o anexo do roadmap, a aba Permissões ficou igual em 62 dos 63 perfis. O perfil Geral não tem marca em Editar briefing de chamados, que o anexo mostra marcado: o item nasce marcado, e a tela parece exibir o padrão. Os tipos de atividade ficaram iguais nos 63 perfis, com Visualizar e Inserir conferidos separadamente. Checagem de tipos do banco aprovada. Testes automatizados adiados a pedido do responsável.</dd></div>
+              <div><dt>Verificação</dt><dd>Três novos testes de integração confirmaram a simulação, a repetição da carga, as restrições do banco e os seis casos da visão de conciliação. A matriz separou grupo e ação e preservou os tipos homônimos por ID. A suíte do banco passou com 62 testes.</dd></div>
               <div><dt>Decisão</dt><dd>O responsável aprovou criar as quatro tabelas e importar as marcações já nesta tarefa. A aba Visualizações fica com a PERF-03. A marca de cada perfil vem de <code>profile.actionsPermissions</code>. O <code>value</code> do catálogo é o padrão de perfil novo e foi guardado à parte. A ausência de marca é preservada e não equivale a desmarcado.</dd></div>
-              <div><dt>Pendências</dt><dd>Testes automatizados. Confirmar cada comportamento na homologação (ACL-03 e ACL-06). Restrições de dias e horários ficam com a ACL-02. A matriz ainda não tem tela nem rota na API. Há dois perfis ativos com o mesmo nome (Associado Maceió), caso que fica com a PERF-04.</dd></div>
+              <div><dt>Homologação</dt><dd>As regras dos casos conciliados e sua conferência com a operação seguem na <a href="index.html#ACL-03">ACL-03</a> e na <a href="index.html#ACL-06">ACL-06</a>. Os itens sem frente permanecem registrados no catálogo.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#ACL-01">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/ACL-01.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/matriz-permissoes.md">Matriz versionada</a> <a href="estrutura-banco.html#tabela-permissao">Estrutura de banco</a></dd></div>
             </dl>
           </details>
@@ -386,23 +367,16 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-LOGIN-05" data-tarefa="LOGIN-05" data-resultado="parcial">
+      <li class="entrega" id="entrega-LOGIN-05" data-tarefa="LOGIN-05" data-resultado="validada">
         <article aria-labelledby="entrega-LOGIN-05-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-LOGIN-05-titulo"><a class="entrega-codigo" href="index.html#LOGIN-05">LOGIN-05</a> Operar ativação, recuperação e revogação</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Concluída por decisão de escopo</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>No web, uma conta cadastrada já pode receber o convite, criar a senha, recuperar o acesso e ter as sessões encerradas ou o acesso revogado. Como o envio de e-mail ficou para depois, por decisão do responsável, o link aparece na tela para quem administra copiar e entregar à pessoa. Cada ação fica na auditoria, sem guardar o link. As checagens de tipos passaram. Os testes automatizados e a conferência no navegador ainda faltam, e a recuperação pelo app ficou para depois, por decisão do responsável.</p>
-            <p>Em 16/12/2026, a pessoa passou a trocar a própria senha e a encerrar as próprias sessões em <strong>Alterar senha</strong>, no menu da conta.</p>
-            <h3>O que falta para concluir</h3>
-            <ol>
-              <li><strong>Rodar os testes</strong> de ativação, recuperação, link vencido, usado e substituído, conta desativada, revogação, encerramento de sessões, troca da própria senha e conta sem permissão, e conferir as telas no navegador e no app.</li>
-              <li><strong>Levar "Esqueci minha senha" ao app, quando o app voltar à pauta.</strong> Por decisão do responsável em 15/12/2026, o app fica para depois; até lá, ele orienta a procurar um administrador.</li>
-              <li><strong>Enviar os links por e-mail, com a <a href="index.html#BASE-05">BASE-05</a>.</strong> Até lá, fora do ambiente de desenvolvimento, só quem administra gera o link.</li>
-            </ol>
+          <section class="entrega-resumo" aria-label="Aviso sobre a API central de usuários">
+            <h3>Aviso · API central de usuários</h3>
+            <p>A consulta ao cadastro de usuários e a liberação de acesso à SpaceMaster serão feitas pela API central. A LOGIN-05 foi encerrada por essa decisão de escopo. O contrato da integração e a verificação com web e app seguem na <a href="index.html#LOGIN-06">LOGIN-06</a>.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#LOGIN-05" aria-label="Ver demanda LOGIN-05">Ver demanda</a>
@@ -411,12 +385,9 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Na edição do usuário, a seção <strong>Acesso à plataforma</strong> mostra a situação do login, as sessões abertas e o link pendente, e tem <strong>Gerar link de ativação</strong>, <strong>Gerar link de recuperação</strong>, <strong>Encerrar sessões</strong> e <strong>Revogar acesso</strong>. O link aparece completo, com o vencimento e o botão <strong>Copiar</strong>. A pessoa abre o link, vê de quem é a conta, cria a senha com as regras marcadas enquanto digita e segue para a entrada com o e-mail preenchido. <strong>Esqueci minha senha</strong>, na entrada do web, abre o pedido do link; em desenvolvimento, o link aparece ali mesmo. O link vale uma vez: 72 horas para ativação e 30 minutos para recuperação, e um link novo cancela o anterior. Redefinir a senha encerra todas as sessões. Revogar tira o login e mantém a conta e o histórico. A documentação explica desligamento, reativação e o que fazer com um aparelho perdido.</dd></div>
-              <div><dt>Verificação</dt><dd>Checagem de tipos do web, da API e do app aprovada, e pacote de contratos compilado. Testes e roteiro no navegador adiados a pedido do responsável.</dd></div>
-              <div><dt>Decisão</dt><dd>Em 15/12/2026, o responsável decidiu deixar o envio de e-mail para depois e mostrar o link na tela. O link não vai para o log da API.</dd></div>
-              <div><dt>Impedimento</dt><dd>Nenhum para o código. O envio de e-mail depende da hospedagem da BASE-05. A regra de quem administra foi aplicada pela ACL-04: Usuários › Inserir/Editar na conta alvo.</dd></div>
-              <div><dt>Própria conta</dt><dd>Em 16/12/2026, a área <strong>Alterar senha</strong> passou a trocar a senha com a senha atual e a listar as sessões abertas, com <strong>Encerrar</strong> em cada uma e <strong>Encerrar as outras</strong>. Na troca, só a sessão em uso continua. A senha atual errada conta como tentativa de entrada e bloqueia a conta na quinta vez. Conferido com a base fictícia: sessões encerradas deixam de valer, a senha antiga é recusada e o bloqueio funciona.</dd></div>
-              <div><dt>Pendências</dt><dd>Recuperação no app e envio de e-mail. Nenhuma tabela foi alterada.</dd></div>
+              <div><dt>Resultado</dt><dd>O responsável atribuiu à API central o cadastro de usuários e a liberação de acesso à SpaceMaster. Ativação, recuperação e revogação seguem no fluxo externo.</dd></div>
+              <div><dt>Verificação</dt><dd>A decisão foi registrada no roadmap e na ficha de dados. O registro técnico preserva o histórico do fluxo local.</dd></div>
+              <div><dt>Integração</dt><dd>O contrato com o serviço central e a comprovação do acesso no web e no app seguem na <a href="index.html#LOGIN-06">LOGIN-06</a>.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#LOGIN-05">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/LOGIN-05.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autenticacao.md#operacao">Operação do acesso</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/api.md#acesso-usuario">Rotas de acesso</a> <a href="estrutura-banco.html#demanda-LOGIN-05">Estrutura de banco</a></dd></div>
             </dl>
           </details>
