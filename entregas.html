@@ -28,6 +28,30 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-PERF-05" data-tarefa="PERF-05" data-resultado="parcial">
+        <article aria-labelledby="entrega-PERF-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-PERF-05-titulo"><a class="entrega-codigo" href="index.html#PERF-05">PERF-05</a> Conferir perfis e vínculos em homologação</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <p>O ensaio com dados fictícios confirmou o alcance de quatro perfis e a distinção entre perfis com o mesmo nome. Falta repetir a conferência com amostras anonimizadas da operação no ambiente de homologação.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#PERF-05" aria-label="Ver demanda PERF-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-PERF-05">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Direção, Independente, Supervisão Regional e Associado tiveram os vínculos e os acessos esperados. Perfis homônimos mantiveram permissões próprias. Trocar o perfil pai e o responsável do usuário manteve os limites de consulta e edição.</dd></div>
+              <div><dt>Verificação</dt><dd>Passaram cinco novos cenários, 46 testes de integração da API no total e 59 do banco. A conferência usou dados fictícios e PostgreSQL descartável.</dd></div>
+              <div><dt>Pendência</dt><dd>Confirmar com a operação os IDs, estados, perfis pai, usuários, unidades e permissões esperadas das amostras anonimizadas. Repetir a rodada após a preparação da <a href="index.html#BASE-02">infraestrutura de homologação</a> e da <a href="index.html#BASE-05">publicação da aplicação</a>.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-USR-05" data-tarefa="USR-05" data-resultado="validada">
         <article aria-labelledby="entrega-USR-05-titulo">
           <header class="entrega-topo">
