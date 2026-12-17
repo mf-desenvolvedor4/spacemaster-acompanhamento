@@ -28,6 +28,30 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-UNID-04" data-tarefa="UNID-04" data-resultado="parcial">
+        <article aria-labelledby="entrega-UNID-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-UNID-04-titulo"><a class="entrega-codigo" href="index.html#UNID-04">UNID-04</a> Testar o acesso entre unidades</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <p>API e web passaram nos cenários de acesso entre unidades, incluindo busca, ficha, edição e revogação na mesma sessão. Falta conferir no Android e no iOS quando a <a href="index.html#CAD-04">CAD-04</a> entregar a busca e a ficha no app.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#UNID-04" aria-label="Ver demanda UNID-04">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-UNID-04">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A supervisora fictícia consultou suas unidades e editou a unidade autorizada. Após encerrar um vínculo, a própria sessão perdeu acesso à unidade pela busca e pelo endereço direto. O cadastro e o histórico do vínculo foram preservados.</dd></div>
+              <div><dt>Verificação</dt><dd>Passaram 40 testes de integração da API e 59 do banco. No Chrome, também foram verificados a lista com duas unidades, o filtro de inativos, a edição autorizada e o bloqueio da ficha e da edição por endereço direto após a revogação.</dd></div>
+              <div><dt>Pendência</dt><dd>Executar os cenários de associados no Android e no iOS após a <a href="index.html#CAD-04">CAD-04</a>.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-BASE-08" data-tarefa="BASE-08" data-resultado="validada">
         <article aria-labelledby="entrega-BASE-08-titulo">
           <header class="entrega-topo">
