@@ -33,7 +33,7 @@
   @media(max-width:650px){.wrap{width:calc(100% - 24px)}.hero{padding:30px 0 24px}.bar-inner{column-gap:10px}.links{gap:7px 11px}.filterbar{position:static}.catalog,.model-card,.task-card{scroll-margin-top:12px}.filterbar label:first-child{flex-basis:100%}}
   @media print{.filterbar,.bar{display:none}.hero{color:var(--masterone-preto);background:var(--masterone-superficie);padding:10px 0}.hero p,.stats dt{color:var(--masterone-preto)}.wrap{width:100%}.model-card,.task-card,.gap-card{break-inside:avoid}}
   </style>
-  <link rel="stylesheet" href="acompanhamento.css?v=situacao-parcial">
+  <link rel="stylesheet" href="acompanhamento.css?v=pro-futuro">
 </head>
 <body>
   <header class="bar"><div class="wrap bar-inner">
@@ -70,7 +70,7 @@
       <label>Buscar por tabela, coluna ou tarefa<input id="search" type="search" autocomplete="off" placeholder="Exemplo · unidade ou VIS-03"></label>
       <label>Etapa de uso<select id="stage"><option value="">Todas</option><option value="1">Etapa 1 · Fundação</option><option value="2">Etapa 2 · Módulos da V1</option><option value="3">Etapa 3 · Expansão por domínio</option><option value="4">Etapa 4 · Migração e homologação</option></select></label>
       <label>Exibir<select id="kind"><option value="">Todos os itens</option><option value="table">Tabelas</option><option value="view">Consultas</option><option value="task">Tarefas</option><option value="gap">Pontos a validar</option></select></label>
-      <label>Situação<select id="item-status"><option value="">Todas</option><option value="open">Em aberto</option><option value="partial">Entrega parcial</option><option value="done">Concluído</option><option value="blocked">Com impedimento</option></select></label>
+      <label>Situação<select id="item-status"><option value="">Todas</option><option value="open">Em aberto</option><option value="partial">Entrega parcial</option><option value="future">PRO FUTURO</option><option value="done">Concluído</option><option value="blocked">Com impedimento</option></select></label>
       <button type="button" id="clear">Limpar filtros</button><output id="result-count" aria-live="polite"></output>
     </div>
     <p class="empty" id="empty" hidden>Nenhum item corresponde aos filtros. Tente outro termo ou limpe os filtros.</p>
@@ -2405,6 +2405,7 @@
 <details class="task-card" id="demanda-PERF-02" data-index-item data-kind="task" data-stages="1">
 <summary><code>PERF-02</code>Criar a administração de perfis<span class="meta">Tela</span></summary>
 <div class="card-body"><p>Edição da ficha administrativa e consulta das marcações e regras. A tabela <code>perfil_configuracao_legado</code> liga a configuração original ao perfil por organização e origem. <a href="entregas.html#entrega-PERF-02">Ver entrega</a>.</p>
+<p>A API confirmou a contagem de vínculos e bloqueou a desativação até o último vínculo ser encerrado.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-perfil" title="Tabela proposta">perfil</a></li><li><a href="#tabela-perfil_permissao" title="Tabela proposta">perfil_permissao</a></li><li><a href="#tabela-regra_visibilidade" title="Tabela proposta">regra_visibilidade</a></li><li><a href="#tabela-restricao_perfil" title="Tabela proposta">restricao_perfil</a></li><li><a href="#tabela-evento_auditoria" title="Tabela proposta">evento_auditoria</a></li></ul>
 <a class="task-source" href="index.html#PERF-02">Abrir tarefa no roadmap</a>
 </div></details>
@@ -2412,7 +2413,7 @@
 <summary><code>PERF-03</code>Definir as regras de visibilidade do perfil<span class="meta">Regra</span></summary>
 <div class="card-body"><p>Validar o efeito de hierarquia, interface e restrições sobre o acesso efetivo.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-perfil" title="Tabela proposta">perfil</a></li><li><a href="#tabela-regra_visibilidade" title="Tabela proposta">regra_visibilidade</a></li><li><a href="#tabela-restricao_perfil" title="Tabela proposta">restricao_perfil</a></li><li><a href="#tabela-hierarquia_usuario" title="Tabela proposta">hierarquia_usuario</a></li><li><a href="#consulta-acesso_efetivo" title="Contrato de consulta">Decisão de acesso</a></li><li><a href="#tabela-usuario"><code>usuario</code></a></li><li><a href="#tabela-identidade"><code>identidade</code></a></li><li><a href="#tabela-sessao"><code>sessao</code></a></li><li><a href="#tabela-usuario_equipe"><code>usuario_equipe</code></a></li><li><a href="#tabela-usuario_perfil"><code>usuario_perfil</code></a></li><li><a href="#tabela-usuario_unidade"><code>usuario_unidade</code></a></li><li><a href="#tabela-permissao"><code>permissao</code></a></li><li><a href="#tabela-perfil_permissao"><code>perfil_permissao</code></a></li><li><a href="#tabela-perfil_tipo_atividade"><code>perfil_tipo_atividade</code></a></li></ul>
-<h4>Situação</h4><p>Parcial em 16/12/2026. As regras de visibilidade separam o que controla a interface do que controla a autorização. A aba Permissões explica 53 dos 54 indicadores que o web do TeamMove recebe, em 59 de 59 perfis ativos. A aba Visualizações monta a Home do app e não concede acesso. As Ações rápidas são os tipos com Inserir, e as Restrições não estão em uso. <code>regra_visibilidade</code> e <code>restricao_perfil</code> não foram criadas. As regras da Home, das Ações rápidas e das Restrições foram aprovadas pelo responsável. Faltam a confirmação da Home no app do TeamMove. <a href="entregas.html#entrega-PERF-03">Ver entrega</a>.</p>
+<h4>Situação</h4><p>Validada em 17/12/2026. A definição registra as regras de menu e Home, a autorização no servidor e as lacunas de evidência. A aplicação das regras e a verificação da Home seguem nas tarefas dos módulos e na homologação. <a href="entregas.html#entrega-PERF-03">Ver entrega</a>.</p>
 <a class="task-source" href="index.html#PERF-03">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-PERF-04" data-index-item data-kind="task" data-stages="1">
@@ -2463,7 +2464,7 @@
 <summary><code>ACL-05</code>Refletir as regras no web e no app<span class="meta">Tela</span></summary>
 <div class="card-body"><p>Exibe menus, ações e cards conforme as permissões efetivas.</p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-regra_visibilidade" title="Tabela proposta">regra_visibilidade</a></li><li><a href="#consulta-acesso_efetivo" title="Contrato de consulta">Decisão de acesso</a></li><li><a href="#tabela-usuario"><code>usuario</code></a></li><li><a href="#tabela-identidade"><code>identidade</code></a></li><li><a href="#tabela-sessao"><code>sessao</code></a></li><li><a href="#tabela-usuario_equipe"><code>usuario_equipe</code></a></li><li><a href="#tabela-hierarquia_usuario"><code>hierarquia_usuario</code></a></li><li><a href="#tabela-perfil"><code>perfil</code></a></li><li><a href="#tabela-usuario_perfil"><code>usuario_perfil</code></a></li><li><a href="#tabela-usuario_unidade"><code>usuario_unidade</code></a></li><li><a href="#tabela-permissao"><code>permissao</code></a></li><li><a href="#tabela-perfil_permissao"><code>perfil_permissao</code></a></li><li><a href="#tabela-restricao_perfil"><code>restricao_perfil</code></a></li><li><a href="#tabela-perfil_tipo_atividade"><code>perfil_tipo_atividade</code></a></li></ul>
-<h4>Situação</h4><p>Parcial em 17/12/2026. O app passou a usar as capacidades da API no atalho de Associados e no endereço direto. O web continua usando <code>acoes</code> e <code>podeEditar</code>. Falta conferir em instalações Android e iOS e em homologação. <a href="entregas.html#entrega-ACL-05">Registro da entrega</a>.</p>
+<h4>Situação</h4><p>PRO FUTURO em 17/12/2026. O app usa as capacidades da API no atalho de Associados e no endereço direto. Falta conferir em instalações Android e iOS e em homologação. <a href="entregas.html#entrega-ACL-05">Registro da entrega</a>.</p>
 <a class="task-source" href="index.html#ACL-05">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-ACL-06" data-index-item data-kind="task" data-stages="1">
@@ -3118,7 +3119,7 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="index.html">Voltar ao roadmap</a></div></footer>
-  <script src="acompanhamento.js?v=situacao-parcial"></script>
+  <script src="acompanhamento.js?v=pro-futuro"></script>
   <script>
   (() => {
     const checklist = window.SpaceMasterChecklist;

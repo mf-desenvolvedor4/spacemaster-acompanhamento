@@ -4,7 +4,7 @@
   const storageKey = "spacemaster.acompanhamento.v1";
   const legacyKey = "spacemaster.roadmap.concluidas.v2";
   const itemKey = /^(?:etapa:[1-4]|tarefa:[A-Z]+-\d{2}|tabela:[a-z0-9_]+|consulta:[a-z0-9_]+|validacao:[a-z0-9-]+)$/;
-  const labels = { open: "Em aberto", done: "Concluído", blocked: "Erro ou impedimento" };
+  const labels = { open: "Em aberto", done: "Concluído", blocked: "Erro ou impedimento", future: "PRO FUTURO" };
   const maxNote = 4000;
   const maxBackupSize = 5_000_000;
   const listeners = new Set();
@@ -67,10 +67,10 @@
 
   // Registro de entregas: a lista #lista-entregas de entregas.html define a situação das tarefas
   // registradas e prevalece sobre a marcação pessoal, que continua guardada no navegador.
-  // Cada item usa data-tarefa="CODIGO" e data-resultado="validada | parcial | impedimento".
+  // Cada item usa data-tarefa="CODIGO" e data-resultado="validada | parcial | impedimento | pro-futuro".
   // Entregas parciais têm situação própria no progresso, com marcação pessoal editável.
   const registroUrl = "entregas.html";
-  const statusDoResultado = { validada: "done", parcial: "partial", impedimento: "blocked" };
+  const statusDoResultado = { validada: "done", parcial: "partial", impedimento: "blocked", "pro-futuro": "future" };
   const registro = new Map();
 
   function lerRegistro(raiz) {
@@ -199,13 +199,14 @@
     host.append(row);
 
     const render = () => {
-      const totals = { open: 0, partial: 0, done: 0, blocked: 0 };
+      const totals = { open: 0, partial: 0, done: 0, blocked: 0, future: 0 };
       for (const key of keys) totals[status(key)]++;
       const percent = Math.round(100 * totals.done / keys.length);
       bar.value = totals.done;
       value.textContent = totals.done + " / " + keys.length + " · " + percent + "%";
       const partes = [totals.open + " em aberto"];
       if (totals.partial) partes.push(totals.partial + " com entrega parcial");
+      if (totals.future) partes.push(totals.future + " em PRO FUTURO");
       partes.push(totals.blocked + " com impedimento");
       counts.textContent = partes.join(" · ");
     };
