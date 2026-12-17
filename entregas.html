@@ -28,6 +28,30 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAD-04" data-tarefa="CAD-04" data-resultado="pro-futuro">
+        <article aria-labelledby="entrega-CAD-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAD-04-titulo"><a class="entrega-codigo" href="index.html#CAD-04">CAD-04</a> Levar a busca e a ficha ao app</h2>
+            <span class="entrega-selo" data-resultado="pro-futuro">PRO FUTURO</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Validação adiada">
+            <p>O app passou a ter busca, filtros, ficha, cadastro e edição de associados. Falta conferir o fluxo em Android e iOS e incorporar as últimas visitas e os alertas aprovados.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAD-04" aria-label="Ver demanda CAD-04">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CAD-04">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Ficha de identificação, endereço, contatos, pessoas, clusters e referências. Cadastro e edição seguem o alcance autorizado pela API.</dd></div>
+              <div><dt>Verificação</dt><dd>Checagem de tipos, exportação dos bundles de Android e iOS e testes de integração da API e do banco com dados fictícios.</dd></div>
+              <div><dt>Pendência</dt><dd>Em Android e iOS, conferir o alcance da conta de supervisão, links diretos, revogação do vínculo e perda de conexão. Completar visitas e alertas com a <a href="index.html#CAD-03">CAD-03</a>.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-PERF-05" data-tarefa="PERF-05" data-resultado="parcial">
         <article aria-labelledby="entrega-PERF-05-titulo">
           <header class="entrega-topo">
@@ -36,7 +60,7 @@
             <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <p>O ensaio com dados fictícios confirmou o alcance de quatro perfis e a distinção entre perfis com o mesmo nome. Falta repetir a conferência com amostras anonimizadas da operação no ambiente de homologação.</p>
+            <p>O ensaio com dados fictícios confirmou o alcance de quatro perfis e a distinção entre perfis com o mesmo nome. As rotas usadas pelo app também foram conferidas com sessões que tinham permissões diferentes. Falta repetir o ensaio com amostras da operação em homologação.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#PERF-05" aria-label="Ver demanda PERF-05">Ver demanda</a>
@@ -46,8 +70,8 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Direção, Independente, Supervisão Regional e Associado tiveram os vínculos e os acessos esperados. Perfis homônimos mantiveram permissões próprias. Trocar o perfil pai e o responsável do usuário manteve os limites de consulta e edição.</dd></div>
-              <div><dt>Verificação</dt><dd>Passaram cinco novos cenários, 46 testes de integração da API no total e 59 do banco. A conferência usou dados fictícios e PostgreSQL descartável.</dd></div>
-              <div><dt>Pendência</dt><dd>Confirmar com a operação os IDs, estados, perfis pai, usuários, unidades e permissões esperadas das amostras anonimizadas. Repetir a rodada após a preparação da <a href="index.html#BASE-02">infraestrutura de homologação</a> e da <a href="index.html#BASE-05">publicação da aplicação</a>.</dd></div>
+              <div><dt>Verificação</dt><dd>Passaram 52 testes da API e 64 do banco em PostgreSQL descartável. O ensaio do app confirmou acesso por ID, edição com versão e bloqueio de uma sessão sem permissão.</dd></div>
+              <div><dt>Pendência</dt><dd>Confirmar com a operação IDs, estados, perfis pai, usuários, unidades e permissões esperadas. A rodada depende da <a href="index.html#BASE-02">infraestrutura</a>, da <a href="index.html#BASE-05">publicação da aplicação</a> e das <a href="index.html#BASE-07">amostras autorizadas</a>. BASE-02 e BASE-07 estão em PRO FUTURO.</dd></div>
             </dl>
           </details>
         </article>
@@ -142,18 +166,15 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-PERF-04" data-tarefa="PERF-04" data-resultado="parcial">
+      <li class="entrega" id="entrega-PERF-04" data-tarefa="PERF-04" data-resultado="validada">
         <article aria-labelledby="entrega-PERF-04-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-PERF-04-titulo"><a class="entrega-codigo" href="index.html#PERF-04">PERF-04</a> Carregar os 63 perfis de referência</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-16">16/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
-            <p>Os perfis já carregados no banco local foram conferidos com a API oficial. Os 63 nomes do inventário têm um ID de origem cada. Os dois nomes com mais de um candidato foram resolvidos pelas permissões mais próximas das de perfis parecidos: Associado Ourinhos ficou com o ID 57 e Associado Maceió, com o ID 103. Falta o ensaio em homologação.</p>
-            <h3>O que falta para concluir</h3>
-            <p>Repetir a carga da amostra em homologação, quando o ambiente da BASE-05 existir, para confirmar que os IDs e a hierarquia foram preservados.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Os 63 perfis do inventário foram conciliados. As duas ambiguidades foram decididas por ID. Duas cargas com 63 perfis fictícios preservaram os IDs locais, os estados e a hierarquia.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#PERF-04" aria-label="Ver demanda PERF-04">Ver demanda</a>
@@ -163,8 +184,8 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Conferência reproduzível entre o inventário e uma amostra. O relatório apresenta variantes de grafia, perfis com o mesmo nome, nomes ausentes e problemas no vínculo com o perfil pai.</dd></div>
-              <div><dt>Verificação</dt><dd>Os IDs, nomes, estados e pais do catálogo atual conferem com a API oficial. A carga fictícia preservou os IDs e a hierarquia na repetição em um banco descartável.</dd></div>
-              <div><dt>Pendências</dt><dd>Homologar por ID as correspondências e exceções dos 63 perfis. A conciliação é necessária para associar as permissões na <a href="index.html#ACL-03">ACL-03</a>.</dd></div>
+              <div><dt>Verificação</dt><dd>Os IDs, nomes, estados e pais do catálogo atual conferem com a API oficial. O teste automatizado conferiu os 63 IDs e os 62 vínculos de pai mesmo com a ordem do lote invertida.</dd></div>
+              <div><dt>Homologação</dt><dd>A conferência com amostras da operação segue na <a href="index.html#PERF-05">PERF-05</a>.</dd></div>
             </dl>
           </details>
         </article>
@@ -201,7 +222,7 @@
           </header>
           <section class="entrega-resumo" aria-label="Validação adiada">
             <h3>Por que ficou para depois</h3>
-            <p>O app passou a usar as permissões da API no atalho de Associados e na abertura por link direto. Os bundles de Android e iOS foram gerados. Falta validar o fluxo em instalações nativas e em homologação.</p>
+            <p>O app passou a usar as permissões da API nos atalhos, nas fichas e nas rotas diretas de Associados e Perfil de Usuários. Os bundles de Android e iOS foram gerados. Falta validar o fluxo em instalações nativas e em homologação.</p>
             <h3>O que falta para concluir</h3>
             <p>Testar menu e link direto no Android e no iOS com contas que têm escopos diferentes. Na mesma sessão, retirar o vínculo e confirmar a atualização do acesso.</p>
           </section>
@@ -358,6 +379,7 @@
           <section class="entrega-resumo" aria-label="Aviso sobre a API central de usuários">
             <h3>Aviso · API central de usuários</h3>
             <p>A consulta ao cadastro de usuários e a liberação de acesso à SpaceMaster serão feitas pela API central. A LOGIN-05 foi encerrada por essa decisão de escopo. O contrato da integração e a verificação com web e app seguem na <a href="index.html#LOGIN-06">LOGIN-06</a>.</p>
+            <p>Na conta autenticada, Alterar senha e Minhas sessões também estão no app. A validação em instalações nativas segue na <a href="index.html#LOGIN-03">LOGIN-03</a>.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#LOGIN-05" aria-label="Ver demanda LOGIN-05">Ver demanda</a>
@@ -381,6 +403,9 @@
             <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
             <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
+          <section class="entrega-resumo" aria-label="Extens?o ao app">
+            <p>O app também tem catálogo, árvore, ficha e edição de perfis. A verificação em instalações nativas segue na <a href="index.html#ACL-05">ACL-05</a>.</p>
+          </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#PERF-02" aria-label="Ver demanda PERF-02">Ver demanda</a>
             <a class="painel-botao" href="estrutura-banco.html#demanda-PERF-02">Ficha de dados</a>
@@ -449,15 +474,16 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-BASE-07" data-tarefa="BASE-07" data-resultado="parcial">
+      <li class="entrega" id="entrega-BASE-07" data-tarefa="BASE-07" data-resultado="pro-futuro">
         <article aria-labelledby="entrega-BASE-07-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-BASE-07-titulo"><a class="entrega-codigo" href="index.html#BASE-07">BASE-07</a> Validar o modelo com amostras anonimizadas</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-15">15/12/2026</time>
+            <span class="entrega-selo" data-resultado="pro-futuro">PRO FUTURO</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
+          <section class="entrega-resumo" aria-label="Validação adiada">
+            <h3>Por que ficou para depois</h3>
+            <p>Adiada por decisão do responsável em 17/12/2026.</p>
             <p>Usuários e perfis do TeamMove foram conferidos e importados para o banco local de desenvolvimento, por decisão do responsável, para testar a lista de usuários com os dados reais. O critério pede amostras anonimizadas e cobre também permissões, associados, contatos e vínculos por unidade.</p>
             <h3>O que falta para concluir</h3>
             <ol>
@@ -767,15 +793,16 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-BASE-02" data-tarefa="BASE-02" data-resultado="parcial">
+      <li class="entrega" id="entrega-BASE-02" data-tarefa="BASE-02" data-resultado="pro-futuro">
         <article aria-labelledby="entrega-BASE-02-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-BASE-02-titulo"><a class="entrega-codigo" href="index.html#BASE-02">BASE-02</a> Preparar os ambientes e os segredos</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-11">11/12/2026</time>
+            <span class="entrega-selo" data-resultado="pro-futuro">PRO FUTURO</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <h3>Por que ficou parcial</h3>
+          <section class="entrega-resumo" aria-label="Validação adiada">
+            <h3>Por que ficou para depois</h3>
+            <p>Adiada por decisão do responsável em 17/12/2026.</p>
             <p>A configuração dos ambientes foi implementada e testada. A homologação hospedada ainda não existe porque a hospedagem e o cofre de segredos ainda precisam ser definidos.</p>
             <h3>O que falta para concluir</h3>
             <ol>
