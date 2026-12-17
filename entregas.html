@@ -28,6 +28,31 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAD-05" data-tarefa="CAD-05" data-resultado="parcial">
+        <article aria-labelledby="entrega-CAD-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAD-05-titulo"><a class="entrega-codigo" href="index.html#CAD-05">CAD-05</a> Aplicar a hierarquia de responsável</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>A regra da equipe foi decidida e já vale na lista de usuários, com o filtro <strong>Minha equipe</strong>. Falta aplicá-la à agenda, às atividades e aos indicadores quando essas telas existirem, e conferir o comportamento no TeamMove, cujo login estava fora do ar.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAD-05" aria-label="Ver demanda CAD-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CAD-05">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável decidiu que a equipe recorta pessoas dentro do alcance de unidades e nunca o amplia. A equipe inclui todos os níveis abaixo do gestor.</dd></div>
+              <div><dt>Resultado</dt><dd>A equipe é calculada no servidor a cada consulta, então trocar o responsável vale na consulta seguinte. A lista de usuários aceita <code>equipe=minha</code>, e o web mostra o seletor <strong>Pessoas</strong>. Sem a ação "Visualizar atividades de todos os usuários", a conta verá as atividades dela e da equipe; com a ação, as de todos na unidade.</dd></div>
+              <div><dt>Verificação</dt><dd>A checagem de tipos passou. Na base fictícia, a consulta da equipe devolveu subordinados diretos e indiretos. Os testes automatizados estão adiados.</dd></div>
+              <div><dt>Pendência</dt><dd>Aplicar a regra na agenda e nos indicadores (<a href="index.html#VIS-04">VIS-04</a>, <a href="index.html#DASH-03">DASH-03</a>) e comparar com o TeamMove quando o login voltar.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAD-03" data-tarefa="CAD-03" data-resultado="parcial">
         <article aria-labelledby="entrega-CAD-03-titulo">
           <header class="entrega-topo">
