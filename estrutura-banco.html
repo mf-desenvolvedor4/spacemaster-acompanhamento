@@ -631,84 +631,137 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAD-05" title="Aplicar a hierarquia de responsável">CAD-05</a></li><li><a href="#demanda-VIS-02" title="Modelar atividades e estados">VIS-02</a></li><li><a href="#demanda-VIS-04" title="Entregar a agenda no web">VIS-04</a></li><li><a href="#demanda-VIS-05" title="Executar visitas no app">VIS-05</a></li><li><a href="#demanda-VIS-06" title="Homologar o fluxo de visitas">VIS-06</a></li><li><a href="#demanda-CAR-01" title="Implementar o Cluster de Associados">CAR-01</a></li><li><a href="#demanda-CAR-03" title="Entregar a Gestão da Agenda">CAR-03</a></li><li><a href="#demanda-MIG-08" title="Agenda e visitas">MIG-08</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_modelo" data-index-item data-kind="table" data-stages="2,3,4">
-<summary><code class="name">checklist_modelo</code><span class="meta">Etapa 2 · Proposta</span></summary>
+<summary><code class="name">checklist_modelo</code><span class="meta">Etapa 2 · Criada</span></summary>
 <div class="card-body"><p>Identidade estável de um template.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de checklist_modelo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Apontar cada aplicação para uma versão imutável.</p>
+<tr><th scope="row"><code>descricao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>configuracao_legado</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p><code>estado</code> é <code>liberado</code>, <code>em_cadastro</code> ou <code>desativado</code>, como LIBERADO, EM_CADASTRO e DESATIVADO na origem, e substitui o <code>ativo</code> proposto. <code>configuracao_legado</code> guarda as opções do modelo na origem (assinatura, e-mail, laudo, plano de ação), sem regra na V1. O conteúdo fica nas versões, e cada aplicação aponta para uma versão imutável. O ID de origem fica em <code>referencia_legado</code> (entidade <code>checklist_modelo</code>).</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-01" title="Fechar os tipos de atividade da V1">VIS-01</a></li><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-EAD-01" title="Implementar cursos">EAD-01</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_versao" data-index-item data-kind="table" data-stages="2,3,4">
-<summary><code class="name">checklist_versao</code><span class="meta">Etapa 2 · Proposta</span></summary>
+<summary><code class="name">checklist_versao</code><span class="meta">Etapa 2 · Criada</span></summary>
 <div class="card-body"><p>Versão do template aplicada à atividade.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de checklist_versao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>modelo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_modelo">checklist_modelo</a></td></tr>
-<tr><th scope="row"><code>numero</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>numero</code></th><td><code>integer</code></td><td>Obrigatório</td><td>Único por modelo</td></tr>
 <tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>publicada_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>exige_aprovacao</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>regra_pontuacao</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>exige_aprovacao</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Modelo e versão únicos. Regra aplicada é preservada na versão.</p>
+<tr><th scope="row"><code>origem</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>assinatura</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_por_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>A origem não versiona os modelos. A versão 1 de cada modelo é a configuração importada. Cada publicação na tela, ou cada mudança vista numa nova importação (a <code>assinatura</code> resume perguntas e opções), cria a versão seguinte. A vigente é a publicada de maior número. Um gatilho recusa alteração e exclusão da versão, das perguntas e das opções. <code>origem</code> é <code>teammove</code> ou <code>spacemaster</code>.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-CAR-07" title="Ampliar tipos e checklists">CAR-07</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_pergunta" data-index-item data-kind="table" data-stages="2,4">
-<summary><code class="name">checklist_pergunta</code><span class="meta">Etapa 2 · Proposta</span></summary>
+<summary><code class="name">checklist_pergunta</code><span class="meta">Etapa 2 · Criada</span></summary>
 <div class="card-body"><p>Pergunta de uma versão do template.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de checklist_pergunta" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>versao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_versao">checklist_versao</a></td></tr>
-<tr><th scope="row"><code>chave</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>chave</code></th><td><code>text</code></td><td>Obrigatório</td><td>Única por versão</td></tr>
+<tr><th scope="row"><code>grupo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>grupo_ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>enunciado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>tipo_resposta</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>obrigatoria</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>peso</code></th><td><code>numeric(18,4)</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>pergunta_pai_chave</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>opcao_pai_chave</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>configuracao</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Chave e ordem por versão. Definir como condições, notas e tipos de arquivos chegam da origem.</p>
+<h4>Integridade e validação</h4><p><code>chave</code> é a identidade da pergunta entre versões: o ID de origem nas importadas e um UUID nas criadas aqui. <code>grupo</code> é a seção do formulário. <code>tipo_resposta</code> aceita <code>multipla_escolha</code>, <code>caixa_selecao</code>, <code>texto</code>, <code>texto_paragrafo</code>, <code>numerico</code>, <code>data</code>, <code>horario</code> e <code>anexo</code>. A condição (<code>pergunta_pai_chave</code> e <code>opcao_pai_chave</code>, preenchidas juntas) faz a pergunta aparecer quando a pergunta pai recebe a opção. <code>configuracao</code> guarda as demais regras da origem (câmera, galeria, anexo, observação, intervalo, casas decimais) e passa para a versão seguinte pela chave. Só recebe inclusões.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_opcao" data-index-item data-kind="table" data-stages="2,4">
-<summary><code class="name">checklist_opcao</code><span class="meta">Etapa 2 · Proposta</span></summary>
+<summary><code class="name">checklist_opcao</code><span class="meta">Etapa 2 · Criada</span></summary>
 <div class="card-body"><p>Alternativa de uma pergunta.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de checklist_opcao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>pergunta_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_pergunta">checklist_pergunta</a></td></tr>
-<tr><th scope="row"><code>chave</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>chave</code></th><td><code>text</code></td><td>Obrigatório</td><td>Única por pergunta</td></tr>
 <tr><th scope="row"><code>rotulo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>pontuacao</code></th><td><code>numeric(18,4)</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Alternativa pertence à pergunta e à versão usadas pela resposta.</p>
+<tr><th scope="row"><code>pontuacao</code></th><td><code>numeric(18,4)</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>configuracao</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>A alternativa pertence à pergunta e, por ela, à versão usada pela resposta. <code>pontuacao</code> é o peso da opção na origem. <code>configuracao</code> guarda as regras da origem (anexo obrigatório, tarefa gerada, anula pergunta). Só recebe inclusões.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_aplicado" data-index-item data-kind="table" data-stages="2,3,4">
-<summary><code class="name">checklist_aplicado</code><span class="meta">Etapa 2 · Proposta</span></summary>
+<summary><code class="name">checklist_aplicado</code><span class="meta">Etapa 2 · Criada</span></summary>
 <div class="card-body"><p>Instância preenchida de uma versão de checklist.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de checklist_aplicado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>versao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_versao">checklist_versao</a></td></tr>
 <tr><th scope="row"><code>atividade_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-atividade">atividade</a></td></tr>
 <tr><th scope="row"><code>respondente_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
 <tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>cancelamento</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>iniciado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>respondido_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>pontuacao</code></th><td><code>numeric(18,4)</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>O contexto pode ser atividade ou vinculação posterior a chamado. Confirmar quantas instâncias podem existir por atividade.</p>
+<tr><th scope="row"><code>pontuacao</code></th><td><code>numeric(18,4)</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>aprovacao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>aprovacao_por_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>aprovacao_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>aprovacao_observacao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>dados_legado</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p><code>estado</code> é <code>em_andamento</code> ou <code>respondido</code>. <code>cancelamento</code> marca o checklist de cancelamento da atividade. <code>aprovacao</code> é nula até a decisão e depois vale <code>aprovado</code> ou <code>reprovado</code>, sempre com <code>aprovacao_em</code>. Só a versão que exige aprovação aceita a decisão, uma única vez. Na importação, o respondente é o responsável da atividade e o nome de quem aprovou na origem fica em <code>dados_legado</code>, porque a origem não informa o ID dessa conta. A origem permite mais de um checklist por atividade. O ID de origem fica em <code>referencia_legado</code> (entidade <code>checklist_aplicado</code>).</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAD-05" title="Aplicar a hierarquia de responsável">CAD-05</a></li><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-VIS-04" title="Entregar a agenda no web">VIS-04</a></li><li><a href="#demanda-VIS-05" title="Executar visitas no app">VIS-05</a></li><li><a href="#demanda-VIS-06" title="Homologar o fluxo de visitas">VIS-06</a></li><li><a href="#demanda-CAR-07" title="Ampliar tipos e checklists">CAR-07</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_resposta" data-index-item data-kind="table" data-stages="2,3,4">
-<summary><code class="name">checklist_resposta</code><span class="meta">Etapa 2 · Proposta</span></summary>
+<summary><code class="name">checklist_resposta</code><span class="meta">Etapa 2 · Criada</span></summary>
 <div class="card-body"><p>Resposta atual a uma pergunta na instância.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de checklist_resposta" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>aplicado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_aplicado">checklist_aplicado</a></td></tr>
+<tr><th scope="row"><code>versao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK composta com o aplicado e a pergunta</td></tr>
 <tr><th scope="row"><code>pergunta_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_pergunta">checklist_pergunta</a></td></tr>
-<tr><th scope="row"><code>valor</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>valor</code></th><td><code>jsonb</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>respondido_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Única por instância e pergunta. A pergunta deve pertencer à versão da instância.</p>
+<h4>Integridade e validação</h4><p>Única por instância e pergunta. <code>versao_id</code> repete a versão do aplicado, e as duas chaves compostas (aplicado e versão, pergunta e versão) garantem que a pergunta respondida pertence à versão da instância. <code>valor</code> é uma lista, porque a caixa de seleção aceita várias respostas: <code>[{ texto, opcao, observacao, tarefa, anexos: [{ url, tipo, extensao, latitude, longitude, em }] }]</code>. Os anexos ficam só com o endereço da origem. A cópia dos arquivos fica para a migração.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-VIS-05" title="Executar visitas no app">VIS-05</a></li><li><a href="#demanda-CAR-07" title="Ampliar tipos e checklists">CAR-07</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-tipo_atividade_checklist" data-index-item data-kind="table" data-stages="2,3,4">
+<summary><code class="name">tipo_atividade_checklist</code><span class="meta">Etapa 2 · Criada</span></summary>
+<div class="card-body"><p>Modelos de checklist usados por cada tipo de atividade.</p>
+<p>Criada pela migração <code>0015_checklist.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>, com a aprovação do responsável em 17/12/2026.</p>
+<div class="table-wrap" role="region" aria-label="Campos de tipo_atividade_checklist" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK; FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>tipo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK; FK → <a href="#tabela-tipo_atividade">tipo_atividade</a></td></tr>
+<tr><th scope="row"><code>modelo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK; FK → <a href="#tabela-checklist_modelo">checklist_modelo</a></td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>A origem só informa o nome e a cor do tipo em <code>taskType</code>. A carga liga pelo nome, sem diferenciar caixa e espaços nas pontas, e um nome homônimo recebe o modelo nos dois IDs. Um tipo pode usar vários modelos, e um modelo pode servir a vários tipos.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-checklist_configuracao" data-index-item data-kind="table" data-stages="2,3,4">
+<summary><code class="name">checklist_configuracao</code><span class="meta">Etapa 2 · Criada</span></summary>
+<div class="card-body"><p>Faixa de Pontuação dos checklists, única para a organização.</p>
+<p>Criada pela migração <code>0016_checklist_configuracao.sql</code> na <a href="entregas.html#entrega-VIS-03">VIS-03</a>, com a aprovação do responsável em 17/12/2026.</p>
+<div class="table-wrap" role="region" aria-label="Campos de checklist_configuracao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK; FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>mostrar_peso</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>faixas</code></th><td><code>jsonb</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>versao</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_por_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>É a aba Faixa de Pontuação do TeamMove (<code>GET /api/checklistTemplate/configuration</code>). <code>faixas</code> é a lista ordenada <code>[{ ate, cor, descricao }]</code>: a primeira começa em 0, cada uma começa onde a anterior termina e a última termina em 100. A API valida a ordem e confere <code>versao</code> na gravação. A faixa de cada checklist respondido é calculada na leitura pela pontuação, como na origem, então mudar as faixas muda a classificação de todos. <code>mostrar_peso</code> vale para o preenchimento no app. A carga grava a configuração da origem enquanto <code>atualizado_por_id</code> está vazio, isto é, enquanto ninguém a editou na SpaceMaster. Substitui o uso de <code>checklist_versao.regra_pontuacao</code> para as faixas.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_resposta_opcao" data-index-item data-kind="table" data-stages="2,4">
 <summary><code class="name">checklist_resposta_opcao</code><span class="meta">Etapa 2 · Proposta</span></summary>
@@ -718,6 +771,7 @@
 <tr><th scope="row"><code>resposta_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_resposta">checklist_resposta</a></td></tr>
 <tr><th scope="row"><code>opcao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_opcao">checklist_opcao</a></td></tr></tbody></table></div>
 <h4>Integridade e validação</h4><p>Par único de resposta e opção. Adequar a cardinalidade ao tipo da pergunta.</p>
+<p><strong>Não criada na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</strong> A opção escolhida fica em <code>checklist_resposta.valor</code> (campo <code>opcao</code>), aprovado pelo responsável em 17/12/2026. Volta à pauta se um indicador precisar consultar opções por índice.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_resposta_arquivo" data-index-item data-kind="table" data-stages="2,4">
@@ -729,6 +783,7 @@
 <tr><th scope="row"><code>arquivo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-arquivo">arquivo</a></td></tr>
 <tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
 <h4>Integridade e validação</h4><p>Evitar anexar a mesma referência duas vezes. Confirmar retenção e acesso das evidências.</p>
+<p><strong>Não criada na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</strong> Por decisão de 17/12/2026, o anexo fica só como endereço em <code>checklist_resposta.valor</code>. A tabela entra quando os arquivos forem copiados da origem.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-checklist_evento" data-index-item data-kind="table" data-stages="2,4">
@@ -745,6 +800,7 @@
 <tr><th scope="row"><code>alteracao</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>ocorrido_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
 <h4>Integridade e validação</h4><p>Eventos ordenados com autoria. Validar a fonte de histórico e anexos por versão.</p>
+<p><strong>Não criada na <a href="entregas.html#entrega-VIS-03">VIS-03</a>.</strong> A aprovação fica em <code>checklist_aplicado</code> e em <code>evento_auditoria</code>, e a publicação de versão também vai para a auditoria. Devolução e histórico de resposta entram com a VIS-05, se o app precisar.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details></div></section>
 <section class="group" id="dominio-financeiro" data-group aria-labelledby="dominio-title-financeiro"><div class="group-head"><h3 id="dominio-title-financeiro">Títulos, pagamentos e posição</h3><small>Etapa 2</small></div><div class="card-list"><details class="model-card" id="tabela-titulo_financeiro" data-index-item data-kind="table" data-stages="2,4">
@@ -2590,7 +2646,7 @@
 <details class="task-card" id="demanda-VIS-03" data-index-item data-kind="task" data-stages="2">
 <summary><code>VIS-03</code>Implementar checklists com versão<span class="meta">Gravação</span></summary>
 <div class="card-body"><p>Versiona perguntas e guarda respostas, aprovação e anexos ligados à versão.</p>
-<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-checklist_modelo" title="Tabela proposta">checklist_modelo</a></li><li><a href="#tabela-checklist_versao" title="Tabela proposta">checklist_versao</a></li><li><a href="#tabela-checklist_pergunta" title="Tabela proposta">checklist_pergunta</a></li><li><a href="#tabela-checklist_opcao" title="Tabela proposta">checklist_opcao</a></li><li><a href="#tabela-checklist_aplicado" title="Tabela proposta">checklist_aplicado</a></li><li><a href="#tabela-checklist_resposta" title="Tabela proposta">checklist_resposta</a></li><li><a href="#tabela-checklist_resposta_opcao" title="Tabela proposta">checklist_resposta_opcao</a></li><li><a href="#tabela-checklist_resposta_arquivo" title="Tabela proposta">checklist_resposta_arquivo</a></li><li><a href="#tabela-checklist_evento" title="Tabela proposta">checklist_evento</a></li></ul>
+<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-checklist_modelo" title="Tabela proposta">checklist_modelo</a></li><li><a href="#tabela-checklist_versao" title="Tabela proposta">checklist_versao</a></li><li><a href="#tabela-checklist_pergunta" title="Tabela proposta">checklist_pergunta</a></li><li><a href="#tabela-checklist_opcao" title="Tabela proposta">checklist_opcao</a></li><li><a href="#tabela-checklist_aplicado" title="Tabela proposta">checklist_aplicado</a></li><li><a href="#tabela-checklist_resposta" title="Tabela proposta">checklist_resposta</a></li><li><a href="#tabela-checklist_resposta_opcao" title="Tabela proposta">checklist_resposta_opcao</a></li><li><a href="#tabela-checklist_resposta_arquivo" title="Tabela proposta">checklist_resposta_arquivo</a></li><li><a href="#tabela-checklist_evento" title="Tabela proposta">checklist_evento</a></li><li><a href="#tabela-tipo_atividade_checklist" title="Tabela proposta">tipo_atividade_checklist</a></li><li><a href="#tabela-checklist_configuracao" title="Tabela proposta">checklist_configuracao</a></li></ul>
 <a class="task-source" href="index.html#VIS-03">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-VIS-04" data-index-item data-kind="task" data-stages="2">
