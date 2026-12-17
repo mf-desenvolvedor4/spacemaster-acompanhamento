@@ -387,7 +387,7 @@
           </header>
           <section class="entrega-resumo" aria-label="Validação adiada">
             <h3>Por que ficou para depois</h3>
-            <p>O app passou a usar as permissões da API nos atalhos, nas fichas e nas rotas diretas de Associados e Perfil de Usuários. Os bundles de Android e iOS foram gerados. Falta validar o fluxo em instalações nativas e em homologação.</p>
+            <p>O cartão Associados, dentro de Configurações, abre a lista existente no web e no app para quem tem a permissão de Unidades. As fichas e as rotas diretas usam a autorização da API. Falta validar o fluxo em instalações nativas e em homologação.</p>
             <h3>O que falta para concluir</h3>
             <p>Testar menu e link direto no Android e no iOS com contas que têm escopos diferentes. Na mesma sessão, retirar o vínculo e confirmar a atualização do acesso.</p>
           </section>
@@ -399,7 +399,7 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>A API informa as permissões da sessão (<code>acoes</code>) e, em cada ficha de conta e de associado, se a pessoa pode editar (<code>podeEditar</code>). No web, Associados aparece com Unidades, e Usuários e Perfil de Usuários aparecem com Usuários. As mesmas regras valem para o endereço direto. A ficha da conta, para quem não tem alcance da organização, mostra só as unidades, os perfis e os subordinados do alcance, e o responsável de fora aparece como "Fora do seu alcance". Salvar a conta mantém as unidades que a pessoa não vê. As alterações de perfis e de vínculos já ficam na auditoria, com autor e recurso.</dd></div>
-              <div><dt>Verificação</dt><dd>O teste da API confirmou a atualização das capacidades na sessão aberta após a revogação de um perfil. O teste do catálogo verificou que a chave da API controla a área protegida. Passaram as checagens do repositório e a exportação de Android e iOS.</dd></div>
+              <div><dt>Verificação</dt><dd>O teste da API confirmou a atualização das capacidades na sessão aberta após a revogação de um perfil. O teste do catálogo confirmou o endereço do cartão Associados e sua visibilidade para quem tem Unidades, inclusive sem permissão de Usuários. Passaram as checagens do repositório, o build web e a exportação de Android e iOS.</dd></div>
               <div><dt>Decisões</dt><dd>Seguidas do modelo, sem pergunta nova. Só as áreas com tela ganharam permissão; as áreas em preparação continuam visíveis até ganharem tela. O responsável fora do alcance aparece com nome genérico para não ser trocado ao salvar.</dd></div>
               <div><dt>Pendências</dt><dd>Rodada em instalações nativas e homologação com a operação na <a href="index.html#ACL-06">ACL-06</a>. Busca e ficha de associados no app seguem na <a href="index.html#CAD-04">CAD-04</a>.</dd></div>
               <div><dt>Vínculos</dt><dd class="dependency-list"><a href="index.html#ACL-05">Tarefa no roadmap</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/ACL-05.md">Registro técnico</a> <a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/autorizacao.md#reflexo-no-web">Reflexo no web</a> <a href="estrutura-banco.html#demanda-ACL-05">Estrutura de banco</a></dd></div>
