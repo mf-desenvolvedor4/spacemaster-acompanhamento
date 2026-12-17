@@ -28,6 +28,31 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-VIS-02" data-tarefa="VIS-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-VIS-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-VIS-02-titulo"><a class="entrega-codigo" href="index.html#VIS-02">VIS-02</a> Modelar atividades e estados</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>As atividades têm estados, transições validadas no servidor e histórico com autor. Todas as atividades do TeamMove foram importadas no banco local, e a ficha do associado mostra o histórico de visitas com agendar, reagendar, concluir, cancelar e reabrir. Falta conferir a tela com uma sessão real, trazer as contas de origem que não vieram na carga de usuários e decidir o destino dos tipos inativos ainda em uso.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#VIS-02" aria-label="Ver demanda VIS-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-VIS-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Estado gravado em agendada, concluída e cancelada. Atrasada é calculada pelo prazo vencido, como no TeamMove. Agendada pode ser reagendada, concluída ou cancelada, concluída pode ser reaberta, e cancelada é final. Cada mudança registra autor, motivo e valores alterados em <a href="estrutura-banco.html#tabela-evento_atividade">evento_atividade</a>. As permissões de Atividades da matriz passaram a valer no servidor, com o recorte de equipe da <a href="#entrega-CAD-05">CAD-05</a>.</dd></div>
+              <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável aprovou as tabelas <a href="estrutura-banco.html#tabela-atividade">atividade</a> e <a href="estrutura-banco.html#tabela-evento_atividade">evento_atividade</a>, o estado em três valores com atrasada calculada, a reabertura como evento e a importação de todas as datas.</dd></div>
+              <div><dt>Verificação</dt><dd>A checagem de tipos passou. A importação conferiu o total da origem, e a situação calculada bate com a do TeamMove nos últimos 12 meses. As rotas novas respondem 401 sem sessão e aparecem no OpenAPI. A tela ainda não foi aberta com uma sessão. Os testes automatizados estão adiados.</dd></div>
+              <div><dt>Pendência</dt><dd>Conferir a tela com perfis diferentes; carregar as contas de origem que aparecem como responsáveis e não vieram na carga de usuários; decidir os tipos inativos ainda em uso; cadastro do tipo de atividade; execução no app (VIS-05).</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-VIS-01" data-tarefa="VIS-01" data-resultado="parcial">
         <article aria-labelledby="entrega-VIS-01-titulo">
           <header class="entrega-topo">
@@ -48,7 +73,7 @@
               <div><dt>Resultado</dt><dd>A aba Tipos de atividades tem busca, filtro por agrupador, cartões com cor, ícone, categoria e nome, e os inativos recolhidos. Os agrupadores podem ser adicionados, editados e excluídos, com auditoria. O cadastro do próprio tipo fica para a <a href="index.html#VIS-02">VIS-02</a>.</dd></div>
               <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável aprovou a tabela <a href="estrutura-banco.html#tabela-agrupador_tipo_atividade">agrupador_tipo_atividade</a> e as colunas novas em <code>tipo_atividade</code>, com importação completa do TeamMove.</dd></div>
               <div><dt>Verificação</dt><dd>A checagem de tipos passou. A importação atualizou os 46 tipos e criou 1 agrupador com 8 tipos. A ordem dos cartões confere com a tela do TeamMove. Os testes automatizados estão adiados.</dd></div>
-              <div><dt>Pendência</dt><dd>Aprovação da lista pela operação, significado das regras de cada tipo, uso por tipo nos últimos 12 meses e o formulário Novo.</dd></div>
+              <div><dt>Pendência</dt><dd>Aprovação da lista pela operação, confirmação das regras de cada tipo e o formulário Novo. A contagem por tipo nos últimos 12 meses foi feita na <a href="#entrega-VIS-02">VIS-02</a> e mostra tipos inativos ainda em uso.</dd></div>
             </dl>
           </details>
         </article>
