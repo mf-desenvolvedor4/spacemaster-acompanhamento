@@ -28,6 +28,29 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAD-02" data-tarefa="CAD-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-CAD-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAD-02-titulo"><a class="entrega-codigo" href="index.html#CAD-02">CAD-02</a> Tratar IDs de API duplicados</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
+            <p>A carga de usuários e associados recusa novas associações de códigos ambíguos. Os cadastros e vínculos existentes ficam preservados. Falta confirmar os emissores e decidir com a operação os casos históricos.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAD-02" aria-label="Ver demanda CAD-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CAD-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A carga conta separadamente códigos que aparecem em mais de um registro do lote e códigos já associados a outro cadastro. Uma troca recusada preserva o código anterior do usuário.</dd></div>
+              <div><dt>Verificação</dt><dd>Passaram 67 testes de integração do banco e 52 da API, incluindo homônimos, conflitos históricos, códigos de sistemas diferentes e uma segunda carga em ordem inversa.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAD-01" data-tarefa="CAD-01" data-resultado="parcial">
         <article aria-labelledby="entrega-CAD-01-titulo">
           <header class="entrega-topo">
