@@ -36,7 +36,7 @@
             <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>O menu web abre o agendamento com o tipo já selecionado. A operação aprovou exigir Inserir e Ação rápida. No levantamento, os perfis importados estavam com Ação rápida desligada. Falta homologar com um perfil autorizado que tenha a marca habilitada.</p>
+            <p>Atividades Rápidas mostra apenas Reunião rápida e Agendar reunião, conforme a revisão na tela oficial. Os dois itens ficam em preparação para a CAR-08. O agendamento rápido dos tipos comuns abre pelo endereço direto. Falta homologar com um perfil autorizado da operação.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-08" aria-label="Ver demanda VIS-08">Ver demanda</a>
@@ -45,10 +45,11 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Um tipo ativo só entra no menu quando as duas marcas pertencem ao mesmo vínculo vigente. O servidor confere a marca e o alcance de Agendar ao abrir opções e ao gravar. A busca só mostra associados do alcance.</dd></div>
+              <div><dt>Resultado</dt><dd>O submenu de reuniões aparece para quem tem um tipo de reunião ativo com Inserir e Ação rápida no mesmo vínculo vigente e alcance de Agendar. O servidor verifica as marcas e o alcance ao abrir opções e gravar um tipo rápido comum pelo endereço direto.</dd></div>
               <div><dt>Verificação</dt><dd>Com dados sintéticos no PostgreSQL, um tipo com as duas marcas permitiu agendar. Tipos inativos e marcas separadas ficaram fora do menu. Revogação, unidade alheia e conta desativada bloquearam o envio, e o reenvio manteve uma atividade. No navegador, a sessão simulada abriu o tipo correto e exibiu a confirmação do envio fictício.</dd></div>
               <div><dt>Pendência de aceite</dt><dd>Homologar no ambiente da operação com um perfil que tenha a marca e outro que só tenha Inserir. As reuniões seguem a <a href="index.html#CAR-08">CAR-08</a>.</dd></div>
               <div><dt>Conta Dev</dt><dd>A configuração local e a carga fictícia passaram a marcar Ação rápida no perfil Dev Master. A consulta de capacidades retornou 16 tipos elegíveis no banco local.</dd></div>
+              <div><dt>Revisão do submenu</dt><dd>No Chrome com a Conta Dev, Atividades Rápidas mostrou somente Reunião rápida e Agendar reunião. As duas opções abriram a tela de preparação da CAR-08.</dd></div>
             </dl>
           </details>
         </article>
