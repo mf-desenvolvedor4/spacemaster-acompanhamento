@@ -1515,56 +1515,105 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-ciclo_campanha_atividade" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">ciclo_campanha_atividade</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Ciclo ou janela de campanha de atividade.</p>
+<summary><code class="name">ciclo_campanha_atividade</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Ciclo (período publicado) de um agrupador de campanhas de atividade.</p>
+<p>Criada pela migração <code>0017_campanha_atividade.sql</code> na <a href="entregas.html#entrega-CAR-05">CAR-05</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de ciclo_campanha_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>agrupador_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-agrupador_campanha_atividade">agrupador_campanha_atividade</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>inicio_em</code></th><td><code>date</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>fim_em</code></th><td><code>date</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Validar limites dos ciclos e domínio de datas.</p>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Fim igual ou posterior ao início. A origem deixa as datas vazias em 26 dos 43 ciclos (o ciclo Geral).</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-campanha_atividade" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">campanha_atividade</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Campanha com tipo, estado de publicação e material opcional.</p>
+<summary><code class="name">campanha_atividade</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Campanha de atividade de um ciclo, com tipo, período e regras de execução. Inativar não apaga atividades.</p>
+<p>Criada pela migração <code>0017_campanha_atividade.sql</code> na <a href="entregas.html#entrega-CAR-05">CAR-05</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de campanha_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>ciclo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-ciclo_campanha_atividade">ciclo_campanha_atividade</a></td></tr>
-<tr><th scope="row"><code>tipo_atividade_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-tipo_atividade">tipo_atividade</a></td></tr>
-<tr><th scope="row"><code>conteudo_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-conteudo">conteudo</a></td></tr>
+<tr><th scope="row"><code>tipo_atividade_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-tipo_atividade">tipo_atividade</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>inicio_em</code></th><td><code>date</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>fim_em</code></th><td><code>date</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>inativada_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>publicada_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>inativada_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Preservar estados e histórico. Uma publicação gera ocorrências apenas no fluxo operacional.</p>
+<tr><th scope="row"><code>excluida_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>permite_cancelamento</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>checklist_cancelamento_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-checklist_modelo">checklist_modelo</a></td></tr>
+<tr><th scope="row"><code>usa_bloqueio</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>bloqueio_dias</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>inicio_instantaneo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>conteudo_origem</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>origem</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>dados_legado</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p><code>origem</code> é <code>teammove</code> ou <code>spacemaster</code>. O tipo só fica vazio em campanha importada sem tipo no catálogo (5 rascunhos inativos, que entram como "(sem nome)"). O conteúdo ligado fica em <code>conteudo_origem</code> (ID e título de origem) até a biblioteca da CONT-01. <code>dados_legado</code> guarda o tipo de origem e as nomenclaturas.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-agrupador_campanha_atividade" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">agrupador_campanha_atividade</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Campanha pai: agrupa os ciclos de campanhas de atividade.</p>
+<p>Criada pela migração <code>0017_campanha_atividade.sql</code> na <a href="entregas.html#entrega-CAR-05">CAR-05</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de agrupador_campanha_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>recorrente</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Nome não vazio. Na carga, <code>ativo</code> vem da situação da campanha pai (A ou I) e <code>recorrente</code>, da marca da origem.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-grupo_campanha_atividade" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">grupo_campanha_atividade</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Grupo do público de uma campanha de atividade.</p>
+<p>Criada pela migração <code>0017_campanha_atividade.sql</code> na <a href="entregas.html#entrega-CAR-05">CAR-05</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de grupo_campanha_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>campanha_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-campanha_atividade">campanha_atividade</a></td></tr>
+<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Aprovada com a CAR-05 em 18/12/2026: na origem, o público da campanha é dividido em grupos com descrição e ordem.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-publico_campanha_atividade" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">publico_campanha_atividade</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Grupo e destinatário da campanha com unidade, quando aplicável.</p>
+<summary><code class="name">publico_campanha_atividade</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Pessoa e unidade que devem executar a campanha.</p>
+<p>Criada pela migração <code>0017_campanha_atividade.sql</code> na <a href="entregas.html#entrega-CAR-05">CAR-05</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de publico_campanha_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>campanha_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-campanha_atividade">campanha_atividade</a></td></tr>
-<tr><th scope="row"><code>grupo</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>usuario_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
-<tr><th scope="row"><code>unidade_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-unidade">unidade</a></td></tr>
-<tr><th scope="row"><code>origem_atribuicao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Composição por usuário e unidade a conferir. Preservar atribuições históricas no recorte validado.</p>
+<tr><th scope="row"><code>grupo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-grupo_campanha_atividade">grupo_campanha_atividade</a></td></tr>
+<tr><th scope="row"><code>usuario_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>usuario_origem</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>unidade_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-unidade">unidade</a></td></tr>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>situacao_origem</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>atividade_origem</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Uma unidade por pessoa em cada campanha. A conta fica vazia só quando a pessoa de origem não foi importada; o ID de origem vai em <code>usuario_origem</code>. Público que sai da origem fica inativo. <code>situacao_origem</code> (pendente, agendada, concluida ou cancelada) e <code>atividade_origem</code> guardam o que a origem informou na carga e só entram no progresso quando não há ocorrência.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-ocorrencia_campanha_atividade" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">ocorrencia_campanha_atividade</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Relação entre a campanha publicada, seu público e atividade gerada.</p>
+<summary><code class="name">ocorrencia_campanha_atividade</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Tarefa gerada para um público da campanha. Aguarda agendamento enquanto o vínculo com a atividade estiver vazio.</p>
+<p>Criada pela migração <code>0017_campanha_atividade.sql</code> e ampliada pela <code>0018_publicacao_campanha_atividade.sql</code> na <a href="entregas.html#entrega-CAR-05">CAR-05</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de ocorrencia_campanha_atividade" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>publico_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-publico_campanha_atividade">publico_campanha_atividade</a></td></tr>
-<tr><th scope="row"><code>atividade_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-atividade">atividade</a></td></tr>
+<tr><th scope="row"><code>atividade_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-atividade">atividade</a></td></tr>
 <tr><th scope="row"><code>gerada_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Identidade idempotente da ocorrência. Usar o estado da atividade no progresso.</p>
+<h4>Integridade e validação</h4><p>Uma tarefa por público e uma ocorrência por atividade vinculada. Na publicação local, <code>atividade_id</code> fica vazio. A importação conserva o ID provisório do TeamMove no próprio público.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-evento_agenda_externa" data-index-item data-kind="table" data-stages="3,4">
@@ -2312,7 +2361,7 @@
 <details class="model-card" id="consulta-campanha_atividade" data-index-item data-kind="view" data-stages="3">
 <summary><span class="name">Progresso por campanha de atividade</span><span class="meta">Etapa 3 · Consulta</span></summary>
 <div class="card-body"><p>Resume ocorrências e execução do público por unidade.</p>
-<h4>Tabelas de origem</h4><ul class="refs"><li><a href="#tabela-campanha_atividade" title="Tabela proposta">campanha_atividade</a></li><li><a href="#tabela-ciclo_campanha_atividade" title="Tabela proposta">ciclo_campanha_atividade</a></li><li><a href="#tabela-publico_campanha_atividade" title="Tabela proposta">publico_campanha_atividade</a></li><li><a href="#tabela-ocorrencia_campanha_atividade" title="Tabela proposta">ocorrencia_campanha_atividade</a></li><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li></ul>
+<h4>Tabelas de origem</h4><ul class="refs"><li><a href="#tabela-campanha_atividade" title="Tabela criada">campanha_atividade</a></li><li><a href="#tabela-grupo_campanha_atividade" title="Tabela criada">grupo_campanha_atividade</a></li><li><a href="#tabela-ciclo_campanha_atividade" title="Tabela criada">ciclo_campanha_atividade</a></li><li><a href="#tabela-publico_campanha_atividade" title="Tabela criada">publico_campanha_atividade</a></li><li><a href="#tabela-ocorrencia_campanha_atividade" title="Tabela criada">ocorrencia_campanha_atividade</a></li><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li></ul>
 <p><strong>A confirmar.</strong> Confirmar se a extração cobre períodos antigos, inativos e todas as ocorrências.</p>
 <h4>Tarefas relacionadas</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li></ul>
 </div></details>
@@ -2880,9 +2929,10 @@
 </div></details>
 <details class="task-card" id="demanda-CAR-05" data-index-item data-kind="task" data-stages="3">
 <summary><code>CAR-05</code>Implementar Campanhas de Atividade<span class="meta">Gravação</span></summary>
-<div class="card-body"><p>Persiste campanha, públicos, ciclos, ocorrências e progresso por unidade.</p>
-<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-agrupador_campanha_atividade" title="Tabela proposta">agrupador_campanha_atividade</a></li><li><a href="#tabela-ciclo_campanha_atividade" title="Tabela proposta">ciclo_campanha_atividade</a></li><li><a href="#tabela-campanha_atividade" title="Tabela proposta">campanha_atividade</a></li><li><a href="#tabela-publico_campanha_atividade" title="Tabela proposta">publico_campanha_atividade</a></li><li><a href="#tabela-ocorrencia_campanha_atividade" title="Tabela proposta">ocorrencia_campanha_atividade</a></li><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li><li><a href="#consulta-campanha_atividade" title="Contrato de consulta">Progresso por campanha de atividade</a></li></ul>
+<div class="card-body"><p>O Cadastro grava agrupadores, ciclos, campanhas e público por grupo, pessoa e unidade. A publicação cria uma tarefa pendente por entrada do público. A migração 0018 aceita a tarefa sem atividade agendada e acrescenta a exclusão lógica. Inativar e excluir preservam os vínculos existentes. Falta a homologação no web e a conferência da audiência com a operação.</p>
+<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-agrupador_campanha_atividade" title="Tabela criada">agrupador_campanha_atividade</a></li><li><a href="#tabela-ciclo_campanha_atividade" title="Tabela criada">ciclo_campanha_atividade</a></li><li><a href="#tabela-campanha_atividade" title="Tabela criada">campanha_atividade</a></li><li><a href="#tabela-grupo_campanha_atividade" title="Tabela criada">grupo_campanha_atividade</a></li><li><a href="#tabela-publico_campanha_atividade" title="Tabela criada">publico_campanha_atividade</a></li><li><a href="#tabela-ocorrencia_campanha_atividade" title="Tabela criada">ocorrencia_campanha_atividade</a></li><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li><li><a href="#consulta-campanha_atividade" title="Contrato de consulta">Progresso por campanha de atividade</a></li></ul>
 <a class="task-source" href="index.html#CAR-05">Abrir tarefa no roadmap</a>
+<a class="task-source" href="entregas.html#entrega-CAR-05">Ver entrega</a>
 </div></details>
 <details class="task-card" id="demanda-CAR-06" data-index-item data-kind="task" data-stages="3">
 <summary><code>CAR-06</code>Sincronizar com Outlook e Google Agenda<span class="meta">Integração</span></summary>
@@ -3110,7 +3160,7 @@
 <details class="task-card" id="demanda-MIG-15" data-index-item data-kind="task" data-stages="4">
 <summary><code>MIG-15</code>Carteira e campo<span class="meta">Carga</span></summary>
 <div class="card-body"><p>Preserva vigências, jornadas, público e ocorrências de campanhas.</p>
-<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-cluster" title="Tabela proposta">cluster</a></li><li><a href="#tabela-grupo_cluster" title="Tabela proposta">grupo_cluster</a></li><li><a href="#tabela-unidade_cluster" title="Tabela proposta">unidade_cluster</a></li><li><a href="#tabela-jornada" title="Tabela proposta">jornada</a></li><li><a href="#tabela-perfil_jornada" title="Tabela proposta">perfil_jornada</a></li><li><a href="#tabela-ciclo_campanha_atividade" title="Tabela proposta">ciclo_campanha_atividade</a></li><li><a href="#tabela-campanha_atividade" title="Tabela proposta">campanha_atividade</a></li><li><a href="#tabela-publico_campanha_atividade" title="Tabela proposta">publico_campanha_atividade</a></li><li><a href="#tabela-ocorrencia_campanha_atividade" title="Tabela proposta">ocorrencia_campanha_atividade</a></li></ul>
+<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-cluster" title="Tabela proposta">cluster</a></li><li><a href="#tabela-grupo_cluster" title="Tabela proposta">grupo_cluster</a></li><li><a href="#tabela-unidade_cluster" title="Tabela proposta">unidade_cluster</a></li><li><a href="#tabela-jornada" title="Tabela proposta">jornada</a></li><li><a href="#tabela-perfil_jornada" title="Tabela proposta">perfil_jornada</a></li><li><a href="#tabela-ciclo_campanha_atividade" title="Tabela criada">ciclo_campanha_atividade</a></li><li><a href="#tabela-campanha_atividade" title="Tabela criada">campanha_atividade</a></li><li><a href="#tabela-grupo_campanha_atividade" title="Tabela criada">grupo_campanha_atividade</a></li><li><a href="#tabela-publico_campanha_atividade" title="Tabela criada">publico_campanha_atividade</a></li><li><a href="#tabela-ocorrencia_campanha_atividade" title="Tabela criada">ocorrencia_campanha_atividade</a></li></ul>
 <a class="task-source" href="index.html#MIG-15">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-MIG-16" data-index-item data-kind="task" data-stages="4">
@@ -3213,7 +3263,7 @@
 <h3>Atendimento, carteira e integrações de campo</h3><p>Chamados, clusters e campanhas têm rotas de leitura. Conversas restritas, ordem de Kanban, jornadas e a cobertura histórica precisam de validação.</p>
 <p><strong>O que buscar.</strong> Conferir um ticket reaberto com mensagens e anexos, um calendário com exceção, um histórico de classificação da carteira e uma campanha publicada com suas ocorrências. Confirmar se existe vínculo operacional com SIP e como as agendas serão reautorizadas.</p>
 <ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-CAR-01" title="Implementar o Cluster de Associados">CAR-01</a></li><li><a href="#demanda-CAR-02" title="Cadastrar jornadas de trabalho">CAR-02</a></li><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-CAR-06" title="Sincronizar com Outlook e Google Agenda">CAR-06</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
-<ul class="refs"><li><a href="#tabela-chamado" title="Tabela proposta">chamado</a></li><li><a href="#tabela-mensagem_chamado" title="Tabela proposta">mensagem_chamado</a></li><li><a href="#tabela-coluna_workspace" title="Tabela proposta">coluna_workspace</a></li><li><a href="#tabela-regra_sla" title="Tabela proposta">regra_sla</a></li><li><a href="#tabela-unidade_cluster" title="Tabela proposta">unidade_cluster</a></li><li><a href="#tabela-jornada" title="Tabela proposta">jornada</a></li><li><a href="#tabela-campanha_atividade" title="Tabela proposta">campanha_atividade</a></li><li><a href="#tabela-evento_agenda_externa" title="Tabela proposta">evento_agenda_externa</a></li></ul>
+<ul class="refs"><li><a href="#tabela-chamado" title="Tabela proposta">chamado</a></li><li><a href="#tabela-mensagem_chamado" title="Tabela proposta">mensagem_chamado</a></li><li><a href="#tabela-coluna_workspace" title="Tabela proposta">coluna_workspace</a></li><li><a href="#tabela-regra_sla" title="Tabela proposta">regra_sla</a></li><li><a href="#tabela-unidade_cluster" title="Tabela proposta">unidade_cluster</a></li><li><a href="#tabela-jornada" title="Tabela proposta">jornada</a></li><li><a href="#tabela-campanha_atividade" title="Tabela criada">campanha_atividade</a></li><li><a href="#tabela-grupo_campanha_atividade" title="Tabela criada">grupo_campanha_atividade</a></li><li><a href="#tabela-evento_agenda_externa" title="Tabela proposta">evento_agenda_externa</a></li></ul>
 </article>
 <article class="gap-card" id="validacao-campanhas-publicos" data-index-item data-kind="gap" data-stages="3">
 <small>Etapa 3 · Expansão por domínio</small>

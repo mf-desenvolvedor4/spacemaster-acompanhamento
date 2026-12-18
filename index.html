@@ -1584,7 +1584,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       </div>
       <div>
         <dt>Campanhas › Cadastro <code>/campanhas-atividade-cadastro</code></dt>
-        <dd>Criação, períodos, inativação e exclusão. Permissão: Cadastro de campanhas (sem chave na matriz). Tarefa: <a href="#CAR-05">CAR-05</a>.</dd>
+        <dd>Criação, períodos, inativação e exclusão. Permissão: Cadastro de campanhas (<code>PERFIL_CAMPANHAS_CADASTRO</code>). Tarefa: <a href="#CAR-05">CAR-05</a>.</dd>
       </div>
       <div>
         <dt>Atividades Rápidas › um item por tipo <code>/atividades/rapidas/{tipo}</code></dt>
@@ -2738,7 +2738,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">CAR-05</span><span class="task-heading"><span class="task-title">Implementar Campanhas de Atividade</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Separe campanha, períodos publicados e ocorrências. Implemente cadastro, inativação, audiência e a visualização com progresso por unidade. No menu, Campanhas tem os submenus Visualização (<code>/campanhas-atividade</code>), com Campanhas de Atividade ou a permissão de cadastro, e Cadastro (<code>/campanhas-atividade-cadastro</code>), só com a permissão de cadastro, que ainda não tem chave na matriz.</p>
+      <p>Separe campanha, períodos publicados e ocorrências. Implemente cadastro, inativação, audiência e a visualização com progresso por unidade. No menu, Campanhas tem os submenus Visualização (<code>/campanhas-atividade</code>), com Campanhas de Atividade ou a permissão de cadastro, e Cadastro (<code>/campanhas-atividade-cadastro</code>), só com a permissão de cadastro (<code>PERFIL_CAMPANHAS_CADASTRO</code>). Na SpaceMaster, a Visualização fica em <code>/atividades/campanhas/visualizacao</code>.</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">E2 · VIS-01</a> <a class="prev" href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">E2 · VIS-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma campanha com mais de um período mostra o progresso correto em cada um. Inativar a campanha não apaga atividades existentes.</dd></div>

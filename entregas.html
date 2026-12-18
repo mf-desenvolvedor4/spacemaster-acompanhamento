@@ -28,6 +28,34 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAR-05" data-tarefa="CAR-05" data-resultado="parcial">
+        <article aria-labelledby="entrega-CAR-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAR-05-titulo"><a class="entrega-codigo" href="index.html#CAR-05">CAR-05</a> Implementar Campanhas de Atividade</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>Visualização e Cadastro implementados, com edição do público, publicação, inativação e exclusão lógica. Falta homologar o cadastro com a Conta Dev no web e conferir as regras de audiência com a operação.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAR-05" aria-label="Ver demanda CAR-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CAR-05">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Seis tabelas novas guardam agrupadores, ciclos, campanhas, grupos, público e ocorrências. A importação traz tudo da origem, inclusive campanhas inativas e rascunhos. A Visualização abre com Campanhas de Atividade ou Cadastro de campanhas, como no TeamMove.</dd></div>
+              <div><dt>Regra entregue</dt><dd>A Visualização aplica o alcance de pessoa e unidade. O Cadastro exige alcance de organização. A publicação registra tarefas pendentes por pessoa e unidade, e inativar ou excluir preserva as atividades que já existem.</dd></div>
+              <div><dt>Verificação</dt><dd>O ensaio em PostgreSQL e Chrome com dados sintéticos confirmou totais distintos por ciclo, publicação repetida sem duplicidade, preservação da atividade vinculada e bloqueio do Cadastro por endereço direto para um perfil de unidade. Uma revogação simulada levou de volta ao login.</dd></div>
+              <div><dt>Ajuste a confirmar</dt><dd>O público ganhou dois campos opcionais com a situação e a atividade informadas pela origem. Eles mantêm certas as unidades pendentes e as canceladas pela campanha.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Homologar no web com a Conta Dev e perfis limitados, confirmar a elegibilidade do público e registrar o efeito na carga da campanha que retornou erro na origem.</dd></div>
+              <div><dt>Conta Dev</dt><dd>As duas chaves de campanhas já estão no catálogo, e o perfil Dev Master recebe as duas pelo comando do perfil Dev.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-05.md">docs/entregas/CAR-05.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-DASH-02" data-tarefa="DASH-02" data-resultado="pro-futuro">
         <article aria-labelledby="entrega-DASH-02-titulo">
           <header class="entrega-topo">
