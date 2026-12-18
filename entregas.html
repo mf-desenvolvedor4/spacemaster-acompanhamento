@@ -36,7 +36,7 @@
             <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Visualização e Cadastro implementados, com edição do público, publicação, inativação e exclusão lógica. Falta homologar o cadastro com a Conta Dev no web e conferir as regras de audiência com a operação.</p>
+            <p>Visualização e Cadastro com edição do público, publicação, agendamento, inativação e exclusão lógica. Falta homologar com a Conta Dev e conferir as regras de audiência e de agendamento com a operação.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAR-05" aria-label="Ver demanda CAR-05">Ver demanda</a>
@@ -46,8 +46,8 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Seis tabelas novas guardam agrupadores, ciclos, campanhas, grupos, público e ocorrências. A importação traz tudo da origem, inclusive campanhas inativas e rascunhos. A Visualização abre com Campanhas de Atividade ou Cadastro de campanhas, como no TeamMove.</dd></div>
-              <div><dt>Regra entregue</dt><dd>A Visualização aplica o alcance de pessoa e unidade. O Cadastro exige alcance de organização. A publicação registra tarefas pendentes por pessoa e unidade, e inativar ou excluir preserva as atividades que já existem.</dd></div>
-              <div><dt>Verificação</dt><dd>O ensaio em PostgreSQL e Chrome com dados sintéticos confirmou totais distintos por ciclo, publicação repetida sem duplicidade, preservação da atividade vinculada e bloqueio do Cadastro por endereço direto para um perfil de unidade. Uma revogação simulada levou de volta ao login.</dd></div>
+              <div><dt>Regra entregue</dt><dd>A publicação registra tarefas pendentes por pessoa e unidade. O agendamento exige permissão na unidade e no tipo e cria uma atividade na Agenda. Inativar ou excluir preserva as atividades que já existem.</dd></div>
+              <div><dt>Verificação</dt><dd>O ensaio em PostgreSQL e Chrome com dados sintéticos confirmou o agendamento na Visualização, a atividade na Agenda, os totais por ciclo e o reenvio sem duplicidade. O perfil limitado viu a tarefa pendente sem a ação de agendar. O servidor rejeitou datas fora do período e requisições com sessão revogada.</dd></div>
               <div><dt>Ajuste a confirmar</dt><dd>O público ganhou dois campos opcionais com a situação e a atividade informadas pela origem. Eles mantêm certas as unidades pendentes e as canceladas pela campanha.</dd></div>
               <div><dt>Pendência de aceite</dt><dd>Homologar no web com a Conta Dev e perfis limitados, confirmar a elegibilidade do público e registrar o efeito na carga da campanha que retornou erro na origem.</dd></div>
               <div><dt>Conta Dev</dt><dd>As duas chaves de campanhas já estão no catálogo, e o perfil Dev Master recebe as duas pelo comando do perfil Dev.</dd></div>
