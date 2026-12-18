@@ -28,6 +28,30 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-VIS-08" data-tarefa="VIS-08" data-resultado="parcial">
+        <article aria-labelledby="entrega-VIS-08-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-VIS-08-titulo"><a class="entrega-codigo" href="index.html#VIS-08">VIS-08</a> Levar as Atividades Rápidas ao menu</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>O menu web abre o agendamento com o tipo já selecionado. A operação aprovou exigir Inserir e Ação rápida. No levantamento, os perfis importados estavam com Ação rápida desligada. Falta homologar com um perfil autorizado que tenha a marca habilitada.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#VIS-08" aria-label="Ver demanda VIS-08">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-VIS-08">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Um tipo ativo só entra no menu quando as duas marcas pertencem ao mesmo vínculo vigente. O servidor confere a marca e o alcance de Agendar ao abrir opções e ao gravar. A busca só mostra associados do alcance.</dd></div>
+              <div><dt>Verificação</dt><dd>Com dados sintéticos no PostgreSQL, um tipo com as duas marcas permitiu agendar. Tipos inativos e marcas separadas ficaram fora do menu. Revogação, unidade alheia e conta desativada bloquearam o envio, e o reenvio manteve uma atividade. No navegador, a sessão simulada abriu o tipo correto e exibiu a confirmação do envio fictício.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Homologar no ambiente da operação com um perfil que tenha a marca e outro que só tenha Inserir. As reuniões seguem a <a href="index.html#CAR-08">CAR-08</a>.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-VIS-07" data-tarefa="VIS-07" data-resultado="parcial">
         <article aria-labelledby="entrega-VIS-07-titulo">
           <header class="entrega-topo">
