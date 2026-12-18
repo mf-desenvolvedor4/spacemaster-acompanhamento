@@ -28,6 +28,34 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAR-02" data-tarefa="CAR-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-CAR-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAR-02-titulo"><a class="entrega-codigo" href="index.html#CAR-02">CAR-02</a> Cadastrar jornadas de trabalho</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>Configurações › Jornada cadastra horários por dia com vários intervalos, fuso, Fora do horário, exceções por data e os perfis de cada jornada. A regra da jornada parcial e do dia sem escala foi aprovada pelo responsável e conferida na API. Falta conferir a tela no navegador e levar a escolha da jornada ao formulário do perfil.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAR-02" aria-label="Ver demanda CAR-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CAR-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Quatro tabelas novas guardam jornadas, faixas por dia, exceções e o vínculo do perfil com vigência. No TeamMove a operação não usa jornadas: nenhuma cadastrada e nenhum dos perfis ligado a uma. Por isso não há carga a importar.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Dia sem horários fica sem escala, com 0 h e fora do horário o dia todo. A jornada parcial soma os horários do dia, e o almoço entre eles não conta. A exceção da data vence a semana. Perfil sem jornada não tem restrição e fica fora do aproveitamento.</dd></div>
+              <div><dt>Verificação</dt><dd>Com a Conta Dev, a API criou, leu, editou e excluiu jornadas e conferiu sábado parcial com 4 h, domingo sem escala, feriado e horário especial. Também recusou horários sobrepostos, versão antiga, descrição repetida e exclusão com perfis. Contas sem a permissão e desativadas foram negadas na lista, no detalhe e nas ações.</dd></div>
+              <div><dt>Decisão aprovada</dt><dd>Feriados ficam como exceções da jornada. Os Bloqueios de agenda da organização, que o TeamMove usa, ficam para depois. A regra Fora do horário já fica gravada, e o efeito no check-in chega com a CAR-04.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Conferir a tela no navegador com a Conta Dev. Levar a escolha da jornada ao formulário do perfil, como no TeamMove. O app fica para depois.</dd></div>
+              <div><dt>Conta Dev</dt><dd>A tela usa a permissão de configurar tipos de atividade, a mesma do TeamMove. O perfil Dev Master já tem essa permissão, e o comando do perfil Dev confirmou que nada faltava.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-02.md">docs/entregas/CAR-02.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAR-05" data-tarefa="CAR-05" data-resultado="parcial">
         <article aria-labelledby="entrega-CAR-05-titulo">
           <header class="entrega-topo">
@@ -36,7 +64,7 @@
             <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Visualização e Cadastro com edição do público, publicação, agendamento, inativação e exclusão lógica. Os critérios de aceite foram conferidos com a Conta Dev em base fictícia. Falta conferir as regras de audiência e agendamento com a operação.</p>
+            <p>Visualização e Cadastro com edição do público, publicação, agendamento, inativação e exclusão lógica. A Conta Dev confirmou os critérios na base fictícia. O público, as datas e os totais de dois períodos foram conciliados com o TeamMove. Falta validar com a operação a elegibilidade por perfil e os limites do agendamento.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAR-05" aria-label="Ver demanda CAR-05">Ver demanda</a>
@@ -47,7 +75,7 @@
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Seis tabelas novas guardam agrupadores, ciclos, campanhas, grupos, público e ocorrências. A importação traz tudo da origem, inclusive campanhas inativas e rascunhos. A Visualização abre com Campanhas de Atividade ou Cadastro de campanhas, como no TeamMove.</dd></div>
               <div><dt>Regra entregue</dt><dd>A publicação registra tarefas pendentes por pessoa e unidade. O agendamento exige permissão na unidade e no tipo e cria uma atividade na Agenda. Inativar ou excluir preserva as atividades que já existem.</dd></div>
-              <div><dt>Verificação</dt><dd>No Chrome, com login da Conta Dev na base fictícia, a atividade agendada apareceu uma vez na Agenda após o reenvio e permaneceu após a inativação. O outro período continuou pendente. A Supervisão viu apenas a campanha da unidade autorizada, sem a ação de agendar.</dd></div>
+              <div><dt>Verificação</dt><dd>A Conta Dev confirmou em base fictícia o agendamento sem duplicidade e a preservação da atividade após inativar. A comparação em leitura de dois períodos do TeamMove confirmou público e datas e identificou três tarefas concluídas no acompanhamento que a listagem geral classificava como excluídas. A correção fez os totais por situação coincidirem.</dd></div>
               <div><dt>Ajuste a confirmar</dt><dd>O público ganhou dois campos opcionais com a situação e a atividade informadas pela origem. Eles mantêm certas as unidades pendentes e as canceladas pela campanha.</dd></div>
               <div><dt>Pendência de aceite</dt><dd>Conferir com a operação a elegibilidade do público e as regras de agendamento no TeamMove. Falta registrar o efeito na carga da campanha que retornou erro na origem.</dd></div>
               <div><dt>Conta Dev</dt><dd>As duas chaves de campanhas já estão no catálogo, e o perfil Dev Master recebe as duas pelo comando do perfil Dev.</dd></div>
@@ -1373,7 +1401,7 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>O monorepo foi criado com o web (React e Vite), o app Android e iOS (React Native e Expo), a API (NestJS em Node.js 26 LTS) e os pacotes compartilhados de contratos e de tema. A instalação usa um único arquivo de dependências travadas e cada app tem uma configuração local de exemplo com valores fictícios. As telas iniciais do web e do app usam as quatro cores MasterOne e mostram em texto a situação da API.</dd></div>
+              <div><dt>Resultado</dt><dd>O monorepo foi criado com o web (React e Vite), o app Android e iOS (React Native e Expo), a API (NestJS em Node.js 26 LTS) e os pacotes compartilhados de contratos e de tema. A instalação usa um único arquivo de dependências travadas e cada app tem uma configuração local de exemplo com valores fictícios. As telas iniciais do web e do app usam as quatro cores MasterOne e mostram em texto a situação da API. Desde 18/12/2026, o modo de recarga e o build da API compilam em pastas próprias, para que um build não interrompa o processo de desenvolvimento.</dd></div>
               <div><dt>Verificação</dt><dd>O critério de aceite foi atendido: o repositório instala pelo lockfile e o web, o app e a API iniciam com a configuração documentada. A instalação limpa funcionou e os pacotes compartilhados foram encontrados pelos três apps. A verificação de tipos e os 43 testes automatizados passaram. A API respondeu à consulta de status. O web mostrou “API disponível” e “API indisponível” e exibiu o contorno de foco na navegação por teclado. O app compilou para Android e iOS, passou nas 20 verificações do expo-doctor e, em 11/12/2026, abriu num iPhone pelo Expo Go mostrando “API disponível”.</dd></div>
               <div><dt>Impedimento</dt><dd>Não há aparelho Android disponível. O app em Android foi conferido até a compilação. A abertura em aparelho Android fica para a <a href="index.html#BASE-06">BASE-06</a>, que exige Android e iOS. O Node.js padrão da máquina era o 18, sem suporte. O Node 26 LTS precisa estar ativo com <code>nvm use 26.15.0</code>.</dd></div>
               <div><dt>Decisões a aprovar</dt><dd>Rota provisória de status da API (<a href="index.html#BASE-04">BASE-04</a> e <a href="index.html#BASE-05">BASE-05</a>). Liberação padrão do web local no ambiente de desenvolvimento (<a href="index.html#BASE-02">BASE-02</a>). Workspaces do npm. Node.js 26 LTS como versão exigida. Decidido em 11/12/2026: enquanto a equipe tiver uma pessoa, os testes em iPhone usam a conta Expo do desenvolvedor. A decisão será revista se a equipe crescer.</dd></div>
