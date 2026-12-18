@@ -431,14 +431,14 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <a href="#unidades" data-section-link="unidades">Associados e unidades <span aria-label="5 tarefas">5</span></a>
 <h3 class="nav-stage"><a href="#etapa-2">Etapa 2 · Módulos da V1</a></h3>
 <a href="#cadastros" data-section-link="cadastros">Usuários e associados <span aria-label="5 tarefas">5</span></a>
-<a href="#visitas" data-section-link="visitas">Visitas <span aria-label="6 tarefas">6</span></a>
+<a href="#visitas" data-section-link="visitas">Visitas <span aria-label="8 tarefas">8</span></a>
 <a href="#inadimplencia" data-section-link="inadimplencia">Inadimplência <span aria-label="6 tarefas">6</span></a>
 <a href="#compras" data-section-link="compras">Compras <span aria-label="5 tarefas">5</span></a>
 <a href="#dashboard" data-section-link="dashboard">Dashboard inicial <span aria-label="5 tarefas">5</span></a>
 <a href="#negocios" data-section-link="negocios">Negócios <span aria-label="6 tarefas">6</span></a>
 <h3 class="nav-stage"><a href="#etapa-3">Etapa 3 · Expansão por domínio</a></h3>
 <a href="#chamados" data-section-link="chamados">Chamados e TI <span aria-label="6 tarefas">6</span></a>
-<a href="#campo" data-section-link="campo">Carteira e campo <span aria-label="7 tarefas">7</span></a>
+<a href="#campo" data-section-link="campo">Carteira e campo <span aria-label="8 tarefas">8</span></a>
 <a href="#vendas" data-section-link="vendas">Campanhas de vendas <span aria-label="4 tarefas">4</span></a>
 <a href="#conteudos" data-section-link="conteudos">Conteúdos e comunicados <span aria-label="5 tarefas">5</span></a>
 <a href="#ead" data-section-link="ead">EAD <span aria-label="3 tarefas">3</span></a>
@@ -1442,7 +1442,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <header class="stage-head" aria-labelledby="etapa-2-title">
   <span class="stage-num" aria-hidden="true">2</span>
   <div>
-    <span class="stage-kicker">Etapa 2 · <span data-stage-count="2">33 tarefas</span></span>
+    <span class="stage-kicker">Etapa 2 · <span data-stage-count="2">35 tarefas</span></span>
     <h2 id="etapa-2-title">Módulos da V1</h2>
     <p>Da ficha completa do associado à lógica de Negócios. Visitas, inadimplência, compras e indicadores construídos sobre a base fictícia.</p>
   </div>
@@ -1558,9 +1558,50 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <section class="workstream" id="visitas" aria-labelledby="visitas-title">
   <header class="workstream-heading">
     <h2 id="visitas-title">Visitas</h2>
-    <span class="section-count">6 tarefas</span>
-    <p>Agenda no web e execução no app, com os tipos e checklists usados no dia a dia. Sincronização com calendários, check-in, clusters e Gestão da Agenda ficam para a Etapa 3.</p>
+    <span class="section-count">8 tarefas</span>
+    <p>Agenda no web e execução no app, com os tipos e checklists usados no dia a dia. Sincronização com calendários, check-in, clusters, Gestão da Agenda, Campanhas de Atividade e reuniões ficam para a Etapa 3.</p>
   </header>
+<details class="data-panel" id="menu-atividades">
+  <summary>Menu Atividades no TeamMove <span class="data-status">Submenus e telas mapeados em 18/12/2026</span></summary>
+  <div class="data-content">
+    <p>Levantado no web novo do TeamMove, pela tabela de rotas do pacote da tela e pelo print do menu. A SpaceMaster reproduz o menu com os mesmos submenus, e cada submenu só aparece com a permissão indicada.</p>
+    <dl>
+      <div>
+        <dt>Agenda <code>/atividades/agenda</code></dt>
+        <dd>Cartões de prazo, busca, lista e cadastro de atividade. Permissão: Atividades. Tarefa: <a href="#VIS-04">VIS-04</a>.</dd>
+      </div>
+      <div>
+        <dt>Checklists <code>/atividades/checklist</code></dt>
+        <dd>Checklists respondidos, com total, busca, filtros, exportação e PDF. Permissão: Checklists. Tarefa: <a href="#VIS-07">VIS-07</a>.</dd>
+      </div>
+      <div>
+        <dt>Gestão Agenda <code>/atividades/gestao-agenda</code></dt>
+        <dd>Aproveitamento mensal por pessoa. Permissão: Gestão de equipes. Tarefa: <a href="#CAR-03">CAR-03</a>.</dd>
+      </div>
+      <div>
+        <dt>Campanhas › Visualização <code>/campanhas-atividade</code></dt>
+        <dd>Campanhas publicadas por agrupador, com o detalhe de cada uma. Permissão: Campanhas de Atividade ou o cadastro. Tarefa: <a href="#CAR-05">CAR-05</a>.</dd>
+      </div>
+      <div>
+        <dt>Campanhas › Cadastro <code>/campanhas-atividade-cadastro</code></dt>
+        <dd>Criação, períodos, inativação e exclusão. Permissão: Cadastro de campanhas (sem chave na matriz). Tarefa: <a href="#CAR-05">CAR-05</a>.</dd>
+      </div>
+      <div>
+        <dt>Atividades Rápidas › um item por tipo <code>/atividades/rapidas/{tipo}</code></dt>
+        <dd>Abre o cadastro de atividade já no tipo. Permissão: Inserir e ação rápida no tipo. Tarefa: <a href="#VIS-08">VIS-08</a>.</dd>
+      </div>
+      <div>
+        <dt>Atividades Rápidas › Reunião rápida <code>/atividades/rapidas/reuniao</code></dt>
+        <dd>Chamada de vídeo imediata, com assunto e pessoas do time. Permissão: Ação rápida no tipo de reunião. Tarefa: <a href="#CAR-08">CAR-08</a>.</dd>
+      </div>
+      <div>
+        <dt>Atividades Rápidas › Agendar reunião <code>/atividades/rapidas/reuniao-agendada</code></dt>
+        <dd>Reunião marcada com dia, hora, duração, convidados, pauta e lembrete. Permissão: Ação rápida no tipo de reunião. Tarefa: <a href="#CAR-08">CAR-08</a>.</dd>
+      </div>
+    </dl>
+    <p>Atividades Rápidas não é uma tela: os itens abrem formulários sobre a tela atual. A marca de ação rápida está desligada em todos os perfis da origem, por isso o menu oficial mostra só os dois itens de reunião. Configurações › Checklists (modelos, <a href="#VIS-03">VIS-03</a>) é outra tela.</p>
+  </div>
+</details>
 <details class="data-panel" id="dados-visitas">
   <summary>API e estrutura de dados <span class="data-status">Agenda e checklists com dados · histórico a homologar</span></summary>
   <div class="data-content">
@@ -1668,7 +1709,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 </article>
 <article class="task" id="VIS-03" data-stage="2">
   <details>
-    <summary><span class="task-code">VIS-03</span><span class="task-heading"><span class="task-title">Implementar checklists com versão</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary><span class="task-code">VIS-03</span><span class="task-heading"><span class="task-title">Implementar checklists com versão</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Migre templates, perguntas, alternativas, ordem e tipo de resposta dos checklists usados pelos tipos da V1. Grave em cada resposta a versão do questionário. Inclua aprovação de checklists e a faixa de pontuação quando o tipo exigir.</p>
       <dl class="task-meta">
@@ -1679,12 +1720,6 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
       <div class="task-prints">
         <h4>Referências do TeamMove</h4>
         <div class="task-prints-grid">
-          <figure>
-            <a href="prints-teammove/checklists.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Checklists operacionais em nova aba">
-              <img src="prints-teammove/checklists.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Checklists operacionais">
-            </a>
-            <figcaption><strong>Checklists operacionais</strong><p>Área de busca, filtros, exportação e listagem dos checklists.</p></figcaption>
-          </figure>
           <figure>
             <a href="prints-teammove/configuracoes-checklists.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Configurações de Checklists em nova aba">
               <img src="prints-teammove/configuracoes-checklists.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Configurações de Checklists">
@@ -1700,7 +1735,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">VIS-04</span><span class="task-heading"><span class="task-title">Entregar a agenda no web</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Mostre atividades atrasadas, de hoje, de amanhã, agendadas, concluídas e canceladas. Filtre por responsável, unidade, período, tipo e situação. Permita agendar, reagendar, cancelar e reabrir, com seleção em lote quando a operação confirmar o uso.</p>
+      <p>Mostre atividades atrasadas, de hoje, de amanhã, agendadas, concluídas e canceladas. Filtre por responsável, unidade, período, tipo e situação. Permita agendar, reagendar, cancelar e reabrir, com seleção em lote quando a operação confirmar o uso. A área Atividades do menu ganha os submenus do TeamMove (<a href="#menu-atividades">menu</a>), e a agenda abre em Atividades › Agenda.</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-02" title="Etapa 2 — Modelar atividades e estados" aria-label="Etapa 2, VIS-02 — Modelar atividades e estados">VIS-02</a> <a href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">CAD-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A agenda de um gestor mostra a equipe conforme a hierarquia. Os totais por situação conferem com a consulta da API para o mesmo filtro.</dd></div>
@@ -1733,13 +1768,50 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
     </div>
   </details>
 </article>
+<article class="task" id="VIS-07" data-stage="2">
+  <details>
+    <summary><span class="task-code">VIS-07</span><span class="task-heading"><span class="task-title">Entregar a consulta de checklists em Atividades</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Liste os checklists respondidos com atividade, associado, data, responsável e aprovação, além do total, da busca e da paginação. Filtre por período, tipo de atividade, usuários, tipo de associado, agrupador e associado. Inclua a exportação e o PDF de cada checklist, com o mesmo recorte de visibilidade da agenda.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">VIS-03</a> <a href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">VIS-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>O total da tela confere com <code>GET /api/checklist/count</code> do TeamMove para o mesmo filtro. Um gestor vê só os checklists das atividades que vê na agenda.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-07">Ver dados de VIS-07</a></dd></div>
+      </dl>
+      <div class="task-prints">
+        <h4>Referências do TeamMove</h4>
+        <div class="task-prints-grid">
+          <figure>
+            <a href="prints-teammove/checklists.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de Checklists operacionais em nova aba">
+              <img src="prints-teammove/checklists.jpg" width="1440" height="641" loading="lazy" decoding="async" alt="Captura do TeamMove: Checklists operacionais">
+            </a>
+            <figcaption><strong>Checklists operacionais</strong><p>Área de busca, filtros, exportação e listagem dos checklists.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="task" id="VIS-08" data-stage="2">
+  <details>
+    <summary><span class="task-code">VIS-08</span><span class="task-title">Levar as Atividades Rápidas ao menu</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Mostre em Atividades › Atividades Rápidas os tipos que o perfil insere com ação rápida. Cada item abre o cadastro de atividade já no tipo, com as mesmas validações do agendamento. Decida com a operação se o item segue a marca de ação rápida, como no web novo do TeamMove, ou a marca Inserir, como nas Ações rápidas da Home.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">VIS-01</a> <a href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">VIS-04</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Um perfil com a marca vê o tipo no menu e registra a atividade por ele. Sem a marca, o item não aparece. Tipo inativo nunca aparece.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-08">Ver dados de VIS-08</a></dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
 <article class="task" id="VIS-06" data-stage="2">
   <details>
     <summary><span class="task-code">VIS-06</span><span class="task-title">Homologar o fluxo de visitas</span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
       <p>Teste a visita imediata, a agendada, o reagendamento, o cancelamento e a perda de conexão antes do envio. Inclua perfis com Somente visualizar e Somente inserir e confira a ficha, a agenda e a API.</p>
       <dl class="task-meta">
-        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">VIS-04</a> <a href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">VIS-05</a></dd></div>
+        <div><dt>Depende de</dt><dd class="dependency-list"><a href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">VIS-04</a> <a href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">VIS-05</a> <a href="#VIS-08" title="Etapa 2 — Levar as Atividades Rápidas ao menu" aria-label="Etapa 2, VIS-08 — Levar as Atividades Rápidas ao menu">VIS-08</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Cada visita fica vinculada à unidade e ao responsável, respeita os campos obrigatórios do tipo e aparece na ficha e na agenda. As permissões por tipo se comportam como na matriz.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-VIS-06">Ver dados de VIS-06</a></dd></div>
       </dl>
@@ -2313,7 +2385,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <header class="stage-head" aria-labelledby="etapa-3-title">
   <span class="stage-num" aria-hidden="true">3</span>
   <div>
-    <span class="stage-kicker">Etapa 3 · <span data-stage-count="3">33 tarefas</span></span>
+    <span class="stage-kicker">Etapa 3 · <span data-stage-count="3">34 tarefas</span></span>
     <h2 id="etapa-3-title">Expansão por domínio</h2>
     <p>Os demais módulos do TeamMove, liberados em ondas sobre os cadastros, as permissões e a operação da V1. Ordem das ondas: 1 Atendimento e TI, 2 Campo e gestão, 3 Comunicação e treinamento.</p>
   </div>
@@ -2512,8 +2584,8 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <section class="workstream" id="campo" aria-labelledby="campo-title">
   <header class="workstream-heading">
     <h2 id="campo-title">Carteira e campo</h2>
-    <span class="section-count">7 tarefas</span>
-    <p>Onda 2. Clusters, jornada e aproveitamento, gestão da equipe em campo, campanhas de atividade e agendas externas.</p>
+    <span class="section-count">8 tarefas</span>
+    <p>Onda 2. Clusters, jornada e aproveitamento, gestão da equipe em campo, campanhas de atividade, reuniões e agendas externas.</p>
   </header>
 <details class="data-panel" id="dados-campo">
   <summary>API e estrutura de dados <span class="data-status">Leitura de clusters e campanhas · outras fontes a confirmar</span></summary>
@@ -2618,7 +2690,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">CAR-03</span><span class="task-heading"><span class="task-title">Entregar a Gestão da Agenda</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Calcule o aproveitamento mensal com realizado, planejado e tempo sem registro. Defina unidade de tempo, efeitos de cancelamento e retroatividade.</p>
+      <p>Calcule o aproveitamento mensal com realizado, planejado e tempo sem registro. Defina unidade de tempo, efeitos de cancelamento e retroatividade. A tela fica em Atividades › Gestão Agenda e aparece com Gestão de equipes (<code>PERFIL_GESTAO_EQUIPES_WEB</code>).</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a href="#CAR-02" title="Etapa 3 — Cadastrar jornadas de trabalho" aria-label="Etapa 3, CAR-02 — Cadastrar jornadas de trabalho">CAR-02</a> <a class="prev" href="#VIS-04" title="Etapa 2 — Entregar a agenda no web" aria-label="Etapa 2, VIS-04 — Entregar a agenda no web">E2 · VIS-04</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>O percentual de três usuários de teste confere com o cálculo feito à mão.</dd></div>
@@ -2666,7 +2738,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">CAR-05</span><span class="task-heading"><span class="task-title">Implementar Campanhas de Atividade</span><span class="task-print-count">2 prints</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Separe campanha, períodos publicados e ocorrências. Implemente cadastro, inativação, audiência e a visualização com progresso por unidade.</p>
+      <p>Separe campanha, períodos publicados e ocorrências. Implemente cadastro, inativação, audiência e a visualização com progresso por unidade. No menu, Campanhas tem os submenus Visualização (<code>/campanhas-atividade</code>), com Campanhas de Atividade ou a permissão de cadastro, e Cadastro (<code>/campanhas-atividade-cadastro</code>), só com a permissão de cadastro, que ainda não tem chave na matriz.</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-01" title="Etapa 2 — Fechar os tipos de atividade da V1" aria-label="Etapa 2, VIS-01 — Fechar os tipos de atividade da V1">E2 · VIS-01</a> <a class="prev" href="#VIS-03" title="Etapa 2 — Implementar checklists com versão" aria-label="Etapa 2, VIS-03 — Implementar checklists com versão">E2 · VIS-03</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Uma campanha com mais de um período mostra o progresso correto em cada um. Inativar a campanha não apaga atividades existentes.</dd></div>
@@ -2725,6 +2797,19 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-06" title="Etapa 2 — Homologar o fluxo de visitas" aria-label="Etapa 2, VIS-06 — Homologar o fluxo de visitas">E2 · VIS-06</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A exportação coincide em colunas com o arquivo de referência do legado para a mesma amostra.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-07">Ver dados de CAR-07</a></dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-08" data-stage="3">
+  <details>
+    <summary><span class="task-code">CAR-08</span><span class="task-title">Implementar reuniões rápidas e agendadas</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Leve a Atividades Rápidas os itens Reunião rápida e Agendar reunião, que aparecem quando o tipo de reunião tem ação rápida no perfil. A reunião rápida abre uma chamada de vídeo com assunto e pessoas do time. A agendada recebe título, dia, hora, duração, convidados do time e e-mails externos, pauta, lembrete e associado opcional, e pode ser remarcada ou cancelada. Antes de implementar, decida o provedor de vídeo e a gravação, a transcrição e o resumo da tela Reuniões do TeamMove, com consentimento e retenção.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-08" title="Etapa 2 — Levar as Atividades Rápidas ao menu" aria-label="Etapa 2, VIS-08 — Levar as Atividades Rápidas ao menu">E2 · VIS-08</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>A operação aprova o provedor e a política de gravação. Uma reunião agendada vira atividade do tipo de reunião, aparece na agenda e avisa no horário do lembrete.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-08">Ver dados de CAR-08</a></dd></div>
       </dl>
     </div>
   </details>

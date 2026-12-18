@@ -28,6 +28,31 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-VIS-04" data-tarefa="VIS-04" data-resultado="parcial">
+        <article aria-labelledby="entrega-VIS-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-VIS-04-titulo"><a class="entrega-codigo" href="index.html#VIS-04">VIS-04</a> Entregar a agenda no web</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>O menu Atividades ganhou os submenus do TeamMove: Agenda, Checklists, Gestão Agenda e Campanhas. A agenda do web mostra os totais de Atrasadas, Hoje, Amanhã, Agendadas, Concluídas e Canceladas e lista as atividades com busca e filtros por pessoas, responsável, associado, tipo e período. Cada atividade abre com agendar, reagendar, concluir, cancelar e reabrir. Um gestor vê a própria equipe pela hierarquia e não vê a de outro gestor. Falta conferir a tela com uma sessão real, a operação confirmar como o TeamMove conta Hoje e Amanhã e decidir se a seleção em lote entra.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#VIS-04" aria-label="Ver demanda VIS-04">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-VIS-04">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A área Atividades do menu abre a agenda, no desenho da tela do TeamMove. Os cartões mostram o total de cada recorte com os filtros atuais, e clicar num cartão filtra a lista. A lista usa a mesma regra de visibilidade da ficha da atividade: Atividades na unidade, Visualizar no tipo e, sem Visualizar atividades de todos os usuários, só as atividades da conta e da equipe dela (<a href="#entrega-CAD-05">CAD-05</a>). O botão Novo agenda com ou sem associado. Não houve mudança no banco: a agenda lê <a href="estrutura-banco.html#tabela-atividade">atividade</a>.</dd></div>
+              <div><dt>Proposta</dt><dd>Os recortes contam pelo prazo, que é o fim previsto ou o início quando não há fim, no dia do fuso de quem consulta. Assim, as campanhas que começaram há meses e vencem em 31/12 aparecem em Agendadas, e não em Hoje. Canceladas ganhou cartão porque o roadmap pede o recorte.</dd></div>
+              <div><dt>Verificação</dt><dd>A checagem de tipos passou. No banco local, para as 6 contas importadas com as maiores equipes, os seis totais foram iguais aos da regra da ficha aplicada atividade por atividade. O total de cada lista foi igual ao do cartão, e a soma dos cartões foi igual ao total do filtro. Período invertido e fuso desconhecido são recusados. A tela ainda não foi aberta com uma sessão. Os testes automatizados estão adiados.</dd></div>
+              <div><dt>Pendência</dt><dd>Telas dos submenus Checklists, Gestão Agenda e Campanhas, que já aparecem no menu como Em preparação (<a href="index.html#menu-atividades">mapa do menu</a>); conferir a tela com perfis diferentes; homologar Hoje, Amanhã e Agendadas e o agrupamento de atrasos com a operação; comparar os totais de um gestor com o TeamMove; seleção em lote; visões de gráfico e calendário; agenda no app (VIS-05).</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-VIS-03" data-tarefa="VIS-03" data-resultado="parcial">
         <article aria-labelledby="entrega-VIS-03-titulo">
           <header class="entrega-topo">
@@ -123,7 +148,7 @@
               <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável decidiu que a equipe recorta pessoas dentro do alcance de unidades e nunca o amplia. A equipe inclui todos os níveis abaixo do gestor.</dd></div>
               <div><dt>Resultado</dt><dd>A equipe é calculada no servidor a cada consulta, então trocar o responsável vale na consulta seguinte. A lista de usuários aceita <code>equipe=minha</code>, e o web mostra o seletor <strong>Pessoas</strong>. Sem a ação "Visualizar atividades de todos os usuários", a conta verá as atividades dela e da equipe; com a ação, as de todos na unidade.</dd></div>
               <div><dt>Verificação</dt><dd>A checagem de tipos passou. Na base fictícia, a consulta da equipe devolveu subordinados diretos e indiretos. Os testes automatizados estão adiados.</dd></div>
-              <div><dt>Pendência</dt><dd>Aplicar a regra na agenda e nos indicadores (<a href="index.html#VIS-04">VIS-04</a>, <a href="index.html#DASH-03">DASH-03</a>) e comparar com o TeamMove quando o login voltar.</dd></div>
+              <div><dt>Pendência</dt><dd>A ficha da atividade e a agenda já aplicam a regra (<a href="#entrega-VIS-02">VIS-02</a>, <a href="#entrega-VIS-04">VIS-04</a>). Falta aplicar nos indicadores (<a href="index.html#DASH-03">DASH-03</a>) e comparar com o TeamMove.</dd></div>
             </dl>
           </details>
         </article>
