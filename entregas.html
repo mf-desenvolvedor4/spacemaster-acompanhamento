@@ -469,10 +469,10 @@
           <header class="entrega-topo">
             <h2 id="entrega-VIS-04-titulo"><a class="entrega-codigo" href="index.html#VIS-04">VIS-04</a> Entregar a agenda no web</h2>
             <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
-            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>O menu Atividades ganhou os submenus do TeamMove: Agenda, Checklists, Gestão Agenda e Campanhas. A agenda do web mostra os totais de Atrasadas, Hoje, Amanhã, Agendadas, Concluídas e Canceladas e lista as atividades com busca e filtros por pessoas, responsável, associado, tipo e período. Cada atividade abre com agendar, reagendar, concluir, cancelar e reabrir. Um gestor vê a própria equipe pela hierarquia e não vê a de outro gestor. Falta conferir a tela com uma sessão real, a operação confirmar como o TeamMove conta Hoje e Amanhã e decidir se a seleção em lote entra.</p>
+            <p>No ensaio local, os seis totais conferiram com as listas filtradas, e a troca de responsável alterou a equipe visível na consulta seguinte. Falta a operação confirmar a regra de contagem dos recortes e decidir se a seleção em lote entra.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-04" aria-label="Ver demanda VIS-04">Ver demanda</a>
@@ -483,8 +483,8 @@
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>A área Atividades do menu abre a agenda, no desenho da tela do TeamMove. Os cartões mostram o total de cada recorte com os filtros atuais, e clicar num cartão filtra a lista. A lista usa a mesma regra de visibilidade da ficha da atividade: Atividades na unidade, Visualizar no tipo e, sem Visualizar atividades de todos os usuários, só as atividades da conta e da equipe dela (<a href="#entrega-CAD-05">CAD-05</a>). O botão Novo agenda com ou sem associado. Não houve mudança no banco: a agenda lê <a href="estrutura-banco.html#tabela-atividade">atividade</a>.</dd></div>
               <div><dt>Proposta</dt><dd>Os recortes contam pelo prazo, que é o fim previsto ou o início quando não há fim, no dia do fuso de quem consulta. Assim, as campanhas que começaram há meses e vencem em 31/12 aparecem em Agendadas, e não em Hoje. Canceladas ganhou cartão porque o roadmap pede o recorte.</dd></div>
-              <div><dt>Verificação</dt><dd>A checagem de tipos passou. No banco local, para as 6 contas importadas com as maiores equipes, os seis totais foram iguais aos da regra da ficha aplicada atividade por atividade. O total de cada lista foi igual ao do cartão, e a soma dos cartões foi igual ao total do filtro. Período invertido e fuso desconhecido são recusados. A tela ainda não foi aberta com uma sessão. Os testes automatizados estão adiados.</dd></div>
-              <div><dt>Pendência</dt><dd>Telas dos submenus Checklists, Gestão Agenda e Campanhas, que já aparecem no menu como Em preparação (<a href="index.html#menu-atividades">mapa do menu</a>); conferir a tela com perfis diferentes; homologar Hoje, Amanhã e Agendadas e o agrupamento de atrasos com a operação; comparar os totais de um gestor com o TeamMove; seleção em lote; visões de gráfico e calendário; agenda no app (VIS-05).</dd></div>
+              <div><dt>Verificação</dt><dd>O Chrome confirmou que o cartão filtra a lista, que a busca permanece ao recarregar a página e que concluir e reabrir transferem a atividade entre os cartões. A correção da VIS-02 atualiza o detalhe aberto junto com a lista. A API confirmou os seis totais e respeitou a troca de gestor, a unidade alheia, a revogação de acesso e a conta desativada.</dd></div>
+              <div><dt>Pendência</dt><dd>Confirmar com a operação os recortes de prazo e atrasos e comparar os totais de um gestor com o TeamMove. A seleção em lote e as visões de gráfico e calendário aguardam decisão. A agenda no app segue na VIS-05.</dd></div>
             </dl>
           </details>
         </article>
@@ -514,15 +514,15 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-VIS-02" data-tarefa="VIS-02" data-resultado="parcial">
+      <li class="entrega" id="entrega-VIS-02" data-tarefa="VIS-02" data-resultado="validada">
         <article aria-labelledby="entrega-VIS-02-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-VIS-02-titulo"><a class="entrega-codigo" href="index.html#VIS-02">VIS-02</a> Modelar atividades e estados</h2>
-            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
-            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="O que falta">
-            <p>As atividades têm estados, transições validadas no servidor e histórico com autor. Todas as atividades do TeamMove foram importadas no banco local, e a ficha do associado mostra o histórico de visitas com agendar, reagendar, concluir, cancelar e reabrir. Falta conferir a tela com uma sessão real, trazer as contas de origem que não vieram na carga de usuários e decidir o destino dos tipos inativos ainda em uso.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>O ensaio local confirmou as transições, a permanência das visitas concluídas e canceladas na ficha e o histórico com autor. Após cada ação, o detalhe aberto atualiza seu estado, histórico e ações disponíveis.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-02" aria-label="Ver demanda VIS-02">Ver demanda</a>
@@ -533,8 +533,8 @@
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Estado gravado em agendada, concluída e cancelada. Atrasada é calculada pelo prazo vencido, como no TeamMove. Agendada pode ser reagendada, concluída ou cancelada, concluída pode ser reaberta, e cancelada é final. Cada mudança registra autor, motivo e valores alterados em <a href="estrutura-banco.html#tabela-evento_atividade">evento_atividade</a>. As permissões de Atividades da matriz passaram a valer no servidor, com o recorte de equipe da <a href="#entrega-CAD-05">CAD-05</a>.</dd></div>
               <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável aprovou as tabelas <a href="estrutura-banco.html#tabela-atividade">atividade</a> e <a href="estrutura-banco.html#tabela-evento_atividade">evento_atividade</a>, o estado em três valores com atrasada calculada, a reabertura como evento e a importação de todas as datas.</dd></div>
-              <div><dt>Verificação</dt><dd>A checagem de tipos passou. A importação conferiu o total da origem, e a situação calculada bate com a do TeamMove nos últimos 12 meses. As rotas novas respondem 401 sem sessão e aparecem no OpenAPI. A tela ainda não foi aberta com uma sessão. Os testes automatizados estão adiados.</dd></div>
-              <div><dt>Pendência</dt><dd>Conferir a tela com perfis diferentes; carregar as contas de origem que aparecem como responsáveis e não vieram na carga de usuários; decidir os tipos inativos ainda em uso; cadastro do tipo de atividade; execução no app (VIS-05).</dd></div>
+              <div><dt>Verificação</dt><dd>A API confirmou agendar, reagendar, concluir, reabrir e cancelar. Versão antiga, transição inválida e conta sem a ação foram recusadas. No Chrome, o detalhe aberto na ficha e na Agenda foi atualizado após a transição. A checagem de tipos e o build web passaram.</dd></div>
+              <div><dt>Lacunas da origem</dt><dd>A migração ainda precisa tratar os responsáveis ausentes. Os tipos inativos em uso e o cadastro do próprio tipo seguem na VIS-01. As visitas no app seguem na VIS-05.</dd></div>
             </dl>
           </details>
         </article>
@@ -569,10 +569,10 @@
           <header class="entrega-topo">
             <h2 id="entrega-CAD-05-titulo"><a class="entrega-codigo" href="index.html#CAD-05">CAD-05</a> Aplicar a hierarquia de responsável</h2>
             <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
-            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>A regra da equipe foi decidida e já vale na lista de usuários, com o filtro <strong>Minha equipe</strong>. Falta aplicá-la à agenda, às atividades e aos indicadores quando essas telas existirem, e conferir o comportamento no TeamMove, cujo login estava fora do ar.</p>
+            <p>A troca de responsável alterou as atividades visíveis na consulta seguinte dos dois gestores fictícios. Falta aplicar a regra nos indicadores da DASH-03, que foi adiada, e conferir a paridade com o TeamMove.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAD-05" aria-label="Ver demanda CAD-05">Ver demanda</a>
@@ -583,7 +583,7 @@
             <dl class="task-meta">
               <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável decidiu que a equipe recorta pessoas dentro do alcance de unidades e nunca o amplia. A equipe inclui todos os níveis abaixo do gestor.</dd></div>
               <div><dt>Resultado</dt><dd>A equipe é calculada no servidor a cada consulta, então trocar o responsável vale na consulta seguinte. A lista de usuários aceita <code>equipe=minha</code>, e o web mostra o seletor <strong>Pessoas</strong>. Sem a ação "Visualizar atividades de todos os usuários", a conta verá as atividades dela e da equipe; com a ação, as de todos na unidade.</dd></div>
-              <div><dt>Verificação</dt><dd>A checagem de tipos passou. Na base fictícia, a consulta da equipe devolveu subordinados diretos e indiretos. Os testes automatizados estão adiados.</dd></div>
+              <div><dt>Verificação</dt><dd>A consulta devolveu subordinados diretos e indiretos. No ensaio local, a mesma visita saiu da agenda do gestor anterior e apareceu para a nova gestora. A unidade fora do alcance continuou oculta na lista e no detalhe.</dd></div>
               <div><dt>Pendência</dt><dd>A ficha da atividade e a agenda já aplicam a regra (<a href="#entrega-VIS-02">VIS-02</a>, <a href="#entrega-VIS-04">VIS-04</a>). Falta aplicar nos indicadores (<a href="index.html#DASH-03">DASH-03</a>) e comparar com o TeamMove.</dd></div>
             </dl>
           </details>
