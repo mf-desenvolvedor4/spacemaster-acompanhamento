@@ -665,15 +665,15 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-CAD-01" data-tarefa="CAD-01" data-resultado="parcial">
+      <li class="entrega" id="entrega-CAD-01" data-tarefa="CAD-01" data-resultado="validada">
         <article aria-labelledby="entrega-CAD-01-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-CAD-01-titulo"><a class="entrega-codigo" href="index.html#CAD-01">CAD-01</a> Migrar os catálogos e campos do associado</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <p>Os catálogos do associado podem ser consultados e administrados no web. Em 21/12/2026, a equipe fixou as regras pelo TeamMove: sem naturezas, sem regra de folga no associado e os 16 campos da ficha do TeamMove na V1. Falta trazer 14 desses campos para o banco, o que exige uma migração a decidir junto.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Os catálogos do associado podem ser consultados e administrados no web. A ficha do associado mostra os 12 campos complementares do TeamMove: I.E., telefones, celulares, Associado, medidas da vitrine, metragem, participação, sistema, localização e inauguração. Eles vêm da importação e ficam só para leitura. Em 21/12/2026, a equipe fixou as regras pelo TeamMove: sem naturezas, sem regra de folga no associado e importação por comando.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAD-01" aria-label="Ver demanda CAD-01">Ver demanda</a>
@@ -682,10 +682,11 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>A pessoa com Unidades › Configurar regras no alcance da organização pode editar os catálogos no web. A edição preserva os vínculos existentes, confere a versão e registra auditoria. A carga local de classificações continua disponível.</dd></div>
-              <div><dt>Verificação</dt><dd>O navegador local confirmou o cartão, a aba Tipos de unidade e o formulário. Passaram 67 testes de integração do banco e 53 da API, incluindo a recusa de edição sem permissão ou com versão antiga.</dd></div>
-              <div><dt>Regras fixas</dt><dd>Regras fixadas em 21/12/2026 pelo TeamMove: sem naturezas, sem regra de folga no associado (ela pertence às metas de vendas) e importação por comando. Os 16 campos da ficha do TeamMove entram na V1. Falta decidir a migração dos 14 campos que a SpaceMaster ainda não guarda.</dd></div>
-              <div><dt>Pendência de aceite</dt><dd>Migração para os 14 campos da ficha que a SpaceMaster ainda não guarda (decidir junto se entram como colunas de unidade ou numa tabela própria), importação desses campos e exibição na ficha.</dd></div>
+              <div><dt>Resultado</dt><dd>A pessoa com Unidades › Configurar regras no alcance da organização pode editar os catálogos no web, com versão e auditoria. A ficha do associado ganhou a seção Dados complementares, com os campos que a importação traz do TeamMove.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Os campos configuráveis da empresa no TeamMove são espaços fixos da ficha e entram como 12 colunas da unidade, com o rótulo que a operação usa. Projeto e Perfil do Franqueado estão ocultos lá e não vêm na ficha, então ficam de fora. Os campos são só para leitura. A I.E. segue a permissão do CNPJ, o 0 de metragem e participação fica vazio, e uma ficha sem resposta mantém os valores gravados.</dd></div>
+              <div><dt>Verificação</dt><dd>200 fichas do TeamMove foram medidas só pelos nomes das chaves. A carga local das 2.219 unidades trouxe, por exemplo, I.E. em 2.139, Sistema em 1.825 e Inauguração em 433. A segunda carga não alterou nada. O typecheck passou em todos os pacotes.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>Em 21/12/2026, a equipe fixou as regras pelo TeamMove: sem naturezas, regra de folga fora do associado (ela pertence às metas de vendas), importação por comando e campos da ficha em colunas da unidade, só para leitura. A tela no app e a edição desses campos ficam para depois.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Em <code>/associados</code>, com <code>dev@dev.com</code>, abra um associado: a seção Dados complementares deve repetir a ficha do TeamMove. Com uma conta sem Unidades › CNPJ, a I.E. aparece como oculta.</dd></div>
             </dl>
           </details>
         </article>
