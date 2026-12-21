@@ -884,6 +884,7 @@
 <section class="group" id="dominio-compras" data-group aria-labelledby="dominio-title-compras"><div class="group-head"><h3 id="dominio-title-compras">Compras e catálogo de produtos</h3><small>Etapa 2</small></div><div class="card-list"><details class="model-card" id="tabela-produto" data-index-item data-kind="table" data-stages="2,3,4">
 <summary><code class="name">produto</code><span class="meta">Etapa 2 · Proposta</span></summary>
 <div class="card-body"><p>Catálogo reaproveitado por compras, chamados e listas de produtos.</p>
+<p><strong>Não criada na CHA-01 (decisão de 21/12/2026).</strong> Os produtos do chamado estão vazios no TeamMove; o catálogo de produtos segue com a CONT-02.</p>
 <div class="table-wrap" role="region" aria-label="Campos de produto" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>codigo</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
@@ -1144,6 +1145,7 @@
 <section class="group" id="dominio-atendimento" data-group aria-labelledby="dominio-title-atendimento"><div class="group-head"><h3 id="dominio-title-atendimento">Chamados, atendimento e TI</h3><small>Etapa 3</small></div><div class="card-list"><details class="model-card" id="tabela-departamento" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">departamento</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Área de atendimento associada a categorias.</p>
+<p><strong>Não criada na CHA-01 (decisão de 21/12/2026).</strong> No TeamMove o departamento é o grupo do topo da árvore de categorias (a rota de departamentos volta vazia).</p>
 <div class="table-wrap" role="region" aria-label="Campos de departamento" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
@@ -1152,33 +1154,51 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-categoria_chamado" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">categoria_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Árvore de classificação principal e parâmetros do atendimento.</p>
+<summary><code class="name">categoria_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Árvore única de grupos e itens: o grupo do topo é o departamento e o item é a categoria onde o ticket é aberto.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de categoria_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
-<tr><th scope="row"><code>departamento_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-departamento">departamento</a></td></tr>
-<tr><th scope="row"><code>categoria_pai_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
-<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>pai_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
+<tr><th scope="row"><code>tipo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>titulo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>configuracao</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Impedir ciclos. Homologar os parâmetros gerais, de bloqueio, questionário e exigências da categoria.</p>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>prazo_horas</code></th><td><code>numeric(8,2)</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>atendimento_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-atendimento_chamado">atendimento_chamado</a></td></tr>
+<tr><th scope="row"><code>permite_usuario_responsavel</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>usa_briefing</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>contem_briefing</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>titulo_briefing</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>produto_no_briefing</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>usuario_pode_criar</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>restringe_visualizacao_etapas</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>fechamento_automatico_pendencia</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>usa_validade_pendencia</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>configuracao_legado</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Tipo grupo ou item. Prazo só em item (9.999.999 h da origem = sem prazo). Pai fora da lista fica na raiz. A origem inteira, sem as listas normalizadas, fica em configuracao_legado.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-categoria_chamado_perfil" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">categoria_chamado_perfil</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Vincula perfis às ações da categoria.</p>
+<summary><code class="name">categoria_chamado_perfil</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Perfis que abrem tickets na categoria (criar) e que executam cada etapa (executar).</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de categoria_chamado_perfil" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>categoria_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
 <tr><th scope="row"><code>perfil_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-perfil">perfil</a></td></tr>
-<tr><th scope="row"><code>permissao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-permissao">permissao</a></td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Trinca única por categoria, perfil e ação. Escopo e permissões efetivas continuam validados pela API.</p>
+<tr><th scope="row"><code>acao</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>etapa_id_origem</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>delegar</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Única por categoria, perfil, ação e etapa. Refeita a cada carga a partir da origem. As etapas chegam com o ticket (CHA-02).</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-calendario_sla" data-index-item data-kind="table" data-stages="3">
 <summary><code class="name">calendario_sla</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Calendário de atendimento e regra semanal.</p>
+<p><strong>Não criada na CHA-01 (decisão de 21/12/2026).</strong> Substituída por atendimento_chamado e horario_atendimento_chamado, como no TeamMove.</p>
 <div class="table-wrap" role="region" aria-label="Campos de calendario_sla" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
@@ -1191,6 +1211,7 @@
 <details class="model-card" id="tabela-excecao_calendario_sla" data-index-item data-kind="table" data-stages="3">
 <summary><code class="name">excecao_calendario_sla</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Feriado ou exceção para cálculo de entrega.</p>
+<p><strong>Não criada na CHA-01 (decisão de 21/12/2026).</strong> O TeamMove não tem exceções por data: só a opção de descontar feriados nacionais.</p>
 <div class="table-wrap" role="region" aria-label="Campos de excecao_calendario_sla" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>calendario_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-calendario_sla">calendario_sla</a></td></tr>
@@ -1204,6 +1225,7 @@
 <details class="model-card" id="tabela-regra_sla" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">regra_sla</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Configuração de contagem da entrega de chamados.</p>
+<p><strong>Não criada na CHA-01 (decisão de 21/12/2026).</strong> O prazo é o tempo em horas da categoria contado no horário de atendimento; a regra de cálculo do TeamMove fica para a CHA-03.</p>
 <div class="table-wrap" role="region" aria-label="Campos de regra_sla" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>categoria_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
@@ -1219,6 +1241,7 @@
 <details class="model-card" id="tabela-tipo_valor_chamado" data-index-item data-kind="table" data-stages="3">
 <summary><code class="name">tipo_valor_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Catálogo de valores associados a chamados.</p>
+<p><strong>Não criada na CHA-01 (decisão de 21/12/2026).</strong> Os tipos de valor estão vazios no TeamMove; entram quando houver uso.</p>
 <div class="table-wrap" role="region" aria-label="Campos de tipo_valor_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
@@ -1229,37 +1252,125 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-classificacao_chamado" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">classificacao_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Dimensão configurável de classificação.</p>
+<summary><code class="name">classificacao_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Classificação do ticket, com as marcações de status, valores, obrigatória e kanban.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de classificacao_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
-<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Manter ID da origem e histórico quando o catálogo mudar.</p>
+<tr><th scope="row"><code>titulo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>observacao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>visivel_kanban</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>obrigatoria</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>de_valores</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>de_status</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>controle_visual</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Identidade pela origem. As opções ficam em opcao_classificacao_chamado.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-opcao_classificacao_chamado" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">opcao_classificacao_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Alternativa e ordem de exibição de uma classificação.</p>
+<summary><code class="name">opcao_classificacao_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Opção de uma classificação, com cor e ordem.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de opcao_classificacao_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>classificacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-classificacao_chamado">classificacao_chamado</a></td></tr>
-<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>titulo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>cor</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Opção pertence a uma classificação.</p>
+<h4>Integridade e validação</h4><p>Opção pertence a uma classificação. Cor em #RRGGBB.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-workspace_atendimento" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">workspace_atendimento</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Área de solicitação ou atendimento, com regras de entrada.</p>
+<summary><code class="name">workspace_atendimento</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Workspace de atendimento, com rótulos, categorias principais e papéis por perfil.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de workspace_atendimento" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>criterios_entrada</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Validar a associação entre workspace, equipe e categorias.</p>
+<tr><th scope="row"><code>icone</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>rotulo_singular</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>rotulo_artigo</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>rotulo_plural</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>categoria_ids</code></th><td><code>uuid[]</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>papeis</code></th><td><code>jsonb</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criterios_entrada</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Papéis em jsonb com o perfil local. Demais opções da origem em criterios_entrada.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-atendimento_chamado" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">atendimento_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Horário de atendimento usado no prazo do ticket, com opção de descontar feriados nacionais.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de atendimento_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>fuso</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ignora_feriado_nacional</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Uma linha por horário (&quot;Atendimento&quot; no TeamMove). Identidade pela origem.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-horario_atendimento_chamado" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">horario_atendimento_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Intervalos de atendimento por dia da semana.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de horario_atendimento_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>atendimento_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-atendimento_chamado">atendimento_chamado</a></td></tr>
+<tr><th scope="row"><code>dia_semana</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>inicio</code></th><td><code>time</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>fim</code></th><td><code>time</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Dia ISO (1 = segunda … 7 = domingo). Fim depois do início. Refeitos a cada carga a partir da origem.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-pergunta_briefing_chamado" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">pergunta_briefing_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Perguntas do briefing (questionário de abertura) da categoria.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de pergunta_briefing_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>categoria_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
+<tr><th scope="row"><code>titulo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>tipo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>obrigatoria</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ativa</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>opcoes</code></th><td><code>jsonb</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Tipos texto, escolha única, caixa de seleção, anexo, numérico e data. Opções em jsonb, na ordem da origem.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-categoria_chamado_classificacao" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">categoria_chamado_classificacao</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Classificações que valem em cada categoria.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de categoria_chamado_classificacao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>categoria_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>classificacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Par único por categoria e classificação. Refeito a cada carga.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-configuracao_chamado" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">configuracao_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Parâmetros gerais de Chamados: uma linha por organização.</p>
+<p>Criada pela migração <code>0024_configuracao_chamados.sql</code> na <a href="entregas.html#entrega-CHA-01">CHA-01</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de configuracao_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK, FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>aguardando_resposta_dias</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>reabertura_aguardando_avaliacao_dias</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>bloqueio_avaliacao_pendente</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>bloqueio_avaliacao_pendente_dias</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>validade_pendencia_dias</code></th><td><code>integer</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Bloqueio de abertura com avaliações pendentes: nao_bloquear, bloquear ou bloquear_por_periodo (com os dias). Dias não negativos.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-01" title="Implementar as configurações de Chamados">CHA-01</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-coluna_workspace" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">coluna_workspace</code><span class="meta">Etapa 3 · Proposta</span></summary>
@@ -2941,8 +3052,9 @@
 </div></details></div></div></section>
 <section class="task-stage" id="etapa-banco-3" data-group aria-labelledby="etapa-banco-title-3"><h3 id="etapa-banco-title-3">Etapa 3 · Expansão por domínio</h3><div class="task-front" data-group><h4>Chamados e TI</h4><div class="card-list"><details class="task-card" id="demanda-CHA-01" data-index-item data-kind="task" data-stages="3">
 <summary><code>CHA-01</code>Implementar as configurações de Chamados<span class="meta">Gravação</span></summary>
-<div class="card-body"><p>Configuração da árvore de categorias, valores, produtos, calendário e controle de acesso.</p>
-<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-departamento" title="Tabela proposta">departamento</a></li><li><a href="#tabela-categoria_chamado" title="Tabela proposta">categoria_chamado</a></li><li><a href="#tabela-categoria_chamado_perfil" title="Tabela proposta">categoria_chamado_perfil</a></li><li><a href="#tabela-classificacao_chamado" title="Tabela proposta">classificacao_chamado</a></li><li><a href="#tabela-opcao_classificacao_chamado" title="Tabela proposta">opcao_classificacao_chamado</a></li><li><a href="#tabela-tipo_valor_chamado" title="Tabela proposta">tipo_valor_chamado</a></li><li><a href="#tabela-produto" title="Tabela proposta">produto</a></li><li><a href="#tabela-calendario_sla" title="Tabela proposta">calendario_sla</a></li><li><a href="#tabela-excecao_calendario_sla" title="Tabela proposta">excecao_calendario_sla</a></li><li><a href="#tabela-regra_sla" title="Tabela proposta">regra_sla</a></li><li><a href="#tabela-workspace_atendimento" title="Tabela proposta">workspace_atendimento</a></li></ul>
+<div class="card-body"><p>Configuração da árvore de categorias, horário de atendimento, classificações, parâmetros e workspaces.</p>
+<p><strong>Entregue em 21/12/2026 (migração 0024).</strong> Dez tabelas aprovadas, espelhando o TeamMove. Departamento, tipos de valor, produtos, calendário e regra de SLA não foram criados: o departamento é o grupo do topo da árvore e o prazo vem das horas da categoria no horário de atendimento. <a href="entregas.html#entrega-CHA-01">Ver entrega</a></p>
+<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-categoria_chamado" title="Tabela criada">categoria_chamado</a></li><li><a href="#tabela-categoria_chamado_perfil" title="Tabela criada">categoria_chamado_perfil</a></li><li><a href="#tabela-pergunta_briefing_chamado" title="Tabela criada">pergunta_briefing_chamado</a></li><li><a href="#tabela-classificacao_chamado" title="Tabela criada">classificacao_chamado</a></li><li><a href="#tabela-opcao_classificacao_chamado" title="Tabela criada">opcao_classificacao_chamado</a></li><li><a href="#tabela-categoria_chamado_classificacao" title="Tabela criada">categoria_chamado_classificacao</a></li><li><a href="#tabela-atendimento_chamado" title="Tabela criada">atendimento_chamado</a></li><li><a href="#tabela-horario_atendimento_chamado" title="Tabela criada">horario_atendimento_chamado</a></li><li><a href="#tabela-configuracao_chamado" title="Tabela criada">configuracao_chamado</a></li><li><a href="#tabela-workspace_atendimento" title="Tabela criada">workspace_atendimento</a></li><li><a href="#tabela-departamento" title="Não criada na CHA-01">departamento (não criada)</a></li><li><a href="#tabela-tipo_valor_chamado" title="Não criada na CHA-01">tipo_valor_chamado (não criada)</a></li><li><a href="#tabela-produto" title="Não criada na CHA-01">produto (não criada)</a></li><li><a href="#tabela-calendario_sla" title="Não criada na CHA-01">calendario_sla (não criada)</a></li><li><a href="#tabela-excecao_calendario_sla" title="Não criada na CHA-01">excecao_calendario_sla (não criada)</a></li><li><a href="#tabela-regra_sla" title="Não criada na CHA-01">regra_sla (não criada)</a></li></ul>
 <a class="task-source" href="index.html#CHA-01">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-CHA-02" data-index-item data-kind="task" data-stages="3">
