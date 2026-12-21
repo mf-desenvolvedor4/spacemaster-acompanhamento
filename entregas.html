@@ -28,6 +28,32 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-FIN-05" data-tarefa="FIN-05" data-resultado="parcial">
+        <article aria-labelledby="entrega-FIN-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-FIN-05-titulo"><a class="entrega-codigo" href="index.html#FIN-05">FIN-05</a> Mostrar os títulos na ficha</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>A ficha do associado ganhou a aba Posição financeira, com o total em aberto, o vencido, o a vencer, as faixas de dias e a lista dos títulos, com as abas Todos, Vencidos e A vencer, a busca e as colunas vencimento, documento e valor. A ficha e a Posição Financeira mostram os mesmos títulos nos 1.219 associados com título. O boleto ficou fora, como decidido na FIN-01, e nenhum título tem ação quebrada. Falta conferir a tela no navegador. Falta também a tela no app, que ficou para depois, e a aprovação do financeiro.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#FIN-05" aria-label="Ver demanda FIN-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#consulta-ficha_associado">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Aba <strong>Posição financeira</strong> na ficha (<code>/associados/&lt;id&gt;?aba=financeiro</code>) e a rota <code>GET /associados/{id}/titulos</code> na API. Sem migração: a ficha e a posição usam a mesma consulta dos títulos abertos. Na Posição Financeira, o nome do associado abre esta aba.</dd></div>
+              <div><dt>Regra entregue</dt><dd>São os títulos abertos na data de hoje, da última carga concluída. Faixas medidas no TeamMove: vencidos há 1 a 5, 6 a 15 e mais de 15 dias; a vencer em até 5, 6 a 15, 16 a 30, 31 a 45, 46 a 60, 61 a 90 e mais de 90 dias. O percentual vencido é o valor vencido sobre o total. A busca procura no documento e no valor. Sem ação de boleto.</dd></div>
+              <div><dt>Verificação</dt><dd>Nos 1.219 associados com título, a ficha e a Posição Financeira tiveram a mesma quantidade, o mesmo valor e o mesmo vencido mais antigo: 13.948 vencidos, R$ 7.758.175,23, e 707 a vencer, R$ 313.216,64. Nas 25 unidades com mais títulos, quantidades, faixas, total, percentual e vencido mais antigo bateram com a ficha do TeamMove. Sem a permissão e com a conta desativada, a API responde acesso negado; com escopo por unidade, a ficha de um associado alheio responde não encontrado. O typecheck passou.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Conferência visual no navegador. Tela no app. Aprovação do financeiro, que vem desde a FIN-01. Os dois associados com o mesmo CNPJ mostram os mesmos títulos, agora com aviso na aba.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-05.md">docs/entregas/FIN-05.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-FIN-04" data-tarefa="FIN-04" data-resultado="parcial">
         <article aria-labelledby="entrega-FIN-04-titulo">
           <header class="entrega-topo">
