@@ -445,10 +445,10 @@
           <header class="entrega-topo">
             <h2 id="entrega-VIS-07-titulo"><a class="entrega-codigo" href="index.html#VIS-07">VIS-07</a> Entregar a consulta de checklists em Atividades</h2>
             <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
-            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Atividades › Checklists lista respostas com total, busca, filtros e paginação. A tela exporta a lista em Excel e abre o laudo da versão respondida para salvar em PDF. Falta conferir os arquivos em sessão web e comparar a contagem com o TeamMove usando o mesmo perfil e os mesmos filtros.</p>
+            <p>A busca e a leitura do laudo foram conferidas no Chrome. A API confirmou os filtros, a paginação e a exportação. Falta comparar a contagem com o TeamMove e conferir o PDF salvo pelo navegador.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-07" aria-label="Ver demanda VIS-07">Ver demanda</a>
@@ -458,7 +458,7 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Regra entregue</dt><dd>A lista segue o recorte da <a href="#entrega-VIS-04">agenda</a> e a permissão de Checklists na unidade. A exportação e o laudo exigem permissão para ver laudos na unidade.</dd></div>
-              <div><dt>Verificação</dt><dd>O PostgreSQL devolveu os totais esperados no cenário sintético com gestor, equipe e unidades distintas. A exportação respeitou o alcance do laudo. O laudo trouxe a resposta da versão histórica.</dd></div>
+              <div><dt>Verificação</dt><dd>Com a supervisora fictícia, a consulta e a Agenda mostraram os mesmos dois registros. A busca no Chrome e o filtro combinado na API reduziram o recorte a um. A exportação levou uma linha e o laudo mostrou a resposta da versão 1. Outra equipe e unidade alheia ficaram fora do alcance, e a retirada da permissão bloqueou laudo e exportação.</dd></div>
               <div><dt>Pendência de aceite</dt><dd>Comparar com a contagem do TeamMove no mesmo recorte e homologar a data, o agrupador e o conteúdo dos arquivos com a operação.</dd></div>
             </dl>
           </details>
@@ -489,15 +489,15 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-VIS-03" data-tarefa="VIS-03" data-resultado="parcial">
+      <li class="entrega" id="entrega-VIS-03" data-tarefa="VIS-03" data-resultado="validada">
         <article aria-labelledby="entrega-VIS-03-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-VIS-03-titulo"><a class="entrega-codigo" href="index.html#VIS-03">VIS-03</a> Implementar checklists com versão</h2>
-            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
-            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="O que falta">
-            <p>Os checklists têm versões que não mudam depois de publicadas, e cada resposta fica presa à versão em que foi dada. Os modelos do TeamMove foram importados no banco local, e as respostas vieram só de 2026, como carga de teste. Configurações › Checklists tem as abas do TeamMove: Templates, com versões e Duplicar, Faixa de Pontuação e Exportar Respostas em Excel. A atividade mostra os checklists respondidos, com a faixa de pontuação, aprovar e reprovar. Falta a carga completa das respostas, conferir as telas com uma sessão real, copiar os anexos e criar o botão Novo.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Depois da publicação da versão 2 no Chrome, uma visita respondida continuou mostrando a pergunta e a resposta da versão 1. A aprovação registrou autor e data. O perfil sem a permissão pôde ler a resposta e recebeu acesso negado ao tentar aprovar pela API.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-03" aria-label="Ver demanda VIS-03">Ver demanda</a>
@@ -508,8 +508,8 @@
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Editar um modelo publica a versão seguinte. A anterior e as respostas dela não mudam, e o banco recusa alterar versão, pergunta ou opção já publicada. Uma resposta antiga é sempre lida com as perguntas da versão dela. A aprovação vale uma vez, só para versão que a exige, e registra autor, data e observação em <a href="estrutura-banco.html#tabela-checklist_aplicado">checklist_aplicado</a> e na auditoria. Duplicar cria uma cópia Em cadastro igual à versão vigente. As faixas de pontuação são únicas para a organização, e a exportação gera uma aba por modelo só com os checklists que a conta pode ver. As cinco marcas de Checklists da matriz passaram a valer no servidor.</dd></div>
               <div><dt>Decisão</dt><dd>Em 17/12/2026, o responsável aprovou as tabelas de modelo, versão, pergunta, opção, aplicado e resposta, a nova <a href="estrutura-banco.html#tabela-tipo_atividade_checklist">tipo_atividade_checklist</a> e os anexos guardados só como endereço. No mesmo dia, pediu a carga de teste só com as respostas de 2026, as abas Faixa de Pontuação e Exportar Respostas e a função Duplicar, e aprovou a tabela <a href="estrutura-banco.html#tabela-checklist_configuracao">checklist_configuracao</a> e a planilha em Excel.</dd></div>
-              <div><dt>Verificação</dt><dd>A checagem de tipos passou. A importação conferiu as contagens da origem, com 75 modelos e 5.700 checklists de 2026, e a reimportação não duplicou nada. O gatilho do banco recusou a alteração de uma pergunta publicada. A duplicação e a consulta da exportação foram conferidas no banco, e a planilha gerada abre corretamente. As rotas novas respondem 401 sem sessão e aparecem no OpenAPI. As telas ainda não foram usadas com uma sessão. Os testes automatizados estão adiados.</dd></div>
-              <div><dt>Pendência</dt><dd>Carga completa das respostas (47.536 checklists); conferir as telas com perfis diferentes; cópia dos anexos; faixas de pontuação da origem; ligação entre tipo e modelo feita pelo nome; campos da planilha que não existem no modelo; botão Novo; preenchimento no app (VIS-05).</dd></div>
+              <div><dt>Verificação</dt><dd>O ensaio local confirmou a leitura da versão anterior e o bloqueio de alteração direta de uma pergunta publicada. Aprovação e reprovação gravaram autoria, data e auditoria. Uma segunda decisão foi recusada. O perfil com leitura de laudo ficou sem as ações de decisão.</dd></div>
+              <div><dt>Lacunas registradas</dt><dd>A carga histórica completa e a cópia dos anexos seguem para a migração. O preenchimento no app segue na VIS-05. O botão Novo e as lacunas de origem e exportação continuam registrados na entrega técnica.</dd></div>
             </dl>
           </details>
         </article>
