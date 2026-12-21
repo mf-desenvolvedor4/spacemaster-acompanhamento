@@ -28,15 +28,15 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
-      <li class="entrega" id="entrega-FIN-05" data-tarefa="FIN-05" data-resultado="parcial">
+      <li class="entrega" id="entrega-FIN-05" data-tarefa="FIN-05" data-resultado="validada">
         <article aria-labelledby="entrega-FIN-05-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-FIN-05-titulo"><a class="entrega-codigo" href="index.html#FIN-05">FIN-05</a> Mostrar os títulos na ficha</h2>
-            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
             <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="O que falta">
-            <p>O aceite técnico do web passou. No Chrome, a ficha mostrou os mesmos saldos da lista para a unidade fictícia. As abas, a busca e a ordenação funcionaram, e os títulos aparecem sem ação de boleto. Faltam a aprovação do Financeiro e a tela no app, adiada.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Entrega concluída pelo aceite do web. No Chrome, a ficha mostrou os mesmos saldos da lista para a unidade fictícia. As abas, a busca e a ordenação funcionaram, e os títulos aparecem sem ação de boleto.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#FIN-05" aria-label="Ver demanda FIN-05">Ver demanda</a>
@@ -49,21 +49,21 @@
               <div><dt>Regra entregue</dt><dd>São os títulos abertos na data de hoje, da última carga concluída. Faixas medidas no TeamMove: vencidos há 1 a 5, 6 a 15 e mais de 15 dias; a vencer em até 5, 6 a 15, 16 a 30, 31 a 45, 46 a 60, 61 a 90 e mais de 90 dias. O percentual vencido é o valor vencido sobre o total. A busca procura no documento e no valor. Sem ação de boleto.</dd></div>
               <div><dt>Verificação</dt><dd>Nos 1.219 associados com título, a ficha e a Posição Financeira tiveram a mesma quantidade, o mesmo valor e o mesmo vencido mais antigo: 13.948 vencidos, R$ 7.758.175,23, e 707 a vencer, R$ 313.216,64. Nas 25 unidades com mais títulos, quantidades, faixas, total, percentual e vencido mais antigo bateram com a ficha do TeamMove. Sem a permissão e com a conta desativada, a API responde acesso negado; com escopo por unidade, a ficha de um associado alheio responde não encontrado. O typecheck passou.</dd></div>
               <div><dt>Aceite técnico</dt><dd>O Chrome confirmou a soma dos quatro títulos da unidade fictícia, o vencimento no dia em A vencer, a busca e a ordenação. A aba ficou oculta para o perfil sem permissão e a API bloqueou o acesso direto.</dd></div>
-              <div><dt>Pendência de aceite</dt><dd>Aprovação do Financeiro, inclusive o tratamento dos títulos de associados com CNPJ repetido. A tela no app segue adiada.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>O responsável confirmou o encerramento pelo aceite do web. A aprovação dos casos financeiros, inclusive CNPJ repetido, segue na <a href="index.html#FIN-06">FIN-06</a>. A tela no app segue adiada.</dd></div>
               <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-05.md">docs/entregas/FIN-05.md</a></dd></div>
             </dl>
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-FIN-04" data-tarefa="FIN-04" data-resultado="parcial">
+      <li class="entrega" id="entrega-FIN-04" data-tarefa="FIN-04" data-resultado="validada">
         <article aria-labelledby="entrega-FIN-04-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-FIN-04-titulo"><a class="entrega-codigo" href="index.html#FIN-04">FIN-04</a> Entregar a posição financeira no web</h2>
-            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
             <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="O que falta">
-            <p>O aceite técnico do web passou. No Chrome, os totais acompanharam a busca, o filtro de UF e o recorte de inadimplentes. O perfil sem permissão recebeu acesso restrito pelo endereço direto. Faltam a aprovação do Financeiro e a tela no app, adiada.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Entrega concluída pelo aceite do web. No Chrome, os totais acompanharam a busca, o filtro de UF e o recorte de inadimplentes. O perfil sem permissão recebeu acesso restrito pelo endereço direto.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#FIN-04" aria-label="Ver demanda FIN-04">Ver demanda</a>
@@ -76,7 +76,7 @@
               <div><dt>Regra entregue</dt><dd>A data-base é hoje. Vencido é o título com vencimento antes de hoje, e o que vence no dia ainda está a vencer. Inadimplente é o associado com algum vencido. Como no TeamMove, entram só os associados com CNPJ, e a adimplência conta os ativos. A data de atualização é a da última carga concluída.</dd></div>
               <div><dt>Verificação</dt><dd>A soma das páginas da lista foi igual ao resumo em cinco combinações de filtro. A soma direta nas tabelas também bateu: 13.948 vencidos, R$ 7.758.175,23, e 707 a vencer. A adimplência ficou em 317 de 1.381 ativos (22,95%), contra 316 de 1.378 no TeamMove; a diferença são 4 unidades que mudaram de situação depois da carga. Sem a permissão e com a conta desativada, a API responde acesso negado. Com escopo por unidade, nenhum associado alheio aparece, nem pela busca do CNPJ. O typecheck passou.</dd></div>
               <div><dt>Aceite técnico</dt><dd>No cenário fictício, a lista, as fichas e a API conferiram para os mesmos filtros. A ordenação e a data da carga foram verificadas, e as consultas respeitaram perfil, escopo por unidade e revogação.</dd></div>
-              <div><dt>Pendência de aceite</dt><dd>Aprovação do Financeiro, inclusive as decisões sobre CNPJ repetido e vencidos antigos. A tela no app segue adiada.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>O responsável confirmou o encerramento pelo aceite do web. A aprovação do contrato e dos casos financeiros segue na <a href="index.html#FIN-01">FIN-01</a> e na <a href="index.html#FIN-06">FIN-06</a>. A tela no app segue adiada.</dd></div>
               <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-04.md">docs/entregas/FIN-04.md</a></dd></div>
             </dl>
           </details>
