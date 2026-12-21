@@ -28,6 +28,32 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CHA-02" data-tarefa="CHA-02" data-resultado="validada">
+        <article aria-labelledby="entrega-CHA-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CHA-02-titulo"><a class="entrega-codigo" href="index.html#CHA-02">CHA-02</a> Modelar ticket, conversa e anexos</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Os 789 tickets de dezembro foram trazidos do TeamMove com a conversa, os anexos, o histórico, as classificações e o briefing. Cada ticket abre numa ficha só para consulta, pelo protocolo. Os estados e a conversa seguem o TeamMove até a simplificação do fluxo para um kanban. A observação restrita só aparece para quem tem a permissão.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CHA-02" aria-label="Ver demanda CHA-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CHA-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Cinco tabelas novas (migração 0025), a importação <code>--chamados</code> só com o mês corrente, a rota <code>GET /chamados/{id}</code> (id ou protocolo) e a ficha <code>/chamados/{protocolo}</code>, com os dados do ticket, as classificações, o briefing e a linha do tempo.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Como no TeamMove, a conversa é uma linha do tempo única, com abertura, mensagens, anexos, histórico do sistema e avaliação. O anexo é o link do arquivo, e a mensagem apagada fica marcada. Cada classificação tem uma opção. Conta excluída na origem fica com o nome mostrado no TeamMove. A ficha exige Chamados › Visualizar tudo na unidade do ticket, e a observação restrita exige a permissão própria.</dd></div>
+              <div><dt>Verificação</dt><dd>A importação gravou 789 tickets, 6.300 entradas na linha do tempo, 76 classificações e 94 briefings, sem descartes, e a segunda carga não criou nada novo. A API respondeu 200 para a conta Dev, inclusive pelo protocolo. Sem a permissão da observação restrita, o campo veio vazio. A API respondeu 403 sem Visualizar tudo, 404 para ticket inexistente e 401 sem sessão. O typecheck passou.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>Em 21/12/2026, o responsável aprovou as 5 tabelas e manteve as regras do TeamMove até a simplificação do fluxo. Participantes, valores e produtos (vazios no TeamMove), anexos à parte e eventos estruturados não foram criados. Os eventos e o prazo ficam para a CHA-03, e a lista e a regra completa de visibilidade ficam para a CHA-04.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Em <code>/chamados/{protocolo}</code>, com <code>dev@dev.com</code>, comparar com o TeamMove os dados, a conversa, os anexos, a classificação e o briefing. Com uma conta sem a permissão da observação restrita, a seção some. Sem Chamados › Visualizar tudo, a tela mostra Acesso restrito.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CHA-01" data-tarefa="CHA-01" data-resultado="validada">
         <article aria-labelledby="entrega-CHA-01-titulo">
           <header class="entrega-topo">

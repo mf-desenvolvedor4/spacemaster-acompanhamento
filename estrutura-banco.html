@@ -1398,31 +1398,44 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-chamado" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Ficha do ticket, estado atual, responsável e posição no quadro.</p>
+<summary><code class="name">chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Ficha do ticket: protocolo, assunto, categoria, associado, solicitante, responsável, prazo, estado, avaliação e observação restrita.</p>
+<p>Criada pela migração <code>0025_chamados.sql</code> na <a href="entregas.html#entrega-CHA-02">CHA-02</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
-<tr><th scope="row"><code>unidade_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-unidade">unidade</a></td></tr>
-<tr><th scope="row"><code>categoria_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
-<tr><th scope="row"><code>responsavel_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
-<tr><th scope="row"><code>criado_por_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
-<tr><th scope="row"><code>pai_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
-<tr><th scope="row"><code>regra_sla_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-regra_sla">regra_sla</a></td></tr>
-<tr><th scope="row"><code>coluna_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-coluna_workspace">coluna_workspace</a></td></tr>
-<tr><th scope="row"><code>posicao_fila</code></th><td><code>numeric(18,4)</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>protocolo</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>assunto</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>descricao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>categoria_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-categoria_chamado">categoria_chamado</a></td></tr>
+<tr><th scope="row"><code>unidade_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-unidade">unidade</a></td></tr>
+<tr><th scope="row"><code>solicitante_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>criado_por_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>responsavel_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>solicitante_nome</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>responsavel_nome</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>pai_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
+<tr><th scope="row"><code>bloqueia_pai</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>workspace_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-workspace_atendimento">workspace_atendimento</a></td></tr>
 <tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>prioridade</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>estado_alterado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>vence_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
-<tr><th scope="row"><code>fechado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Manter categoria e participantes históricos. Confirmar se o ticket ocupa um ou mais quadros e como a ordem é preservada.</p>
+<tr><th scope="row"><code>prazo_alterado_manualmente</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>prazo_validado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>aguardando_resposta</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>aguardando_resposta_desde</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>avaliacao</code></th><td><code>smallint</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>fechado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>observacao_restrita</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_na_origem_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Estados do TeamMove: aberto, em_atendimento, aguardando_briefing, aguardando_avaliacao, reaberto e fechado (o kanban simplificado vem depois). Os nomes da origem ficam em solicitante_nome e responsavel_nome para contas que não vieram na importação. Pai fora do recorte fica nulo. A observação restrita só sai com Chamados › Visualizar e editar observação restrita. Identidade pela origem.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-03" title="Definir prazo, SLA e transições">CHA-03</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-CHA-06" title="Entregar a dashboard de Chamados">CHA-06</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-participante_chamado" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">participante_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Autoria, acompanhamento e participantes adicionais.</p>
+<p><strong>Não criada na CHA-02 (decisão de 21/12/2026).</strong> O TeamMove não tem participantes nos tickets: a rota volta vazia. Solicitante e responsável ficam no próprio chamado.</p>
 <div class="table-wrap" role="region" aria-label="Campos de participante_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
@@ -1434,22 +1447,25 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-mensagem_chamado" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">mensagem_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Conversa, observações financeiras e conteúdo restrito.</p>
+<summary><code class="name">mensagem_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Linha do tempo do ticket: abertura, mensagens, anexos (link do arquivo), histórico do sistema e avaliação.</p>
+<p>Criada pela migração <code>0025_chamados.sql</code> na <a href="entregas.html#entrega-CHA-02">CHA-02</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de mensagem_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
 <tr><th scope="row"><code>autor_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>autor_nome</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>tipo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>escopo_visibilidade</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>texto</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>enviada_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>O escopo da mensagem controla sua leitura, inclusive anexos. Validar o histórico de conversa e notas restritas.</p>
+<tr><th scope="row"><code>enviada_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>ativa</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Tipos criacao, mensagem, anexo, historico e avaliacao, como no TeamMove. Mensagem apagada na origem fica com ativa = false. O nome do autor na origem fica em autor_nome. Identidade pela origem.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-anexo_chamado" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">anexo_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Arquivo do chamado ou de uma mensagem específica.</p>
+<p><strong>Não criada na CHA-02 (decisão de 21/12/2026).</strong> No TeamMove o anexo é uma entrada da linha do tempo com o link do arquivo; fica em mensagem_chamado. A cópia dos arquivos fica para a migração.</p>
 <div class="table-wrap" role="region" aria-label="Campos de anexo_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
@@ -1462,6 +1478,7 @@
 <details class="model-card" id="tabela-evento_chamado" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">evento_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Histórico de estado, prazo, classificação, responsável e movimento no quadro.</p>
+<p><strong>Não criada na CHA-02 (decisão de 21/12/2026).</strong> O histórico do TeamMove é texto na linha do tempo (mensagem_chamado, tipo historico). Eventos estruturados (pausa, reabertura, prazo) ficam para a CHA-03.</p>
 <div class="table-wrap" role="region" aria-label="Campos de evento_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
@@ -1486,20 +1503,21 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-03" title="Definir prazo, SLA e transições">CHA-03</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-06" title="Entregar a dashboard de Chamados">CHA-06</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-chamado_classificacao" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">chamado_classificacao</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Opções aplicadas ao chamado.</p>
-<div class="table-wrap" role="region" aria-label="Campos de chamado_classificacao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
-<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
-<tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
+<summary><code class="name">chamado_classificacao</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Opção atual de cada classificação do ticket.</p>
+<p>Criada pela migração <code>0025_chamados.sql</code> na <a href="entregas.html#entrega-CHA-02">CHA-02</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de chamado_classificacao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK, FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK, FK → <a href="#tabela-chamado">chamado</a></td></tr>
+<tr><th scope="row"><code>classificacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK, FK → <a href="#tabela-classificacao_chamado">classificacao_chamado</a></td></tr>
 <tr><th scope="row"><code>opcao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-opcao_classificacao_chamado">opcao_classificacao_chamado</a></td></tr>
-<tr><th scope="row"><code>autor_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
-<tr><th scope="row"><code>aplicada_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Validar se cada dimensão admite uma ou várias opções.</p>
+<tr><th scope="row"><code>ordem</code></th><td><code>integer</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Uma opção por classificação, como no TeamMove. Refeita a cada carga. A troca de opção aparece na linha do tempo como histórico.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-06" title="Entregar a dashboard de Chamados">CHA-06</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-valor_chamado" data-index-item data-kind="table" data-stages="3">
 <summary><code class="name">valor_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Dados tipados complementares de um chamado.</p>
+<p><strong>Não criada na CHA-02 (decisão de 21/12/2026).</strong> Os valores do chamado estão vazios no TeamMove; entram quando houver uso.</p>
 <div class="table-wrap" role="region" aria-label="Campos de valor_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
@@ -1511,6 +1529,7 @@
 <details class="model-card" id="tabela-produto_chamado" data-index-item data-kind="table" data-stages="3">
 <summary><code class="name">produto_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Itens associados a chamados.</p>
+<p><strong>Não criada na CHA-02 (decisão de 21/12/2026).</strong> Os produtos do chamado estão vazios no TeamMove; entram quando houver uso.</p>
 <div class="table-wrap" role="region" aria-label="Campos de produto_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
@@ -1525,14 +1544,33 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-questionario_chamado" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">questionario_chamado</code><span class="meta">Etapa 3 · Proposta</span></summary>
-<div class="card-body"><p>Liga briefing e relatórios a instâncias de checklist.</p>
+<summary><code class="name">questionario_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Briefing (ou relatório) respondido no ticket.</p>
+<p>Criada pela migração <code>0025_chamados.sql</code> na <a href="entregas.html#entrega-CHA-02">CHA-02</a>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de questionario_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>chamado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-chamado">chamado</a></td></tr>
-<tr><th scope="row"><code>checklist_aplicado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-checklist_aplicado">checklist_aplicado</a></td></tr>
-<tr><th scope="row"><code>finalidade</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Preservar versão e esclarecer campos específicos de briefing ou relatórios.</p>
+<tr><th scope="row"><code>tipo</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>titulo</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>situacao</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>respondido_por_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>respondido_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>ativo</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Tipo briefing ou relatorio. Situação nao_iniciado, em_andamento ou concluido. Identidade pela origem.</p>
+<h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li></ul>
+</div></details>
+<details class="model-card" id="tabela-resposta_questionario_chamado" data-index-item data-kind="table" data-stages="3,4">
+<summary><code class="name">resposta_questionario_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
+<div class="card-body"><p>Resposta a cada pergunta do briefing do ticket.</p>
+<p>Criada pela migração <code>0025_chamados.sql</code> na <a href="entregas.html#entrega-CHA-02">CHA-02</a>.</p>
+<div class="table-wrap" role="region" aria-label="Campos de resposta_questionario_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
+<tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
+<tr><th scope="row"><code>questionario_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-questionario_chamado">questionario_chamado</a></td></tr>
+<tr><th scope="row"><code>pergunta_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-pergunta_briefing_chamado">pergunta_briefing_chamado</a></td></tr>
+<tr><th scope="row"><code>resposta</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>respondida</code></th><td><code>boolean</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Uma resposta por pergunta. A pergunta vem do briefing da categoria (CHA-01). Refeitas a cada carga.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li></ul>
 </div></details></div></section>
 <section class="group" id="dominio-carteira" data-group aria-labelledby="dominio-title-carteira"><div class="group-head"><h3 id="dominio-title-carteira">Carteira, jornadas, check-ins e campanhas de atividade</h3><small>Etapa 3</small></div><div class="card-list"><details class="model-card" id="tabela-grupo_cluster" data-index-item data-kind="table" data-stages="3,4">
@@ -3060,7 +3098,8 @@
 <details class="task-card" id="demanda-CHA-02" data-index-item data-kind="task" data-stages="3">
 <summary><code>CHA-02</code>Modelar ticket, conversa e anexos<span class="meta">Gravação</span></summary>
 <div class="card-body"><p>Ficha, conversa, anexos, briefing, observações e permissões dos registros filhos.</p>
-<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-chamado" title="Tabela proposta">chamado</a></li><li><a href="#tabela-participante_chamado" title="Tabela proposta">participante_chamado</a></li><li><a href="#tabela-mensagem_chamado" title="Tabela proposta">mensagem_chamado</a></li><li><a href="#tabela-anexo_chamado" title="Tabela proposta">anexo_chamado</a></li><li><a href="#tabela-evento_chamado" title="Tabela proposta">evento_chamado</a></li><li><a href="#tabela-chamado_classificacao" title="Tabela proposta">chamado_classificacao</a></li><li><a href="#tabela-valor_chamado" title="Tabela proposta">valor_chamado</a></li><li><a href="#tabela-produto_chamado" title="Tabela proposta">produto_chamado</a></li><li><a href="#tabela-questionario_chamado" title="Tabela proposta">questionario_chamado</a></li></ul>
+<p><strong>Entregue em 21/12/2026 (migração 0025).</strong> Cinco tabelas aprovadas, espelhando o TeamMove: a conversa é uma linha do tempo única, com os anexos como links. Participantes, anexos à parte, eventos estruturados, valores e produtos não foram criados. <a href="entregas.html#entrega-CHA-02">Ver entrega</a></p>
+<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-chamado" title="Tabela criada">chamado</a></li><li><a href="#tabela-mensagem_chamado" title="Tabela criada">mensagem_chamado</a></li><li><a href="#tabela-chamado_classificacao" title="Tabela criada">chamado_classificacao</a></li><li><a href="#tabela-questionario_chamado" title="Tabela criada">questionario_chamado</a></li><li><a href="#tabela-resposta_questionario_chamado" title="Tabela criada">resposta_questionario_chamado</a></li><li><a href="#tabela-participante_chamado" title="Não criada na CHA-02">participante_chamado (não criada)</a></li><li><a href="#tabela-anexo_chamado" title="Não criada na CHA-02">anexo_chamado (não criada)</a></li><li><a href="#tabela-evento_chamado" title="Não criada na CHA-02">evento_chamado (não criada)</a></li><li><a href="#tabela-valor_chamado" title="Não criada na CHA-02">valor_chamado (não criada)</a></li><li><a href="#tabela-produto_chamado" title="Não criada na CHA-02">produto_chamado (não criada)</a></li></ul>
 <a class="task-source" href="index.html#CHA-02">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-CHA-03" data-index-item data-kind="task" data-stages="3">
