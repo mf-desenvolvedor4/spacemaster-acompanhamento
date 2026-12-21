@@ -28,6 +28,32 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-FIN-06" data-tarefa="FIN-06" data-resultado="parcial">
+        <article aria-labelledby="entrega-FIN-06-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-FIN-06-titulo"><a class="entrega-codigo" href="index.html#FIN-06">FIN-06</a> Validar a posição com casos de teste</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>Os casos fictícios da posição financeira rodaram sobre a importação real, em quatro cargas, e os 12 casos com regra aprovada passaram. Falta o Financeiro aprovar cada caso, que é o critério de aceite. Faltam também três decisões. A primeira é se a posição de uma data passada deve guardar o vencimento antigo quando o título é prorrogado. A segunda é em qual associado fica o título que a origem entrega em dois associados com o mesmo CNPJ, hoje somado nos dois. A terceira é o que fazer quando o mesmo título vem em duas unidades.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#FIN-06" aria-label="Ver demanda FIN-06">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-FIN-06">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Comando <code>npm run db:ensaio-titulos</code>, que roda a gravação dos títulos sobre leituras fictícias na base fictícia e desfaz tudo no fim. Sem migração, sem mudança de API ou de tela.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Casos conferidos: vencimento no dia (a vencer no dia, vencido no seguinte), pagamento parcial, baixa total, renegociação, referência repetida na leitura, mesmo documento com ids diferentes, importação repetida no mesmo dia e em outro dia, falha de leitura de uma unidade, unidade sem títulos, título que volta e totais da unidade.</dd></div>
+              <div><dt>Verificação</dt><dd>12 de 12 regras conferidas e 3 casos para decisão. A base fictícia ficou sem nenhuma linha gravada depois do ensaio. O typecheck do pacote do banco passou.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Aprovação do Financeiro em cada caso e as decisões sobre prorrogação do vencimento, títulos repetidos em associados com o mesmo CNPJ e o mesmo título em duas unidades. A conciliação com a origem fica para a Etapa 4.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-06.md">docs/entregas/FIN-06.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-FIN-05" data-tarefa="FIN-05" data-resultado="validada">
         <article aria-labelledby="entrega-FIN-05-titulo">
           <header class="entrega-topo">
