@@ -28,6 +28,34 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAR-03" data-tarefa="CAR-03" data-resultado="parcial">
+        <article aria-labelledby="entrega-CAR-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAR-03-titulo"><a class="entrega-codigo" href="index.html#CAR-03">CAR-03</a> Entregar a Gestão da Agenda</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>Atividades › Gestão Agenda mostra o aproveitamento por pessoa no mês ou na semana, com realizado, planejado e tempo sem registro, na árvore da equipe. O percentual de três pessoas de teste conferiu com a conta à mão. Faltam conferir a tela no navegador e abrir o detalhe por pessoa.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAR-03" aria-label="Ver demanda CAR-03">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#consulta-gestao_agenda">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A tela e a consulta usam as atividades e as jornadas já gravadas, sem tabela nova. O cálculo do TeamMove foi descoberto comparando pessoa a pessoa. Lá ninguém tem jornada, então o aproveitamento aparece como 0% para todos.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Planejado soma o tempo das atividades que começam no período, sem contar duas vezes o que se sobrepõe. Realizado conta só as concluídas. Atividade cancelada não entra. O aproveitamento divide o planejado pelas horas da jornada de todos os dias do período e pode passar de 100%.</dd></div>
+              <div><dt>Verificação</dt><dd>Três pessoas de teste com uma jornada de 35 h na semana deram 14,29%, 17,14% e 37,14%, como na conta à mão. Planejado e realizado bateram com o TeamMove em 97% e 99% das pessoas de setembro. Conta sem Gestão de equipes e conta desativada foram negadas.</dd></div>
+              <div><dt>Decisão aprovada</dt><dd>Cancelada na SpaceMaster não conta. As canceladas da carga com status EXCLUIDA contam como concluídas, como no TeamMove. A agenda fora do horário também conta. Aparecem a própria conta e a equipe.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Conferir a tela no navegador com a Conta Dev. Fazer o detalhe por pessoa com o tempo por agrupador de tipo. Investigar as poucas pessoas que não bateram com o TeamMove.</dd></div>
+              <div><dt>Conta Dev</dt><dd>A tela usa a permissão Gestão de equipes, que já está no catálogo e no perfil Dev Master. Não houve permissão nova.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-03.md">docs/entregas/CAR-03.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAR-02" data-tarefa="CAR-02" data-resultado="parcial">
         <article aria-labelledby="entrega-CAR-02-titulo">
           <header class="entrega-topo">
