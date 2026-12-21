@@ -588,15 +588,15 @@
           </details>
         </article>
       </li>
-      <li class="entrega" id="entrega-CAD-03" data-tarefa="CAD-03" data-resultado="parcial">
+      <li class="entrega" id="entrega-CAD-03" data-tarefa="CAD-03" data-resultado="validada">
         <article aria-labelledby="entrega-CAD-03-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-CAD-03-titulo"><a class="entrega-codigo" href="index.html#CAD-03">CAD-03</a> Consolidar a ficha do associado</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
-            <time class="entrega-data" datetime="2026-12-17">17/12/2026</time>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
-          <section class="entrega-resumo" aria-label="Resumo da entrega parcial">
-            <p>Web e app organizam a ficha em Cadastro, Endereço e mapa e Pessoas. As seções de visitas, posição financeira e compras aparecem conforme a permissão da unidade e aguardam os respectivos módulos.</p>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A lista de associados, a Posição Financeira e a Agenda abriram a mesma ficha no navegador. A conta sem permissão financeira abriu o cadastro, com a aba financeira oculta. A API recusou a consulta direta dos títulos.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAD-03" aria-label="Ver demanda CAD-03">Ver demanda</a>
@@ -606,8 +606,8 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>A ficha preserva o mesmo ID do associado e mostra a atualização do cadastro e o registro das referências de origem.</dd></div>
-              <div><dt>Verificação</dt><dd>Passaram 67 testes de integração do banco e 54 da API. O ensaio comparou o acesso financeiro de duas contas na mesma unidade e verificou o bloqueio de uma unidade alheia por endereço direto.</dd></div>
-              <div><dt>Pendência</dt><dd>Ligar a ficha à agenda e à posição financeira quando as consultas estiverem disponíveis. Completar as seções de visitas, posição financeira, compras e mapa.</dd></div>
+              <div><dt>Verificação</dt><dd>Os três links abriram o mesmo ID no Chrome com a Conta Dev, e o link financeiro abriu diretamente a aba de títulos. Na mesma unidade, a supervisora fictícia recebeu 403 ao consultar os títulos. A ficha de uma unidade alheia respondeu 404. Revogar a permissão durante a sessão bloqueou os títulos, e desativar a conta bloqueou a ficha e os títulos.</dd></div>
+              <div><dt>Lacunas</dt><dd>Compras segue para o futuro pela <a href="index.html#COMP-01">COMP-01</a>. O mapa aguarda a confirmação do provedor e das coordenadas. O teste em aparelhos fica na <a href="index.html#CAD-04">CAD-04</a>.</dd></div>
             </dl>
           </details>
         </article>
