@@ -804,8 +804,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VIS-03" title="Implementar checklists com versão">VIS-03</a></li><li><a href="#demanda-MIG-09" title="Checklists e respostas">MIG-09</a></li></ul>
 </div></details></div></section>
 <section class="group" id="dominio-financeiro" data-group aria-labelledby="dominio-title-financeiro"><div class="group-head"><h3 id="dominio-title-financeiro">Títulos, pagamentos e posição</h3><small>Etapa 2</small></div><div class="card-list"><details class="model-card" id="tabela-titulo_financeiro" data-index-item data-kind="table" data-stages="2,4">
-<summary><code class="name">titulo_financeiro</code><span class="meta">Etapa 2 · Proposta</span></summary>
-<div class="card-body"><p>Cabeçalho de um título ou parcela atribuída a uma unidade.</p>
+<summary><code class="name">titulo_financeiro</code><span class="meta">Etapa 2 · Criada</span></summary>
+<div class="card-body"><p>Título ou parcela atribuída a um associado.</p>
+<p>Criada pela migração <code>0021_titulo_financeiro.sql</code> na <a href="entregas.html#entrega-FIN-02">FIN-02</a>, com a aprovação do responsável em 21/12/2026. A identidade da origem fica em <code>referencia_legado</code> (entidade <code>titulo_financeiro</code>, ID do título no TeamMove).</p>
 <div class="table-wrap" role="region" aria-label="Campos de titulo_financeiro" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>unidade_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-unidade">unidade</a></td></tr>
@@ -815,29 +816,35 @@
 <tr><th scope="row"><code>vence_em</code></th><td><code>date</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>valor_original</code></th><td><code>numeric(18,2)</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>moeda</code></th><td><code>char(3)</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>estado</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>boleto_arquivo_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-arquivo">arquivo</a></td></tr>
-<tr><th scope="row"><code>atualizado_origem_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Usar a identidade financeira do emissor. Documento e CNPJ são atributos de conferência. Boleto somente se a origem e a finalidade forem validadas.</p>
+<tr><th scope="row"><code>observacao</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>boleto_url</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>portador</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>codigo_portador</code></th><td><code>text</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_origem_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>criado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr>
+<tr><th scope="row"><code>atualizado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p><code>valor_original</code> é o valor da primeira leitura, porque a origem só informa o valor em aberto do momento. <code>parcela</code> é derivada do trecho depois da barra do documento. <code>moeda</code> usa BRL por padrão. A situação atual não fica no título: é a última linha de <code>posicao_titulo</code>. O boleto sob demanda ficou fora da V1 (FIN-01), por isso não há <code>boleto_arquivo_id</code>. Emissão e portador ficam vazios até o ERP fornecê-los.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAD-03" title="Consolidar a ficha do associado">CAD-03</a></li><li><a href="#demanda-CAD-04" title="Levar a busca e a ficha ao app">CAD-04</a></li><li><a href="#demanda-VIS-05" title="Executar visitas no app">VIS-05</a></li><li><a href="#demanda-FIN-01" title="Confirmar a fonte da posição financeira">FIN-01</a></li><li><a href="#demanda-FIN-02" title="Modelar títulos e posição">FIN-02</a></li><li><a href="#demanda-FIN-03" title="Implementar a importação de títulos">FIN-03</a></li><li><a href="#demanda-FIN-04" title="Entregar a posição financeira no web">FIN-04</a></li><li><a href="#demanda-FIN-05" title="Mostrar os títulos na ficha">FIN-05</a></li><li><a href="#demanda-FIN-06" title="Validar a posição com casos de teste">FIN-06</a></li><li><a href="#demanda-COMP-04" title="Entregar a consulta de compras">COMP-04</a></li><li><a href="#demanda-MIG-10" title="Posição financeira e títulos">MIG-10</a></li><li><a href="#demanda-MIG-22" title="Virar e acompanhar">MIG-22</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-posicao_titulo" data-index-item data-kind="table" data-stages="2,4">
-<summary><code class="name">posicao_titulo</code><span class="meta">Etapa 2 · Proposta</span></summary>
-<div class="card-body"><p>Saldo de uma parcela numa data de referência informada pela fonte.</p>
+<summary><code class="name">posicao_titulo</code><span class="meta">Etapa 2 · Criada</span></summary>
+<div class="card-body"><p>Saldo e situação de um título a partir de uma data de referência.</p>
+<p>Criada pela migração <code>0021_titulo_financeiro.sql</code> na <a href="entregas.html#entrega-FIN-02">FIN-02</a>, com a aprovação do responsável em 21/12/2026. Uma linha nova só quando o saldo ou a situação mudam.</p>
 <div class="table-wrap" role="region" aria-label="Campos de posicao_titulo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>titulo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-titulo_financeiro">titulo_financeiro</a></td></tr>
 <tr><th scope="row"><code>data_referencia</code></th><td><code>date</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>saldo_aberto</code></th><td><code>numeric(18,2)</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>situacao</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
-<tr><th scope="row"><code>lote_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-lote_migracao">lote_migracao</a></td></tr>
-<tr><th scope="row"><code>sincronizado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Única por título e data de referência, com política de correção do mesmo recorte. Manter as demais datas históricas.</p>
+<tr><th scope="row"><code>sincronizado_em</code></th><td><code>timestamptz</code></td><td>Opcional</td><td>—</td></tr>
+<tr><th scope="row"><code>registrado_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
+<h4>Integridade e validação</h4><p>Única por título e data: reaplicar a carga do mesmo dia corrige a linha. <code>situacao</code> aceita <code>aberto</code> e <code>encerrado</code>, e o encerrado tem saldo 0. A posição numa data é a última linha do título até ela. Vencido e a vencer são calculados na data-base: o que vence no próprio dia ainda está a vencer. O título que some da origem fica encerrado, sem afirmar pagamento; se voltar, reabre.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAD-03" title="Consolidar a ficha do associado">CAD-03</a></li><li><a href="#demanda-CAD-04" title="Levar a busca e a ficha ao app">CAD-04</a></li><li><a href="#demanda-CAD-05" title="Aplicar a hierarquia de responsável">CAD-05</a></li><li><a href="#demanda-VIS-05" title="Executar visitas no app">VIS-05</a></li><li><a href="#demanda-FIN-01" title="Confirmar a fonte da posição financeira">FIN-01</a></li><li><a href="#demanda-FIN-02" title="Modelar títulos e posição">FIN-02</a></li><li><a href="#demanda-FIN-03" title="Implementar a importação de títulos">FIN-03</a></li><li><a href="#demanda-FIN-04" title="Entregar a posição financeira no web">FIN-04</a></li><li><a href="#demanda-FIN-05" title="Mostrar os títulos na ficha">FIN-05</a></li><li><a href="#demanda-FIN-06" title="Validar a posição com casos de teste">FIN-06</a></li><li><a href="#demanda-COMP-04" title="Entregar a consulta de compras">COMP-04</a></li><li><a href="#demanda-DASH-03" title="Calcular os indicadores no servidor">DASH-03</a></li><li><a href="#demanda-DASH-04" title="Entregar a dashboard no web">DASH-04</a></li><li><a href="#demanda-DASH-05" title="Validar os cálculos com casos de teste">DASH-05</a></li><li><a href="#demanda-MIG-10" title="Posição financeira e títulos">MIG-10</a></li><li><a href="#demanda-MIG-13" title="Dashboard inicial">MIG-13</a></li><li><a href="#demanda-MIG-22" title="Virar e acompanhar">MIG-22</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-baixa_financeira" data-index-item data-kind="table" data-stages="2,4">
 <summary><code class="name">baixa_financeira</code><span class="meta">Etapa 2 · Condicional</span></summary>
 <div class="card-body"><p>Pagamento, baixa ou estorno individual do título.</p>
+<p>Adiada na <a href="entregas.html#entrega-FIN-02">FIN-02</a> em 21/12/2026: a origem da V1 não traz movimentos. Entra quando o ERP fornecer baixas e renegociações.</p>
 <div class="table-wrap" role="region" aria-label="Campos de baixa_financeira" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>titulo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-titulo_financeiro">titulo_financeiro</a></td></tr>
@@ -851,6 +858,7 @@
 <details class="model-card" id="tabela-renegociacao_titulo" data-index-item data-kind="table" data-stages="2,4">
 <summary><code class="name">renegociacao_titulo</code><span class="meta">Etapa 2 · Condicional</span></summary>
 <div class="card-body"><p>Relaciona título anterior e seus novos títulos ou parcelas.</p>
+<p>Adiada na <a href="entregas.html#entrega-FIN-02">FIN-02</a> em 21/12/2026: a origem da V1 não traz movimentos. Entra quando o ERP fornecer baixas e renegociações.</p>
 <div class="table-wrap" role="region" aria-label="Campos de renegociacao_titulo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>titulo_anterior_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-titulo_financeiro">titulo_financeiro</a></td></tr>
@@ -2782,6 +2790,7 @@
 <details class="task-card" id="demanda-FIN-02" data-index-item data-kind="task" data-stages="2">
 <summary><code>FIN-02</code>Modelar títulos e posição<span class="meta">Gravação</span></summary>
 <div class="card-body"><p>Separar título, saldo histórico, baixa e renegociação para preservar posição por data.</p>
+<p><strong>Entrega parcial.</strong> Tabelas criadas em 21/12/2026 (migração 0021): titulo_financeiro e posicao_titulo, com uma linha de posição só quando o saldo ou a situação mudam. O título que some da origem fica encerrado com saldo 0. baixa_financeira e renegociacao_titulo ficam para quando o ERP fornecer movimentos. Falta a aprovação do financeiro. <a href="entregas.html#entrega-FIN-02">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-titulo_financeiro" title="Tabela proposta">titulo_financeiro</a></li><li><a href="#tabela-posicao_titulo" title="Tabela proposta">posicao_titulo</a></li><li><a href="#tabela-baixa_financeira" title="Tabela proposta">baixa_financeira</a></li><li><a href="#tabela-renegociacao_titulo" title="Tabela proposta">renegociacao_titulo</a></li></ul>
 <a class="task-source" href="index.html#FIN-02">Abrir tarefa no roadmap</a>
 </div></details>

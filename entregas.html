@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-FIN-02" data-tarefa="FIN-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-FIN-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-FIN-02-titulo"><a class="entrega-codigo" href="index.html#FIN-02">FIN-02</a> Modelar títulos e posição</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>As tabelas de títulos e de posição financeira foram criadas. A posição guarda o saldo de cada título por data, sem apagar o passado. Vencimento no dia, pagamento parcial, baixa e renegociação têm representação definida e foram conferidos com dados de teste. Falta o financeiro aprovar. Baixa e renegociação como movimentos próprios esperam o ERP fornecer esses dados.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#FIN-02" aria-label="Ver demanda FIN-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#tabela-posicao_titulo">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração 0021 com titulo_financeiro e posicao_titulo, aplicada no banco local. Regras compartilhadas de vencido e a vencer e da parcela do documento nos contratos.</dd></div>
+              <div><dt>Regra entregue</dt><dd>A posição numa data é a última linha do título até ela. O que vence no próprio dia ainda está a vencer, como no TeamMove. Pagamento parcial vira uma linha nova com o saldo menor. O título que some da origem fica Encerrado na origem com saldo 0 e reabre se voltar. Na renegociação, o antigo encerra e o novo entra como título próprio.</dd></div>
+              <div><dt>Verificação</dt><dd>Roteiro com dados sintéticos, numa transação desfeita, passou nos 14 casos, incluindo carga repetida no mesmo dia e as recusas do banco. Build e typecheck passaram.</dd></div>
+              <div><dt>Decisão aprovada</dt><dd>Em 21/12/2026: duas tabelas agora; linha nova de posição só quando algo muda; título que some fica encerrado, sem afirmar pagamento.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Aprovação do financeiro para a representação dos quatro casos. Baixa e renegociação com movimentos do ERP.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-02.md">docs/entregas/FIN-02.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-FIN-01" data-tarefa="FIN-01" data-resultado="parcial">
         <article aria-labelledby="entrega-FIN-01-titulo">
           <header class="entrega-topo">
