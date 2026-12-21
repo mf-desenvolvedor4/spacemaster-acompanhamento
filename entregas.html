@@ -28,6 +28,34 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CAR-01" data-tarefa="CAR-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-CAR-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CAR-01-titulo"><a class="entrega-codigo" href="index.html#CAR-01">CAR-01</a> Implementar o Cluster de Associados</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>Associados › Cluster mostra a situação da carteira por cluster (Ok, Atenção, Crítico e Sem histórico), a evolução de cada mês do ano e a lista de associados com a última e a próxima atividade. Os associados sem cluster aparecem destacados. A situação bateu com o TeamMove em todas as 1.096 unidades. Faltam conferir a tela no navegador, cadastrar e mover clusters pela SpaceMaster e fazer a Gestão da Carteira 2.0, que depende de Compras.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CAR-01" aria-label="Ver demanda CAR-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#consulta-situacao_carteira">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>A tela, as três consultas da API e a importação da configuração dos grupos de cluster estão prontas. A regra do TeamMove foi descoberta comparando unidade a unidade: as faixas, quais atividades contam, a data usada e quem vê cada grupo.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Conta a última atividade concluída de um dos tipos do grupo, pela data de realização ou, sem ela, pelo fim previsto. Ok vai até 75% da frequência do cluster, Atenção até 125% e Crítico acima disso. Sem nenhuma atividade válida, a unidade fica Sem histórico. Canceladas não contam. Os meses passados usam o último dia do mês e o cluster atual. O grupo aparece para os perfis responsáveis e de visualização.</dd></div>
+              <div><dt>Verificação</dt><dd>A situação bateu com o TeamMove em 1.096 de 1.096 unidades, em 21/12 e em 30/06/2026. Os 12 meses de 2026 conferiram com o painel anual, a menos de 1 unidade alterada depois da carga. Três contas reais tiveram o mesmo escopo que no TeamMove. Contas sem a permissão, desativadas ou com perfil fora do grupo foram negadas.</dd></div>
+              <div><dt>Decisão aprovada</dt><dd>Em 21/12/2026: três tabelas novas para a configuração do grupo; faixas em percentual da frequência; data de realização ou prevista; meses passados com o cluster atual, como no TeamMove.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Conferir a tela no navegador com a Conta Dev. Cadastro de grupos e clusters e mudança de cluster pela SpaceMaster. Gestão da Carteira 2.0 (abas Estratégico, Tático e Operacional) depois de Compras. Confirmar o limite exato entre 57 e 59 dias.</dd></div>
+              <div><dt>Conta Dev</dt><dd>A permissão Cluster de Clientes já estava no catálogo e no Dev Master. O comando <code>db:perfil-dev</code> agora também põe o Dev Master como perfil de visualização de todos os grupos de cluster, e foi reaplicado no banco local.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-01.md">docs/entregas/CAR-01.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAR-03" data-tarefa="CAR-03" data-resultado="parcial">
         <article aria-labelledby="entrega-CAR-03-titulo">
           <header class="entrega-topo">
