@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-FIN-03" data-tarefa="FIN-03" data-resultado="parcial">
+        <article aria-labelledby="entrega-FIN-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-FIN-03-titulo"><a class="entrega-codigo" href="index.html#FIN-03">FIN-03</a> Implementar a importação de títulos</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>A importação dos títulos em aberto do TeamMove funciona por comando. Cada carga fica registrada com contagens e rejeições, e repetir a carga não muda nada. A posição bateu com a do TeamMove em todas as 2.168 unidades. Falta rodar a carga todo dia de forma automática, o que depende da hospedagem. Também falta a aprovação do financeiro, que vem desde a FIN-01.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#FIN-03" aria-label="Ver demanda FIN-03">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#tabela-lote_migracao">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração 0022 com lote_migracao e rejeicao_carga, aplicada no banco local. Comando <code>npm run db:importar-teammove -- --titulos</code>, que lê a Posição Financeira do TeamMove só em modo leitura e grava títulos e posição.</dd></div>
+              <div><dt>Regra entregue</dt><dd>O título é identificado pelo ID de origem. A posição ganha linha nova só quando o saldo muda. O título que some de uma unidade lida por inteiro fica encerrado e, se voltar, reabre. Unidade com falha de leitura vira rejeição e nada dela é encerrado. A gravação é uma transação única, então uma carga com erro termina como Falhou e não altera a posição anterior.</dd></div>
+              <div><dt>Verificação</dt><dd>Carga real no banco local sem rejeições. A segunda execução não gravou nada. Vencidos e a vencer, em quantidade e valor, iguais aos do TeamMove em 2.168 de 2.168 unidades. Oito casos simulados passaram: encerramento, pagamento parcial, falha de leitura, reabertura, repetição e unidade desconhecida. Uma falha forçada manteve a posição. O typecheck passou.</dd></div>
+              <div><dt>Decisão aprovada</dt><dd>Em 21/12/2026: as tabelas genéricas de lote e rejeição, para reaproveitar nas outras cargas. Se uma unidade falhar, a carga grava o resto e registra a unidade.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Agendamento diário, que depende da hospedagem (BASE-02). Importação por arquivo só se o financeiro preferir esse caminho. Aprovação do financeiro.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-03.md">docs/entregas/FIN-03.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-FIN-02" data-tarefa="FIN-02" data-resultado="parcial">
         <article aria-labelledby="entrega-FIN-02-titulo">
           <header class="entrega-topo">
@@ -90,7 +117,7 @@
             <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Associados › Cluster mostra a situação da carteira por cluster (Ok, Atenção, Crítico e Sem histórico), a evolução de cada mês do ano e a lista de associados com a última e a próxima atividade. Os associados sem cluster aparecem destacados. A situação bateu com o TeamMove em todas as 1.096 unidades. Faltam conferir a tela no navegador, cadastrar e mover clusters pela SpaceMaster e fazer a Gestão da Carteira 2.0, que depende de Compras.</p>
+            <p>Associados › Cluster mostra a situação da carteira por cluster (Ok, Atenção, Crítico e Sem histórico), a evolução de cada mês do ano e a lista de associados com a última e a próxima atividade. Os associados sem cluster aparecem destacados. A situação bateu com o TeamMove em todas as 1.096 unidades. A tela foi testada e aprovada no navegador em 21/12/2026. Faltam cadastrar e mover clusters pela SpaceMaster e fazer a Gestão da Carteira 2.0, que depende de Compras.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAR-01" aria-label="Ver demanda CAR-01">Ver demanda</a>
@@ -103,7 +130,7 @@
               <div><dt>Regra entregue</dt><dd>Conta a última atividade concluída de um dos tipos do grupo, pela data de realização ou, sem ela, pelo fim previsto. Ok vai até 75% da frequência do cluster, Atenção até 125% e Crítico acima disso. Sem nenhuma atividade válida, a unidade fica Sem histórico. Canceladas não contam. Os meses passados usam o último dia do mês e o cluster atual. O grupo aparece para os perfis responsáveis e de visualização.</dd></div>
               <div><dt>Verificação</dt><dd>A situação bateu com o TeamMove em 1.096 de 1.096 unidades, em 21/12 e em 30/06/2026. Os 12 meses de 2026 conferiram com o painel anual, a menos de 1 unidade alterada depois da carga. Três contas reais tiveram o mesmo escopo que no TeamMove. Contas sem a permissão, desativadas ou com perfil fora do grupo foram negadas.</dd></div>
               <div><dt>Decisão aprovada</dt><dd>Em 21/12/2026: três tabelas novas para a configuração do grupo; faixas em percentual da frequência; data de realização ou prevista; meses passados com o cluster atual, como no TeamMove.</dd></div>
-              <div><dt>Pendência de aceite</dt><dd>Conferir a tela no navegador com a Conta Dev. Cadastro de grupos e clusters e mudança de cluster pela SpaceMaster. Gestão da Carteira 2.0 (abas Estratégico, Tático e Operacional) depois de Compras. Confirmar o limite exato entre 57 e 59 dias.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Cadastro de grupos e clusters e mudança de cluster pela SpaceMaster. Gestão da Carteira 2.0 (abas Estratégico, Tático e Operacional) depois de Compras. Confirmar o limite exato entre 57 e 59 dias.</dd></div>
               <div><dt>Conta Dev</dt><dd>A permissão Cluster de Clientes já estava no catálogo e no Dev Master. O comando <code>db:perfil-dev</code> agora também põe o Dev Master como perfil de visualização de todos os grupos de cluster, e foi reaplicado no banco local.</dd></div>
               <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-01.md">docs/entregas/CAR-01.md</a></dd></div>
             </dl>
@@ -118,7 +145,7 @@
             <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Atividades › Gestão Agenda mostra o aproveitamento por pessoa no mês ou na semana, com realizado, planejado e tempo sem registro, na árvore da equipe. O percentual de três pessoas de teste conferiu com a conta à mão. Faltam conferir a tela no navegador e abrir o detalhe por pessoa.</p>
+            <p>Atividades › Gestão Agenda mostra o aproveitamento por pessoa no mês ou na semana, com realizado, planejado e tempo sem registro, na árvore da equipe. O percentual de três pessoas de teste conferiu com a conta à mão. A tela foi testada e aprovada no navegador em 21/12/2026. Falta abrir o detalhe por pessoa.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAR-03" aria-label="Ver demanda CAR-03">Ver demanda</a>
@@ -131,7 +158,7 @@
               <div><dt>Regra entregue</dt><dd>Planejado soma o tempo das atividades que começam no período, sem contar duas vezes o que se sobrepõe. Realizado conta só as concluídas. Atividade cancelada não entra. O aproveitamento divide o planejado pelas horas da jornada de todos os dias do período e pode passar de 100%.</dd></div>
               <div><dt>Verificação</dt><dd>Três pessoas de teste com uma jornada de 35 h na semana deram 14,29%, 17,14% e 37,14%, como na conta à mão. Planejado e realizado bateram com o TeamMove em 97% e 99% das pessoas de setembro. Conta sem Gestão de equipes e conta desativada foram negadas.</dd></div>
               <div><dt>Decisão aprovada</dt><dd>Cancelada na SpaceMaster não conta. As canceladas da carga com status EXCLUIDA contam como concluídas, como no TeamMove. A agenda fora do horário também conta. Aparecem a própria conta e a equipe.</dd></div>
-              <div><dt>Pendência de aceite</dt><dd>Conferir a tela no navegador com a Conta Dev. Fazer o detalhe por pessoa com o tempo por agrupador de tipo. Investigar as poucas pessoas que não bateram com o TeamMove.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Fazer o detalhe por pessoa com o tempo por agrupador de tipo. Investigar as poucas pessoas que não bateram com o TeamMove.</dd></div>
               <div><dt>Conta Dev</dt><dd>A tela usa a permissão Gestão de equipes, que já está no catálogo e no perfil Dev Master. Não houve permissão nova.</dd></div>
               <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-03.md">docs/entregas/CAR-03.md</a></dd></div>
             </dl>
@@ -146,7 +173,7 @@
             <time class="entrega-data" datetime="2026-12-18">18/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Configurações › Jornada cadastra horários por dia com vários intervalos, fuso, Fora do horário, exceções por data e os perfis de cada jornada. A regra da jornada parcial e do dia sem escala foi aprovada pelo responsável e conferida na API. Falta conferir a tela no navegador e levar a escolha da jornada ao formulário do perfil.</p>
+            <p>Configurações › Jornada cadastra horários por dia com vários intervalos, fuso, Fora do horário, exceções por data e os perfis de cada jornada. A regra da jornada parcial e do dia sem escala foi aprovada pelo responsável e conferida na API. A tela foi testada e aprovada no navegador em 21/12/2026. Falta levar a escolha da jornada ao formulário do perfil.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAR-02" aria-label="Ver demanda CAR-02">Ver demanda</a>
@@ -159,7 +186,7 @@
               <div><dt>Regra entregue</dt><dd>Dia sem horários fica sem escala, com 0 h e fora do horário o dia todo. A jornada parcial soma os horários do dia, e o almoço entre eles não conta. A exceção da data vence a semana. Perfil sem jornada não tem restrição e fica fora do aproveitamento.</dd></div>
               <div><dt>Verificação</dt><dd>Com a Conta Dev, a API criou, leu, editou e excluiu jornadas e conferiu sábado parcial com 4 h, domingo sem escala, feriado e horário especial. Também recusou horários sobrepostos, versão antiga, descrição repetida e exclusão com perfis. Contas sem a permissão e desativadas foram negadas na lista, no detalhe e nas ações.</dd></div>
               <div><dt>Decisão aprovada</dt><dd>Feriados ficam como exceções da jornada. Os Bloqueios de agenda da organização, que o TeamMove usa, ficam para depois. A regra Fora do horário já fica gravada, e o efeito no check-in chega com a CAR-04.</dd></div>
-              <div><dt>Pendência de aceite</dt><dd>Conferir a tela no navegador com a Conta Dev. Levar a escolha da jornada ao formulário do perfil, como no TeamMove. O app fica para depois.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>Levar a escolha da jornada ao formulário do perfil, como no TeamMove. O app fica para depois.</dd></div>
               <div><dt>Conta Dev</dt><dd>A tela usa a permissão de configurar tipos de atividade, a mesma do TeamMove. O perfil Dev Master já tem essa permissão, e o comando do perfil Dev confirmou que nada faltava.</dd></div>
               <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-02.md">docs/entregas/CAR-02.md</a></dd></div>
             </dl>
