@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-FIN-01" data-tarefa="FIN-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-FIN-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-FIN-01-titulo"><a class="entrega-codigo" href="index.html#FIN-01">FIN-01</a> Confirmar a fonte da posição financeira</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>A fonte foi confirmada: o TeamMove busca os títulos de cada associado no ERP sempre que a ficha abre e também aceita planilha. Ficou decidido que a SpaceMaster lê os títulos em aberto pela API do TeamMove até a ligação direta com o ERP, e que o boleto fica fora da V1. Faltam o financeiro aprovar o contrato e indicar o ERP de origem e o dono do processo.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#FIN-01" aria-label="Ver demanda FIN-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-FIN-01">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Levantamento da Posição Financeira do TeamMove: tela, configuração, modos de atualização, rotas da API e layout dos títulos. Contrato proposto com campos, chave, data de referência, frequência e regra de duplicidade.</dd></div>
+              <div><dt>Fonte</dt><dd>Modo Automático: os títulos vêm do ERP a cada abertura da ficha, unidade por unidade. A planilha usa as colunas Vencimento, Documento, Valor, Obs, Boleto e Identificador. O boleto é gerado no ERP na hora do clique.</dd></div>
+              <div><dt>Verificação</dt><dd>O ID do título ficou igual em duas leituras de 25 unidades, e o número de títulos bateu com a lista. Não houve documento repetido na mesma unidade. Consulta só leitura, registrando formatos e contagens.</dd></div>
+              <div><dt>Decisão aprovada</dt><dd>Em 21/12/2026: ler os títulos em aberto pela API do TeamMove até a ligação com o ERP; boleto fora da V1.</dd></div>
+              <div><dt>Pendência de aceite</dt><dd>O financeiro aprova layout, chave e frequência, indica o ERP de origem e o dono do processo e diz como tratar vencidos muito antigos.</dd></div>
+              <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/FIN-01.md">docs/entregas/FIN-01.md</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAR-01" data-tarefa="CAR-01" data-resultado="parcial">
         <article aria-labelledby="entrega-CAR-01-titulo">
           <header class="entrega-topo">
