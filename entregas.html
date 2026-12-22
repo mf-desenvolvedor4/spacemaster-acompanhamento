@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+                        <li class="entrega" id="entrega-CONT-02" data-tarefa="CONT-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONT-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONT-02-titulo"><a class="entrega-codigo" href="index.html#CONT-02">CONT-02</a> Importar listas de produtos</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Nova tela <strong>Listas de produtos</strong> (dentro de Conteúdos, também pelo cartão Conteúdos das Configurações): a pessoa escolhe uma planilha <strong>.xlsx</strong> com as colunas PRODUTO, PREÇO e ORDEM, informa o sufixo e o sistema <strong>confere antes de gravar</strong>. Cada aba vira uma lista (nome da aba + sufixo) e <strong>reimportar o mesmo nome substitui a lista</strong>, em vez de duplicar como o TeamMove fazia (110 nomes repetidos lá). Linhas com problema (preço inválido, produto repetido, ordem errada) são relatadas e as demais entram. As <strong>349 listas e 4.486 itens do TeamMove</strong> foram carregados. <strong>O que falta:</strong> o uso das listas na personalização de imagens da Wiki, o vínculo com Compras e abrir a tela no navegador.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONT-02" aria-label="Ver demanda CONT-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONT-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0039</code> com <code>produto</code>, <code>lista_produto</code> e <code>item_lista_produto</code>. Rotas <code>POST /conteudos/produtos/importar</code> (com <code>simular</code>) e <code>GET /conteudos/produtos/listas</code> e <code>/{id}</code>. Telas <code>/conteudos/produtos</code> e <code>/conteudos/produtos/:id</code>. Importador <code>--listas-produtos</code>.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Uma lista por aba, nomeada por aba mais sufixo; reimportar o mesmo nome substitui os itens da lista ativa. Preço aceita &ldquo;R$ 1.234,56&rdquo;, número e vazio (&ldquo;sem preço&rdquo;, 14% no TeamMove); ordem renumerada de 1 a N; produto repetido vale a primeira linha; produto identificado pelo nome. Quem importa: Wiki Inserir/Editar. Na carga do TeamMove, só a lista mais recente de cada nome fica ativa.</dd></div>
+              <div><dt>Verificação</dt><dd>API local com a conta Dev e planilha sintética: a conferência não gravou nada; a importação criou 2 listas; reimportar trocou itens e preço sem duplicar. Rejeições conferidas (repetido, preço inválido, 3 casas, produto vazio, ordem inválida, aba vazia, aba de mesmo nome). Leitura de um .xlsx real conferida. Carga: 349 listas, 4.486 itens e 493 produtos, e a segunda execução não criou nada. O typecheck passou e o web compilou. Dados de teste apagados.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Decisões fixadas pela equipe a partir da medição no TeamMove (sobrescrita em vez de duplicar). Confirmar se a marca PERFIL_PRODUTOS pede alcance próprio quando a Compras voltar.</dd></div>
+              <div><dt>Lacunas</dt><dd>Uso das listas na personalização de imagens da Wiki. Vínculo com Compras e código de produto. Formato .xls antigo (salvar como .xlsx). Desativar ou excluir lista pela tela. Tela não aberta no navegador por mim. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>, <code>/conteudos/produtos</code>: escolher uma planilha .xlsx de duas abas com PRODUTO, PREÇO e ORDEM (com um preço em branco e um produto repetido) e sufixo &ldquo; - Teste&rdquo;; Conferir (nada é gravado, a linha repetida aparece em rejeitadas); Importar (as duas listas aparecem, com os preços em reais); mudar um preço e importar de novo (a lista é substituída, sem lista nova). Escolher um .xls ou .csv mostra o aviso. Buscar &ldquo;Verão&rdquo; com Mostrar inativas para ver as listas do TeamMove. Com uma conta sem Wiki Inserir/Editar, a URL direta mostra acesso restrito.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
                         <li class="entrega" id="entrega-USO-04" data-tarefa="USO-04" data-resultado="parcial">
         <article aria-labelledby="entrega-USO-04-titulo">
           <header class="entrega-topo">
