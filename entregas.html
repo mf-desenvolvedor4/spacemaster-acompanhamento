@@ -36,7 +36,7 @@
             <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega">
-            <p>Nova tela <strong>Dispositivos conectados</strong> (<code>/dispositivos</code>, menu da conta), no desenho do TeamMove: aba <strong>Dispositivos</strong> com as sessões abertas (aparelho, IP, entrada e último uso) e botões para encerrar uma, as outras ou a atual; aba <strong>Acessos</strong> com as últimas entradas. Encerrar uma sessão tira o acesso daquele aparelho na requisição seguinte, o que foi conferido na API. <strong>O que falta:</strong> registrar tentativas recusadas e eventos de segurança na aba Acessos e o aparelho do app (versão, push), que depende do app.</p>
+            <p>Nova tela <strong>Dispositivos conectados</strong> (<code>/dispositivos</code>, menu da conta), no desenho do TeamMove: aba <strong>Dispositivos</strong> com as sessões abertas (aparelho, IP, entrada e último uso) e botões para encerrar uma, as outras ou a atual; aba <strong>Acessos</strong> com as últimas entradas. Encerrar uma sessão tira o acesso daquele aparelho na requisição seguinte, o que foi conferido na API. <strong>O que falta:</strong> encerramentos e eventos de segurança na aba Acessos (as tentativas recusadas já aparecem) e o aparelho do app (versão, push), que depende do app.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#USO-04" aria-label="Ver demanda USO-04">Ver demanda</a>
@@ -48,9 +48,9 @@
               <div><dt>Resultado</dt><dd>Tela <code>/dispositivos</code>; <code>GET /autenticacao/sessoes</code> com <code>dispositivo</code> e <code>ip</code>; nova <code>GET /autenticacao/acessos</code>; migração <code>0037</code> (<code>sessao.ip</code> e <code>sessao.agente_usuario</code>). Sem tabela <code>dispositivo</code>.</dd></div>
               <div><dt>Regra entregue</dt><dd>A lista usa as sessões efetivas da própria conta; o nome do aparelho vem do agente (&ldquo;Chrome · Windows&rdquo;). Encerrar revoga no servidor e o aparelho recebe 401 na chamada seguinte; encerrar as outras mantém a atual; encerrar a atual faz Sair. Só a própria pessoa vê as sessões e o IP.</dd></div>
               <div><dt>Verificação</dt><dd>API local com a conta Dev e três agentes: nomes corretos, IP e sessão atual marcada; encerrar o iPhone deu 401 na requisição seguinte e a atual seguiu valendo; encerrar a atual pela rota deu 409; encerrar as outras deixou só a atual; Sair encerrou. O typecheck passou. Dados de teste apagados.</dd></div>
-              <div><dt>Impedimento ou decisão pendente</dt><dd>Aba Acessos só tem entradas e retomadas: tentativas recusadas e eventos de segurança pedem registro novo e decisão de retenção de dado pessoal.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Tentativas recusadas passaram a ser registradas (migração 0038, só contas existentes, 731 dias). Encerramentos e eventos de segurança seguem fora da aba Acessos.</dd></div>
               <div><dt>Lacunas</dt><dd>Aparelho nomeado, versão e push do app (adiado). Sessões antigas sem IP nem agente. Sem limpeza das sessões vencidas. Testes automatizados, por decisão do responsável.</dd></div>
-              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: menu da conta › Dispositivos. Conferir a sessão atual com o selo, navegador e sistema, IP e último uso. Entrar em outro navegador, atualizar e encerrar aquela sessão (a outra janela cai na entrada). Encerrar os outros. Encerrar esta sessão (você sai). Aba Acessos com as últimas entradas.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: menu da conta › Dispositivos. Conferir a sessão atual com o selo, navegador e sistema, IP e último uso. Entrar em outro navegador, atualizar e encerrar aquela sessão (a outra janela cai na entrada). Encerrar os outros. Encerrar esta sessão (você sai). Aba Acessos com as últimas entradas. Errar a senha da conta, entrar certo e ver a linha Tentativa de entrada recusada com motivo e IP.</dd></div>
             </dl>
           </details>
         </article>
@@ -90,7 +90,7 @@
             <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega">
-            <p>Nova tela <strong>Usuários › Histórico de acessos</strong> com resumo, mapa de acessos por dia e lista por pessoa, nas visões <strong>Todos, Web e App</strong> e com seleção de período. Quem tem alcance da organização vê todos; quem tem alcance de unidades vê só a própria equipe, e o servidor bloqueia quem não tem a marca de monitor. O mapa e a lista conferem entre si (mesmos totais de acessos e de dias). <strong>O que falta:</strong> medir no TeamMove o que ele conta como acesso (precisa de conta de gestor com equipe), o &ldquo;primeiro acesso por hora&rdquo; e a carga histórica.</p>
+            <p>Nova tela <strong>Usuários › Histórico de acessos</strong> com resumo, mapa de acessos por dia e lista por pessoa, nas visões <strong>Todos, Web e App</strong> e com seleção de período. Quem tem alcance da organização vê todos; quem tem alcance de unidades vê só a própria equipe, e o servidor bloqueia quem não tem a marca de monitor. O mapa e a lista conferem entre si (mesmos totais de acessos e de dias). <strong>O que falta:</strong> a carga histórica de acessos (MIG-19 e MIG-22). A regra de acesso foi medida no TeamMove e o &ldquo;primeiro acesso por hora&rdquo; já está na tela.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#USO-02" aria-label="Ver demanda USO-02">Ver demanda</a>
@@ -102,9 +102,9 @@
               <div><dt>Resultado</dt><dd>Rotas <code>GET /uso/acessos</code> e <code>/uso/acessos/opcoes</code> e a tela <code>/configuracoes/usuarios/acessos</code>, com atalho na lista de usuários. Sem migração.</dd></div>
               <div><dt>Regra entregue</dt><dd>Acesso = entrada ou retomada (USO-01); dias = dias civis com acesso; sem acesso = contas ativas no alcance sem evento. Escopo da equipe pela hierarquia (CAD-05) e vínculo vigente nas unidades. Período de até 731 dias. Marca <code>PERFIL_USUARIOS_MONITOR</code>.</dd></div>
               <div><dt>Verificação</dt><dd>API local com 6 contas fictícias: Dev viu todos; a gestora viu só os 2 subordinados. Mapa e lista bateram (7 acessos; 5 dias-pessoa). Visão Web filtrou resumo, mapa e lista. Sem a marca, 403; datas invertidas, 422. O typecheck passou. Dados de teste apagados.</dd></div>
-              <div><dt>Impedimento ou decisão pendente</dt><dd>O conceito de acesso do TeamMove não pôde ser medido (rotas vazias para a conta de importação). Precisa de conta de gestor com equipe.</dd></div>
-              <div><dt>Lacunas</dt><dd>Primeiro acesso por hora. Carga histórica (MIG-19 e MIG-22). Comparação por perfil e ficha por pessoa (USO-03/04). Testes automatizados, por decisão do responsável.</dd></div>
-              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: abrir <code>/configuracoes/usuarios</code> e clicar em Histórico de acessos. Alternar Todos, Web e App; mudar período, perfil, unidade e situação; somar a coluna Acessos e comparar com o card e o mapa. Com uma conta fictícia de alcance de unidades, conferir que só aparece a equipe. Sem a marca, a URL direta mostra acesso restrito.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Nenhum. O conceito de acesso foi medido no TeamMove em 22/12/2026 (eventos de login; pessoas distintas) e confirma a regra adotada.</dd></div>
+              <div><dt>Lacunas</dt><dd>Carga histórica (MIG-19 e MIG-22). Comparação por perfil e ficha por pessoa (USO-03/04). Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: abrir <code>/configuracoes/usuarios</code> e clicar em Histórico de acessos. Na seção Primeiro acesso por hora, conferir a barra de hoje na hora da sua entrada. Alternar Todos, Web e App; mudar período, perfil, unidade e situação; somar a coluna Acessos e comparar com o card e o mapa. Com uma conta fictícia de alcance de unidades, conferir que só aparece a equipe. Sem a marca, a URL direta mostra acesso restrito.</dd></div>
             </dl>
           </details>
         </article>
