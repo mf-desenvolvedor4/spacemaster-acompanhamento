@@ -787,7 +787,7 @@
             <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega">
-            <p>A exportação de respostas em Excel ganhou 11 colunas da unidade (I.E., telefones, licenciado, sistema, inauguração, metragem, participação e medidas da vitrine). Falta comparar as colunas com um arquivo exportado do TeamMove, e check-in e tempo em cliente dependem da CAR-04.</p>
+            <p>A exportação da Conta Dev foi conferida com uma resposta fictícia e as 11 colunas da unidade. Falta comparar com uma planilha anonimizada do TeamMove para a mesma seleção. Check-in e tempo em cliente dependem da CAR-04.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAR-07" aria-label="Ver demanda CAR-07">Ver demanda</a>
@@ -797,9 +797,9 @@
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
               <div><dt>Resultado</dt><dd>Tipos de atividade e faixa de pontuação já estavam prontos (VIS-01 e VIS-03). A planilha de respostas passou a oferecer os campos da ficha criados na CAD-01. Sem tabela nova.</dd></div>
-              <div><dt>Verificação</dt><dd>Typecheck aprovado e consulta rodada no banco local, com telefone, sistema e inauguração de unidades importadas. A exportação completa com sessão não foi executada.</dd></div>
+              <div><dt>Verificação</dt><dd>A integração com PostgreSQL descartável confirmou a ordem das colunas, a data sem deslocamento, os campos numéricos, a célula vazia e a resposta no Excel gerado. A API respondeu 403 nas opções e na exportação para perfil sem Visualizar laudo.</dd></div>
               <div><dt>Pendência</dt><dd>Falta uma planilha exportada do TeamMove com a mesma seleção para fechar o critério de aceite. Projeto e check-in/tempo em cliente ficam fora.</dd></div>
-              <div><dt>Conta Dev</dt><dd>Sem permissão nova: a exportação usa Visualizar laudo, que o Dev Master já tem.</dd></div>
+              <div><dt>Conta Dev</dt><dd>A carga fictícia inclui Checklists e Visualizar laudo. O comando <code>db:perfil-dev</code> foi conferido no banco descartável e a Conta Dev exportou pela API.</dd></div>
               <div><dt>Registro técnico</dt><dd><a href="https://github.com/mf-desenvolvedor4/new-space-master/blob/main/docs/entregas/CAR-07.md">docs/entregas/CAR-07.md</a></dd></div>
             </dl>
           </details>
