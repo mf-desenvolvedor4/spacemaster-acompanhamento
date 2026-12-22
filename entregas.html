@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONT-05" data-tarefa="CONT-05" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONT-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONT-05-titulo"><a class="entrega-codigo" href="index.html#CONT-05">CONT-05</a> Entregar a dashboard de audiência</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A nova tela Audiência mostra, para quem tem Wiki › Monitorar, os totais, o Top 10 de itens, o ranking por pasta e grupo, a linha do tempo por dia e os últimos eventos, com filtros de período, pessoa, perfil, lista de transmissão, pasta, grupo e tipo. A regra fixada: <strong>acesso</strong> conta uma pessoa uma vez por item e sessão; <strong>abertura</strong> é a contagem bruta, igual à do TeamMove; a <strong>ciência</strong> do comunicado é uma confirmação à parte, e quem edita não conta. Os eventos ficam por 24 meses. Ler um comunicado passa a registrar a abertura. Foram importados 395 eventos dos últimos 60 dias, e os 16 itens que existem aqui <strong>conferem exatamente</strong> com o painel do TeamMove. <strong>O que falta:</strong> abrir a tela no navegador, trazer 5 itens do TeamMove que não existem aqui (sem pasta ou quiz) e agendar o expurgo.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONT-05" aria-label="Ver demanda CONT-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONT-05">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0034</code> amplia <code>evento_audiencia</code> (comunicado, sessão, origem, duração e ciência). Rotas <code>/conteudos/audiencia</code>, <code>/acessos</code>, <code>/item/{tipo}/{id}</code> e <code>/opcoes</code>, e <code>/comunicados/item/{id}/abrir</code> e <code>/ciencia</code>. Telas <code>/conteudos/audiencia</code> e a de quem acessou um item; botão Confirmar ciência na ficha do comunicado. Importação <code>--audiencia</code> e comando <code>db:expurgar-audiencia</code>; a mesma carga nomeou as 21 listas de transmissão.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Abertura bruta; acesso = pessoa × item × sessão; leitura = pessoa distinta; ciência = confirmação explícita, uma por pessoa; quem edita não conta; retenção de 731 dias; dia civil de São Paulo; ranking soma as pastas abaixo; filtros combinam. Medido no TeamMove: o total do item é a contagem de registros, sem deduplicar (17 de 17 e 21 de 21 itens), e 39 de 78 repetições vieram em menos de 60 s.</dd></div>
+              <div><dt>Verificação</dt><dd>Critério de aceite: a amostra importada (395 eventos) confere com o TeamMove nos 16 itens locais, e a regra de acesso × abertura foi conferida na API (3 aberturas e 2 acessos para 2 sessões). Permissões 403, entradas inválidas 422, item inexistente 404, comunicado em rascunho ou fora do público 404, ciência repetida devolve a mesma data. Expurgo apagou o evento de 800 dias e manteve os demais. O typecheck passou. A tela não foi aberta no navegador.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Nenhum impedimento. O agendamento do expurgo depende da rotina de tarefas (BASE-02).</dd></div>
+              <div><dt>Lacunas</dt><dd>Tela não aberta no navegador. 5 itens do TeamMove (103 registros) fora da base local. Duração só nos eventos importados. Listas do TeamMove seguem vazias (só o nome veio). Público que não acessou não é calculado. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code> em <code>/conteudos/audiencia</code>, período de 24/10 a 22/12/2026: 395 acessos, 395 aberturas, 58 pessoas e 16 itens; o 1º do Top 10 tem 133 acessos e &ldquo;Campanhas de Trade&rdquo; lidera o ranking com 377. Filtrar por pasta e perfil reduz os números, e Limpar filtros volta ao total. No Top 10, &ldquo;quem acessou&rdquo; lista as pessoas. Com uma conta de leitura, abrir um conteúdo 2 vezes na mesma sessão e uma 3ª em outra sessão: a Dev vê 3 aberturas e 2 acessos. Abrir um comunicado e Confirmar ciência: o selo permanece e a Dev vê a ciência. A Dev abrindo não conta. Conta sem Monitorar não vê o botão Audiência e recebe acesso restrito na tela.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONT-04" data-tarefa="CONT-04" data-resultado="parcial">
         <article aria-labelledby="entrega-CONT-04-titulo">
           <header class="entrega-topo">
