@@ -438,7 +438,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <a href="#negocios" data-section-link="negocios">Negócios <span aria-label="6 tarefas">6</span></a>
 <h3 class="nav-stage"><a href="#etapa-3">Etapa 3 · Expansão por domínio</a></h3>
 <a href="#chamados" data-section-link="chamados">Chamados e TI <span aria-label="6 tarefas">6</span></a>
-<a href="#campo" data-section-link="campo">Carteira e campo <span aria-label="8 tarefas">8</span></a>
+<a href="#campo" data-section-link="campo">Carteira e campo <span aria-label="9 tarefas">9</span></a>
 <a href="#vendas" data-section-link="vendas">Campanhas de vendas <span aria-label="4 tarefas">4</span></a>
 <a href="#conteudos" data-section-link="conteudos">Conteúdos e comunicados <span aria-label="5 tarefas">5</span></a>
 <a href="#ead" data-section-link="ead">EAD <span aria-label="3 tarefas">3</span></a>
@@ -2385,7 +2385,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <header class="stage-head" aria-labelledby="etapa-3-title">
   <span class="stage-num" aria-hidden="true">3</span>
   <div>
-    <span class="stage-kicker">Etapa 3 · <span data-stage-count="3">34 tarefas</span></span>
+    <span class="stage-kicker">Etapa 3 · <span data-stage-count="3">35 tarefas</span></span>
     <h2 id="etapa-3-title">Expansão por domínio</h2>
     <p>Os demais módulos do TeamMove, liberados em ondas sobre os cadastros, as permissões e a operação da V1. Ordem das ondas: 1 Atendimento e TI, 2 Campo e gestão, 3 Comunicação e treinamento.</p>
   </div>
@@ -2584,7 +2584,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
 <section class="workstream" id="campo" aria-labelledby="campo-title">
   <header class="workstream-heading">
     <h2 id="campo-title">Carteira e campo</h2>
-    <span class="section-count">8 tarefas</span>
+    <span class="section-count">9 tarefas</span>
     <p>Onda 2. Clusters, jornada e aproveitamento, gestão da equipe em campo, campanhas de atividade, reuniões e agendas externas.</p>
   </header>
 <details class="data-panel" id="dados-campo">
@@ -2714,7 +2714,7 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
   <details>
     <summary><span class="task-code">CAR-04</span><span class="task-heading"><span class="task-title">Registrar check-in e acompanhar a equipe</span><span class="task-print-count">1 print</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="task-body">
-      <p>Defina quais eventos registram localização, com consentimento, retenção e quem consulta por equipe ou unidade. Implemente a visão por período com check-ins e pessoas sem registro.</p>
+      <p>Defina quais eventos registram localização, com consentimento, retenção e acesso por equipe ou unidade. Registre os check-ins autorizados para a consulta web da <a href="#CAR-09">CAR-09</a>.</p>
       <dl class="task-meta">
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-05" title="Etapa 2 — Executar visitas no app" aria-label="Etapa 2, VIS-05 — Executar visitas no app">E2 · VIS-05</a> <a class="prev" href="#CAD-05" title="Etapa 2 — Aplicar a hierarquia de responsável" aria-label="Etapa 2, CAD-05 — Aplicar a hierarquia de responsável">E2 · CAD-05</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>Um gestor vê apenas a própria equipe. A retenção e o consentimento estão aprovados antes da coleta.</dd></div>
@@ -2810,6 +2810,19 @@ noscript p { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14
         <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#VIS-08" title="Etapa 2 — Levar as Atividades Rápidas ao menu" aria-label="Etapa 2, VIS-08 — Levar as Atividades Rápidas ao menu">E2 · VIS-08</a></dd></div>
         <div><dt>Critério de aceite</dt><dd>A operação aprova o provedor e a política de gravação. Uma reunião agendada vira atividade do tipo de reunião, aparece na agenda e avisa no horário do lembrete.</dd></div>
         <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-08">Ver dados de CAR-08</a></dd></div>
+      </dl>
+    </div>
+  </details>
+</article>
+<article class="task" id="CAR-09" data-stage="3">
+  <details>
+    <summary><span class="task-code">CAR-09</span><span class="task-title">Entregar Gestão de equipes no web</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="task-body">
+      <p>Substitua a tela provisória em Acessos › Gestão de equipes (<code>/acessos/gestao-equipes</code>) pela consulta de Controle de atividades do TeamMove. Inclua período, seleção de usuários, busca, contadores de check-ins e pessoas sem registros, cards por usuário e mapa. Valide a consulta web com dados sintéticos enquanto a coleta de eventos reais estiver pendente.</p>
+      <dl class="task-meta">
+        <div><dt>Depende de</dt><dd class="dependency-list"><a class="prev" href="#CAD-05">E2 · CAD-05</a> <a class="prev" href="#ACL-04">E1 · ACL-04</a> <a href="#CAR-04">CAR-04 para eventos reais</a></dd></div>
+        <div><dt>Critério de aceite</dt><dd>Cards, contadores e mapa refletem o mesmo recorte autorizado. O servidor protege seleção, consulta, detalhe e acesso direto contra unidade alheia, falta de permissão, conta desativada ou revogação.</dd></div>
+        <div><dt>Estrutura de banco</dt><dd><a href="estrutura-banco.html#demanda-CAR-09">Ver dados de CAR-09</a></dd></div>
       </dl>
     </div>
   </details>
