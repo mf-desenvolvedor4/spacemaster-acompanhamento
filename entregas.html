@@ -28,7 +28,34 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
-      <li class="entrega" id="entrega-USO-01" data-tarefa="USO-01" data-resultado="parcial">
+            <li class="entrega" id="entrega-USO-02" data-tarefa="USO-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-USO-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-USO-02-titulo"><a class="entrega-codigo" href="index.html#USO-02">USO-02</a> Entregar o histórico de acessos</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>Nova tela <strong>Usuários › Histórico de acessos</strong> com resumo, mapa de acessos por dia e lista por pessoa, nas visões <strong>Todos, Web e App</strong> e com seleção de período. Quem tem alcance da organização vê todos; quem tem alcance de unidades vê só a própria equipe, e o servidor bloqueia quem não tem a marca de monitor. O mapa e a lista conferem entre si (mesmos totais de acessos e de dias). <strong>O que falta:</strong> medir no TeamMove o que ele conta como acesso (precisa de conta de gestor com equipe), o &ldquo;primeiro acesso por hora&rdquo; e a carga histórica.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#USO-02" aria-label="Ver demanda USO-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-USO-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Rotas <code>GET /uso/acessos</code> e <code>/uso/acessos/opcoes</code> e a tela <code>/configuracoes/usuarios/acessos</code>, com atalho na lista de usuários. Sem migração.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Acesso = entrada ou retomada (USO-01); dias = dias civis com acesso; sem acesso = contas ativas no alcance sem evento. Escopo da equipe pela hierarquia (CAD-05) e vínculo vigente nas unidades. Período de até 731 dias. Marca <code>PERFIL_USUARIOS_MONITOR</code>.</dd></div>
+              <div><dt>Verificação</dt><dd>API local com 6 contas fictícias: Dev viu todos; a gestora viu só os 2 subordinados. Mapa e lista bateram (7 acessos; 5 dias-pessoa). Visão Web filtrou resumo, mapa e lista. Sem a marca, 403; datas invertidas, 422. O typecheck passou. Dados de teste apagados.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>O conceito de acesso do TeamMove não pôde ser medido (rotas vazias para a conta de importação). Precisa de conta de gestor com equipe.</dd></div>
+              <div><dt>Lacunas</dt><dd>Primeiro acesso por hora. Carga histórica (MIG-19 e MIG-22). Comparação por perfil e ficha por pessoa (USO-03/04). Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: abrir <code>/configuracoes/usuarios</code> e clicar em Histórico de acessos. Alternar Todos, Web e App; mudar período, perfil, unidade e situação; somar a coluna Acessos e comparar com o card e o mapa. Com uma conta fictícia de alcance de unidades, conferir que só aparece a equipe. Sem a marca, a URL direta mostra acesso restrito.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
+<li class="entrega" id="entrega-USO-01" data-tarefa="USO-01" data-resultado="parcial">
         <article aria-labelledby="entrega-USO-01-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-USO-01-titulo"><a class="entrega-codigo" href="index.html#USO-01">USO-01</a> Registrar eventos de acesso</h2>
