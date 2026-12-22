@@ -28,6 +28,52 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-MIG-02" data-tarefa="MIG-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-MIG-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-MIG-02-titulo"><a class="entrega-codigo" href="index.html#MIG-02">MIG-02</a> Preparar extrações e o processo de carga</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>O comando de importação agora gera um relatório padrão por carga, com origem, recorte, estado e as contagens lidos, gravados, importados, atualizados, mantidos, ignorados, rejeitados e conflitos, mais um hash para comparar execuções. <strong>O que falta:</strong> o ambiente de ensaio separado (depende da BASE-05 e da BASE-07, adiadas) e repetir a prova de &ldquo;sem duplicar&rdquo; nos demais recortes.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#MIG-02" aria-label="Ver demanda MIG-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-MIG-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Verificação</dt><dd>Typecheck do banco passou. O recorte de configuração de perfis rodou duas vezes contra o TeamMove e o banco local: gravados zero nas duas, mesmo hash, e as contagens do banco ficaram iguais.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Terminal na raiz, com a conta de leitura configurada: rodar <code>npm run db:importar-teammove -- --perfis-configuracao</code> duas vezes. Esperado: o resumo do relatório aparece ao final, na segunda vez gravados é 0 e o hash é o mesmo, e o JSON surge em <code>packages/banco/relatorios-carga/</code>.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
+      <li class="entrega" id="entrega-MIG-01" data-tarefa="MIG-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-MIG-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-MIG-01-titulo"><a class="entrega-codigo" href="index.html#MIG-01">MIG-01</a> Definir escopo e responsáveis</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>O levantamento está pronto: escopo por domínio, fonte oficial de cada módulo, volumes do banco local, janela do ensaio, proposta para a carga real e tabela de retenção, em <code>docs/migracao.md</code>. <strong>O que falta:</strong> a operação aprovar os responsáveis por domínio, as janelas históricas de atividades, checklists, tickets e audiência, e a retenção de anexos e inativos.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#MIG-01" aria-label="Ver demanda MIG-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-MIG-01">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Verificação</dt><dd>Conferência dos 17 recortes e das rotas de leitura no código, e dos volumes no banco local. Sem tela nova.</dd></div>
+              <div><dt>Testes manuais</dt><dd>A coordenação revisa as seções 1 a 3 de <code>docs/migracao.md</code>, preenche responsáveis, janelas e retenção e registra a data de aprovação.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONTA-04" data-tarefa="CONTA-04" data-resultado="validada">
         <article aria-labelledby="entrega-CONTA-04-titulo">
           <header class="entrega-topo">
