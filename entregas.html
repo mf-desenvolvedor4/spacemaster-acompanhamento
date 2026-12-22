@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONT-03" data-tarefa="CONT-03" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONT-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONT-03-titulo"><a class="entrega-codigo" href="index.html#CONT-03">CONT-03</a> Implementar listas de transmissão</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A nova tela Listas de transmissão (dentro de Conteúdos) cria listas por perfil, unidade e pessoa e mostra quem faz parte <strong>agora</strong> ou em uma data passada, sempre pelos vínculos vigentes: se alguém muda de unidade, o resultado muda, e consultar uma data anterior devolve quem fazia parte nela. A lista não guarda cópia dos destinatários; quem envia um comunicado congela o público no momento do envio (CONT-04). Uma pasta da biblioteca pode usar uma lista para liberar ou negar acesso, e o acesso acompanha a lista sem editar a pasta. <strong>O que falta:</strong> o TeamMove não mostra o nome nem quem compõe cada lista. As 21 listas citadas nos conteúdos foram importadas vazias e inativas, e o acesso antigo por lista ainda não vale aqui; é preciso informar a composição na homologação.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONT-03" aria-label="Ver demanda CONT-03">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONT-03">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0032</code> com <code>lista_transmissao</code> e o tipo <code>lista</code> nas regras de acesso. Rotas em <code>/conteudos/listas</code> (lista, ficha, criar, editar e destinatários). Telas <code>/conteudos/listas</code>, ficha e formulário; acesso por pasta aceita lista. Importação <code>--conteudos</code> cria as listas citadas.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Gerencia quem tem Wiki Inserir/Editar. Nome único; regras por perfil, unidade e pessoa; lista não entra em lista. Destinatários calculados na consulta por vínculos vigentes em <code>em</code> (padrão agora), só contas ativas. Lista inativa não tem destinatários e deixa de abrir ou negar acesso. O envio congela a cópia, não a lista.</dd></div>
+              <div><dt>Verificação</dt><dd>API local com a conta Dev e duas contas temporárias (apagadas): a lista por unidade resolveu as pessoas esperadas, passou a resolver outra depois da mudança de vínculo e, com data anterior, voltou ao resultado antigo. Acesso por pasta com lista seguiu a mudança sem editar a pasta; lista inativa fechou o acesso. Sem permissão 403, nome repetido, regra inexistente e regra lista-em-lista 422. Importação criou 21 listas inativas, sem regras. O typecheck passou. A tela não foi aberta no navegador. Medição no TeamMove: cerca de 60 rotas testadas sem achar nome nem composição das listas.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Composição e nome das 21 listas do TeamMove: sem fonte na API; informar na homologação e ativar. Confirmar se o acesso antigo por lista segue a regra "qualquer lista citada" ou outra.</dd></div>
+              <div><dt>Lacunas</dt><dd>Equipe como critério (não existe tabela de equipes). Cópia no envio só será exercitada na CONT-04. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>, em <code>/conteudos/listas</code>: criar "Teste lista" com uma unidade e conferir a ficha, com o motivo de cada pessoa. Escolher uma data anterior a uma mudança de vínculo: aparece quem tinha o vínculo na época. Nome repetido dá erro. Em <code>/conteudos/pasta/&lt;id&gt;/acesso</code>, Permitir › Lista de transmissão: a pessoa da lista abre a pasta e a de fora não. Desmarcar Lista ativa fecha o acesso. A tela mostra 21 listas "Lista TeamMove N" inativas.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONT-01" data-tarefa="CONT-01" data-resultado="parcial">
         <article aria-labelledby="entrega-CONT-01-titulo">
           <header class="entrega-topo">
