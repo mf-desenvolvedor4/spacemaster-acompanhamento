@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CHA-05" data-tarefa="CHA-05" data-resultado="validada">
+        <article aria-labelledby="entrega-CHA-05-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CHA-05-titulo"><a class="entrega-codigo" href="index.html#CHA-05">CHA-05</a> Montar o workspace de TI</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>O menu Tecnologia da Informação ganhou duas telas, como no TeamMove. Solicitações lista os tickets do workspace de TI. A Bancada mostra o quadro Kanban de uma classificação (Demandas SIP por padrão), com uma coluna por opção e a coluna Sem classificação. Arrastar o cartão, ou usar "Mover para", troca a opção, reordena a coluna e grava o histórico e o evento no ticket, sem mudar o estado. A bancada exige o papel Atende no workspace, e mover exige Atendimento na unidade. As duas telas mostram a mesma demanda: o total de Solicitações (89) é igual à soma das colunas do quadro. Nenhuma troca automática com o SIP foi encontrada.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CHA-05" aria-label="Ver demanda CHA-05">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CHA-05">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Rotas <code>GET /chamados/workspaces</code>, <code>GET /chamados/workspaces/{id}/quadro</code> e <code>PUT /chamados/{id}/classificacoes/{classificacaoId}</code>, mais o filtro <code>workspaceId</code> em <code>GET /chamados</code>. Telas <code>/ti/solicita</code> e <code>/ti/atende</code> e o submenu de Tecnologia da Informação. Migração 0027 (tipo de evento <code>classificacao</code>); nenhuma tabela nova.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Os tickets do workspace são os das categorias principais dele e de tudo abaixo, com a visibilidade da lista. O quadro é de uma classificação: colunas são as opções ativas na ordem do cadastro, mais Sem classificação. Mover troca a opção e a posição, grava "Classificação X alterada para Y" e o evento com antes e depois, e não muda o estado do ticket. Alcance (404), papel e permissão (403) e dados (422), nessa ordem.</dd></div>
+              <div><dt>Verificação</dt><dd>API com a conta Dev: movimentos, reordenação, repetição sem novo histórico, remoção da classificação, 404 e 422; registros de teste apagados. Navegador (Chrome): 89 tickets em Solicitações e 9 colunas na bancada, com a mesma soma; mover pelo seletor e voltar. O typecheck passou. O arrastar com o mouse e as contas limitadas ainda precisam de conferência manual.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>Em 22/12/2026, a equipe fixou as regras acima pelo comportamento medido do TeamMove (quadro de Demandas SIP com 9 colunas e 503 cartões sem classificação). Não foram criadas <code>coluna_workspace</code> nem <code>escopo_workspace</code>: as colunas são as opções da classificação e o acesso está nos papéis do workspace.</dd></div>
+              <div><dt>Lacunas</dt><dd>Contas limitadas (unidade alheia, conta desativada, revogação) e o arrastar no navegador. Cadastro e edição de workspace, colunas e papéis. Confirmar com o dono do processo se existe troca com o SIP. Critérios de entrada do workspace sem efeito aplicado. O fluxo de 8 estados do kanban simplificado vem depois. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>: em <code>/ti/atende</code>, trocar a classificação, filtrar e mover cartões pelo seletor e arrastando; abrir o ticket e ver a linha "Classificação … alterada para …" sem mudança de estado. Em <code>/ti/solicita</code>, conferir que o total é igual à soma das colunas. Com uma conta só com o papel Solicita, a bancada mostra o aviso e a API responde 403; sem Atendimento, o quadro é só de consulta; com Atendimento numa unidade, só os tickets dela aparecem.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CHA-04" data-tarefa="CHA-04" data-resultado="validada">
         <article aria-labelledby="entrega-CHA-04-titulo">
           <header class="entrega-topo">

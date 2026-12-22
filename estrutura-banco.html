@@ -1375,6 +1375,7 @@
 <details class="model-card" id="tabela-coluna_workspace" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">coluna_workspace</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Coluna ordenada do Kanban de atendimento.</p>
+<p><strong>Não criada na CHA-05 (decisão de 22/12/2026).</strong> No TeamMove o quadro é de uma classificação: as colunas são as opções dela (<code>opcao_classificacao_chamado</code>, com ordem e cor), mais "Sem classificação". Mover o cartão troca <code>chamado_classificacao.opcao_id</code> e <code>ordem</code>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de coluna_workspace" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>workspace_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-workspace_atendimento">workspace_atendimento</a></td></tr>
@@ -1387,6 +1388,7 @@
 <details class="model-card" id="tabela-escopo_workspace" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">escopo_workspace</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Autorização de acesso a workspace e modo de atuação.</p>
+<p><strong>Não criada na CHA-05 (decisão de 22/12/2026).</strong> O acesso por perfil já está em <code>workspace_atendimento.papeis</code> (<code>solicita</code> e <code>atende</code>). Equipe não é critério no TeamMove.</p>
 <div class="table-wrap" role="region" aria-label="Campos de escopo_workspace" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>workspace_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-workspace_atendimento">workspace_atendimento</a></td></tr>
@@ -1477,7 +1479,7 @@
 </div></details>
 <details class="model-card" id="tabela-evento_chamado" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">evento_chamado</code><span class="meta">Etapa 3 · Criada</span></summary>
-<div class="card-body"><p>Histórico estruturado do ticket: atendimento, pausa, retomada, resolução, avaliação, reabertura, prazo, categoria e responsável.</p>
+<div class="card-body"><p>Histórico estruturado do ticket: atendimento, pausa, retomada, resolução, avaliação, reabertura, prazo, categoria, responsável e classificação.</p>
 <p>Criada pela migração <code>0026_evento_chamado.sql</code> na <a href="entregas.html#entrega-CHA-03">CHA-03</a>, com aprovação do responsável em 22/12/2026. Na importação do TeamMove, os eventos nascem da leitura do histórico do sistema (<code>origem = teammove</code>) e são refeitos a cada carga. Os feitos na SpaceMaster (<code>origem = spacemaster</code>) nunca são tocados pela importação.</p>
 <div class="table-wrap" role="region" aria-label="Campos de evento_chamado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
@@ -1491,7 +1493,7 @@
 <tr><th scope="row"><code>alteracoes</code></th><td><code>jsonb</code></td><td>Opcional</td><td>—</td></tr>
 <tr><th scope="row"><code>origem</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
 <tr><th scope="row"><code>ocorrido_em</code></th><td><code>timestamptz</code></td><td>Obrigatório</td><td>—</td></tr></tbody></table></div>
-<h4>Integridade e validação</h4><p>Tipos atendimento, pausa, retomada, resolucao, avaliacao, reabertura, prazo, categoria e responsavel. Estados anterior e novo entre os seis do TeamMove. <code>alteracoes</code> guarda <code>{ campo: { antes, depois } }</code>; na retomada traz também os minutos úteis somados ao prazo. Os eventos preservam os estados anteriores e nada é apagado: reabrir um ticket fechado descarta a nota no chamado, mas a nota fica no evento da avaliação.</p>
+<h4>Integridade e validação</h4><p>Tipos atendimento, pausa, retomada, resolucao, avaliacao, reabertura, prazo, categoria, responsavel e classificacao (migração <code>0027_evento_classificacao.sql</code>, CHA-05: mover o cartão no quadro, com <code>{ classificacao: { antes, depois } }</code> e o estado inalterado). Estados anterior e novo entre os seis do TeamMove. <code>alteracoes</code> guarda <code>{ campo: { antes, depois } }</code>; na retomada traz também os minutos úteis somados ao prazo. Os eventos preservam os estados anteriores e nada é apagado: reabrir um ticket fechado descarta a nota no chamado, mas a nota fica no evento da avaliação.</p>
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CHA-02" title="Modelar ticket, conversa e anexos">CHA-02</a></li><li><a href="#demanda-CHA-03" title="Definir prazo, SLA e transições">CHA-03</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-CHA-06" title="Entregar a dashboard de Chamados">CHA-06</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-avaliacao_chamado" data-index-item data-kind="table" data-stages="3,4">
@@ -2551,7 +2553,7 @@
 <summary><span class="name">Fila de chamados e Kanban</span><span class="meta">Etapa 3 · Consulta</span></summary>
 <div class="card-body"><p>Organiza tickets por workspace e coluna com acesso por equipe ou perfil.</p>
 <h4>Tabelas de origem</h4><ul class="refs"><li><a href="#tabela-workspace_atendimento" title="Tabela proposta">workspace_atendimento</a></li><li><a href="#tabela-coluna_workspace" title="Tabela proposta">coluna_workspace</a></li><li><a href="#tabela-escopo_workspace" title="Tabela proposta">escopo_workspace</a></li><li><a href="#tabela-chamado" title="Tabela proposta">chamado</a></li><li><a href="#tabela-categoria_chamado" title="Tabela proposta">categoria_chamado</a></li><li><a href="#tabela-participante_chamado" title="Tabela proposta">participante_chamado</a></li></ul>
-<p><strong>A confirmar.</strong> Verificar critérios de entrada, ordenação e eventual integração com SIP.</p>
+<p><strong>Regra fixada na CHA-05 (22/12/2026).</strong> Colunas = opções da classificação escolhida, mais "Sem classificação"; cartões = tickets das categorias do workspace que a conta enxerga; ordem = <code>chamado_classificacao.ordem</code>, depois os mais recentes. Nenhuma integração com o SIP foi encontrada.</p>
 <h4>Tarefas relacionadas</h4><ul class="refs"><li><a href="#demanda-CHA-04" title="Entregar lista, ficha e ações de tickets">CHA-04</a></li><li><a href="#demanda-CHA-05" title="Montar o workspace de TI">CHA-05</a></li><li><a href="#demanda-MIG-14" title="Chamados e TI">MIG-14</a></li></ul>
 </div></details>
 <details class="model-card" id="consulta-dashboard_chamados" data-index-item data-kind="view" data-stages="3">
@@ -3124,6 +3126,7 @@
 <details class="task-card" id="demanda-CHA-05" data-index-item data-kind="task" data-stages="3">
 <summary><code>CHA-05</code>Montar o workspace de TI<span class="meta">Tela</span></summary>
 <div class="card-body"><p>Quadro de TI e histórico de movimento. Confirmar integração com SIP antes de definir efeitos.</p>
+<p><strong>Entregue em 22/12/2026 (migração 0027).</strong> Sem tabela nova: o quadro lê <code>chamado</code>, <code>chamado_classificacao</code> e as opções da classificação, e mover o cartão grava <code>chamado_classificacao</code>, <code>mensagem_chamado</code> e <code>evento_chamado</code> (tipo <code>classificacao</code>). <code>coluna_workspace</code> e <code>escopo_workspace</code> não foram criadas. Nenhuma troca com o SIP foi encontrada. <a href="entregas.html#entrega-CHA-05">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#consulta-kanban_chamados" title="Contrato de consulta">Fila de chamados e Kanban</a></li><li><a href="#tabela-workspace_atendimento" title="Tabela proposta">workspace_atendimento</a></li><li><a href="#tabela-coluna_workspace" title="Tabela proposta">coluna_workspace</a></li><li><a href="#tabela-escopo_workspace" title="Tabela proposta">escopo_workspace</a></li><li><a href="#tabela-chamado" title="Tabela proposta">chamado</a></li><li><a href="#tabela-evento_chamado" title="Tabela proposta">evento_chamado</a></li><li><a href="#tabela-categoria_chamado"><code>categoria_chamado</code></a></li><li><a href="#tabela-participante_chamado"><code>participante_chamado</code></a></li></ul>
 <a class="task-source" href="index.html#CHA-05">Abrir tarefa no roadmap</a>
 </div></details>
