@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONTA-01" data-tarefa="CONTA-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONTA-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONTA-01-titulo"><a class="entrega-codigo" href="index.html#CONTA-01">CONTA-01</a> Entregar perfil e preferências</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A nova tela Perfil, no menu da conta, mostra nome, e-mail e cargo (mantidos pela administração) e deixa cada pessoa guardar telefone, aniversário, assinatura de e-mail, fuso horário, Não perturbe e os avisos por módulo. Cada conta lê e altera só o próprio perfil, e a mesma API serve web e app. Sem nada salvo, valem os padrões: fuso de Brasília, Não perturbe desligado e todos os avisos ligados. <strong>O que falta:</strong> a foto de perfil, que depende do armazenamento de arquivos (hospedagem em aberto, BASE-02), e conferir as preferências no app, que está adiado. A marca Não perturbe é guardada aqui e passa a valer nos envios com a matriz de notificações (CONTA-02).</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONTA-01" aria-label="Ver demanda CONTA-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONTA-01">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0029</code> com a tabela <code>preferencia_usuario</code>. Rotas <code>GET</code> e <code>PUT /conta/perfil</code>. Tela <code>/perfil</code>.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Nome, e-mail e cargo só para leitura. Telefone de 8 a 25 caracteres, aniversário entre 1900 e hoje, assinatura até 2.000 caracteres, fuso válido e idioma português. A gravação troca todos os campos de uma vez e campo vazio apaga o valor. Não perturbe silencia push e e-mail e mantém o aviso dentro do sistema. Regras adotadas pela equipe, sem medição no TeamMove (a rota de perfil dele traz só nome, e-mail, avatar e novidades).</dd></div>
+              <div><dt>Verificação</dt><dd>Migração aplicada no banco local. API com a conta Dev: leitura com padrões, salvamento com todos os campos devolvendo os mesmos valores, três campos inválidos com 422 e mensagens, e limpeza dos campos com espaços. Sem sessão, 401. O typecheck passou. A tela não foi aberta no navegador.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Foto de perfil: aguarda o armazenamento de arquivos. Janela de horário do Não perturbe e contatos extras: confirmar com a operação se são necessários.</dd></div>
+              <div><dt>Lacunas</dt><dd>Foto de perfil. Conferência no app. Isolamento entre contas garantido pela consulta, sem segunda conta para comparar na tela. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>: em <code>/perfil</code>, preencher telefone, aniversário, assinatura e fuso, ligar Não perturbe, desligar Chamados e salvar; sair, entrar e conferir que tudo continua igual. Informar telefone <code>abc</code> e aniversário futuro: as mensagens aparecem junto dos campos. Apagar os três campos e salvar: voltam vazios. Com duas contas fictícias, cada uma vê só o próprio perfil. Sem entrar, <code>/perfil</code> leva à tela de entrada.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CAR-06" data-tarefa="CAR-06" data-resultado="parcial">
         <article aria-labelledby="entrega-CAR-06-titulo">
           <header class="entrega-topo">
