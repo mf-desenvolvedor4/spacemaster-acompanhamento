@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONT-04" data-tarefa="CONT-04" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONT-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONT-04-titulo"><a class="entrega-codigo" href="index.html#CONT-04">CONT-04</a> Implementar comunicados e grupos</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A nova tela Comunicados mostra o feed por grupo, com busca, filtros e paginação. Cada pessoa vê só o que foi publicado para o público dela, dentro da vigência e em grupo ativo; grupo inativo some do feed com os comunicados dele. Quem tem Inserir/Editar cria, edita, publica e inativa; quem tem Configuração cuida dos grupos (código, nome, estado e público). Ao publicar pela primeira vez, o público fica registrado e a pessoa recebe só o aviso &ldquo;Comunicado novo&rdquo; da matriz, uma única vez; publicar de novo não avisa. Foram importados <strong>19 grupos e 81 comunicados</strong> do TeamMove com 237 anexos, sem avisar ninguém, e os links antigos continuam abrindo. Esses itens saíram da biblioteca de Conteúdos, onde tinham entrado por engano. <strong>O que falta:</strong> o registro de leitura e a dashboard (CONT-05), o envio real de push e e-mail e a composição das listas de transmissão do TeamMove.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONT-04" aria-label="Ver demanda CONT-04">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONT-04">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0033</code> com <code>grupo_comunicado</code>, <code>comunicado</code>, <code>anexo_comunicado</code> e <code>destinatario_comunicado</code>. Rotas em <code>/comunicados</code> (feed, ficha, criar, editar, publicar, inativar, grupos e opções). Telas <code>/comunicados</code>, ficha, formulário, <code>/comunicados/grupos</code> e formulário de grupo. Importação <code>--conteudos</code> separa o feed da biblioteca.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Quem lê vê comunicado publicado, na vigência, em grupo ativo, com o público do grupo e da lista casando; fora disso, 404. Público explícito importado restringe o comunicado. Publicar é ação explícita, exige grupo ativo e, na primeira vez, congela o público e emite só <code>comunicado.novo</code>, menos o autor. Editar, inativar e republicar não avisam. A importação nunca avisa. Identificador <code>CÓDIGO-0001</code> por grupo. Texto simples.</dd></div>
+              <div><dt>Verificação</dt><dd>Medição no TeamMove (81 comunicados, 19 grupos, partes HTML e IMAGEM). API local com a conta Dev e três contas temporárias (apagadas): rascunho invisível a quem lê; publicação gravou o público e 2 avisos, republicar não gerou aviso; vigência vencida e grupo inativo somem do feed; público por unidade e por lista de transmissão deram 404 a quem está de fora, inclusive por URL direta; permissões 403 e entradas inválidas 422. Importação real com 237 anexos e 49 destinatários explícitos; link antigo <code>teammove/33</code> abre o comunicado. O typecheck passou. A tela não foi aberta no navegador.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Composição das listas de transmissão citadas por 74 comunicados (sem fonte na API; CONT-03). Envio real de push e e-mail depende do provedor (CONTA-03) e da hospedagem (BASE-02).</dd></div>
+              <div><dt>Lacunas</dt><dd>Leitura, recibo e dashboard (CONT-05). Tela do sino no cabeçalho. Arquivos só por endereço. 5 autores sem usuário correspondente. Sem agendamento de publicação. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>: em <code>/comunicados/grupos</code>, criar o grupo TESTE (código repetido dá erro). Em <code>/comunicados/novo</code>, criar um comunicado com um anexo: nasce como Rascunho e <code>TESTE-0001</code>; uma conta fictícia leitora não o vê. Na ficha, Publicar: mostra destinatários e avisos, e a leitora passa a ver. Inativar e Publicar de novo: ninguém é avisado outra vez. Fim de vigência no passado ou grupo inativo: some para a leitora e continua para a Dev. Em <code>/comunicados</code> aparecem os 81 importados; <code>/conteudos/legado/teammove/33</code> abre &ldquo;Comunicado Teste&rdquo;.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONT-03" data-tarefa="CONT-03" data-resultado="parcial">
         <article aria-labelledby="entrega-CONT-03-titulo">
           <header class="entrega-topo">
