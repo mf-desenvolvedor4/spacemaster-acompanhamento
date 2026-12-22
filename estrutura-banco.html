@@ -3274,7 +3274,7 @@
 <details class="task-card" id="demanda-CONT-02" data-index-item data-kind="task" data-stages="3">
 <summary><code>CONT-02</code>Importar listas de produtos<span class="meta">Carga</span></summary>
 <div class="card-body"><p>Carrega produto, preço e ordem por aba, com tratamento de duplicidade e sobrescrita.</p>
-<p><strong>Entrega parcial em 22/12/2026 (migração <code>0039</code>).</strong> Importação <code>.xlsx</code> no web com conferência prévia, sobrescrita por nome e carga das 349 listas do TeamMove. <a href="entregas.html#entrega-CONT-02">Entrega</a></p>
+<p><strong>Entrega validada em 22/12/2026 (migração <code>0039</code>).</strong> O Chrome confirmou a prévia, a importação <code>.xlsx</code> e a substituição dos itens da lista sem duplicá-la. <a href="entregas.html#entrega-CONT-02">Entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-lista_produto" title="Tabela proposta">lista_produto</a></li><li><a href="#tabela-item_lista_produto" title="Tabela proposta">item_lista_produto</a></li><li><a href="#tabela-produto" title="Tabela proposta">produto</a></li><li><a href="#tabela-lote_migracao" title="Tabela proposta">lote_migracao</a></li><li><a href="#tabela-rejeicao_carga" title="Tabela proposta">rejeicao_carga</a></li><li><a href="#tabela-categoria_produto" title="Tabela proposta">categoria_produto</a></li><li><a href="#tabela-familia_produto" title="Tabela proposta">familia_produto</a></li><li><a href="#tabela-produto_familia" title="Tabela proposta">produto_familia</a></li></ul>
 <a class="task-source" href="index.html#CONT-02">Abrir tarefa no roadmap</a>
 </div></details>
@@ -3295,7 +3295,7 @@
 <details class="task-card" id="demanda-CONT-05" data-index-item data-kind="task" data-stages="3">
 <summary><code>CONT-05</code>Entregar a dashboard de audiência<span class="meta">Consulta</span></summary>
 <div class="card-body"><p>Calcula audiência por pessoa, sessão e conteúdo, com deduplicação e retenção.</p>
-<p><strong>Entrega parcial em 22/12/2026 (migração <code>0034</code>).</strong> <code>evento_audiencia</code> ampliada (comunicado, sessão, origem, duração e ciência). Tela <code>/conteudos/audiencia</code> com totais, Top 10, ranking e linha do tempo; rotas em <code>/conteudos/audiencia</code>. Importados 395 eventos de 60 dias, que conferem com o TeamMove. Falta abrir a tela no navegador e agendar o expurgo. <a href="entregas.html#entrega-CONT-05">Ver entrega</a></p>
+<p><strong>Entrega validada em 22/12/2026 (migração <code>0034</code>).</strong> <code>evento_audiencia</code> ganhou comunicado, sessão, origem, duração e ciência. A amostra reconciliada de 395 eventos conferiu com o TeamMove. Chrome e API conferidos com base fictícia. O expurgo agendado continua pendente. <a href="entregas.html#entrega-CONT-05">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#consulta-audiencia_conteudo" title="Contrato de consulta">Audiência de conteúdos e comunicados</a></li><li><a href="#tabela-evento_audiencia" title="Tabela proposta">evento_audiencia</a></li><li><a href="#tabela-conteudo" title="Tabela proposta">conteudo</a></li><li><a href="#tabela-comunicado" title="Tabela proposta">comunicado</a></li><li><a href="#tabela-sessao" title="Tabela proposta">sessao</a></li><li><a href="#tabela-usuario"><code>usuario</code></a></li><li><a href="#tabela-pasta_conteudo"><code>pasta_conteudo</code></a></li></ul>
 <a class="task-source" href="index.html#CONT-05">Abrir tarefa no roadmap</a>
 </div></details></div></div>
@@ -3320,14 +3320,14 @@
 <div class="task-front" data-group><h4>Uso e acessos</h4><div class="card-list"><details class="task-card" id="demanda-USO-01" data-index-item data-kind="task" data-stages="3">
 <summary><code>USO-01</code>Registrar eventos de acesso<span class="meta">Gravação</span></summary>
 <div class="card-body"><p>Define evento observado por canal e separa seu ciclo de vida da sessão.</p>
-<p><strong>Entrega parcial em 22/12/2026 (migração <code>0035</code>).</strong> Criada <code>evento_acesso</code>; a API grava <code>entrada</code> ao entrar e <code>retomada</code> no primeiro uso do dia, sem duplicar renovações. Sem tela (USO-02). Falta medir no TeamMove o que conta como acesso. <a href="entregas.html#entrega-USO-01">Ver entrega</a></p>
+<p><strong>Entrega validada em 22/12/2026 (migração <code>0035</code>).</strong> A API grava <code>entrada</code> e <code>retomada</code> em <code>evento_acesso</code>. A integração confirmou os dois canais e a unicidade por sessão e dia. <a href="entregas.html#entrega-USO-01">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-evento_acesso" title="Tabela proposta">evento_acesso</a></li><li><a href="#tabela-usuario" title="Tabela proposta">usuario</a></li><li><a href="#tabela-sessao" title="Tabela proposta">sessao</a></li></ul>
 <a class="task-source" href="index.html#USO-01">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-USO-02" data-index-item data-kind="task" data-stages="3">
 <summary><code>USO-02</code>Entregar o histórico de acessos<span class="meta">Consulta</span></summary>
 <div class="card-body"><p>Histórico e mapa diário por canal e equipe autorizada.</p>
-<p><strong>Entrega parcial em 22/12/2026 (sem migração).</strong> Rotas <code>GET /uso/acessos</code> e <code>/uso/acessos/opcoes</code> leem <code>evento_acesso</code> pela equipe ou pela organização, com a visão por canal. Falta medir o conceito de acesso no TeamMove e a carga histórica. <a href="entregas.html#entrega-USO-02">Ver entrega</a></p>
+<p><strong>Entrega validada em 22/12/2026 (sem migração).</strong> As consultas leem <code>evento_acesso</code> pela equipe ou pela organização. Resumo, mapa e lista conferiram nos três recortes por canal. A carga histórica segue na Etapa 4. <a href="entregas.html#entrega-USO-02">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#consulta-uso_acessos" title="Contrato de consulta">Histórico de uso por canal</a></li><li><a href="#tabela-evento_acesso" title="Tabela proposta">evento_acesso</a></li><li><a href="#tabela-hierarquia_usuario" title="Tabela proposta">hierarquia_usuario</a></li><li><a href="#tabela-usuario_equipe" title="Tabela proposta">usuario_equipe</a></li><li><a href="#tabela-usuario"><code>usuario</code></a></li><li><a href="#tabela-sessao"><code>sessao</code></a></li></ul>
 <a class="task-source" href="index.html#USO-02">Abrir tarefa no roadmap</a>
 </div></details>
