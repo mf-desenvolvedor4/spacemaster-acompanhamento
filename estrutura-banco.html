@@ -2356,6 +2356,7 @@
 <details class="model-card" id="tabela-exclusao_perfil_report" data-index-item data-kind="table" data-stages="3,4">
 <summary><code class="name">exclusao_perfil_report</code><span class="meta">Etapa 3 · Proposta</span></summary>
 <div class="card-body"><p>Perfis que ficam fora da população do report semanal.</p>
+<p>Criada pela migração <code>0036_exclusao_perfil_report.sql</code> na <a href="entregas.html#entrega-USO-03">USO-03</a>. Um perfil tem no máximo uma exclusão aberta (<code>fim_em</code> nulo). O report avalia a vigência de hoje em qualquer semana, como o TeamMove. Importada por <code>--report-perfis</code>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de exclusao_perfil_report" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>perfil_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-perfil">perfil</a></td></tr>
@@ -3307,6 +3308,7 @@
 <details class="task-card" id="demanda-USO-03" data-index-item data-kind="task" data-stages="3">
 <summary><code>USO-03</code>Entregar o report semanal<span class="meta">Consulta</span></summary>
 <div class="card-body"><p>Relatório com população, dias considerados e exclusões homologadas.</p>
+<p><strong>Entrega parcial em 22/12/2026 (migração <code>0036</code>).</strong> Rotas <code>/uso/report-semanal</code> e <code>/uso/report-semanal/perfis-excluidos</code> leem <code>evento_acesso</code> e <code>exclusao_perfil_report</code>. Regra medida no TeamMove; falta o e-mail semanal e a carga histórica. <a href="entregas.html#entrega-USO-03">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#consulta-report_semanal" title="Contrato de consulta">Resumo semanal de acessos</a></li><li><a href="#tabela-evento_acesso" title="Tabela proposta">evento_acesso</a></li><li><a href="#tabela-exclusao_perfil_report" title="Tabela proposta">exclusao_perfil_report</a></li><li><a href="#tabela-usuario_perfil" title="Tabela proposta">usuario_perfil</a></li><li><a href="#tabela-usuario"><code>usuario</code></a></li><li><a href="#tabela-perfil"><code>perfil</code></a></li></ul>
 <a class="task-source" href="index.html#USO-03">Abrir tarefa no roadmap</a>
 </div></details>
