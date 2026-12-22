@@ -1836,8 +1836,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CAR-05" title="Implementar Campanhas de Atividade">CAR-05</a></li><li><a href="#demanda-MIG-15" title="Carteira e campo">MIG-15</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-evento_agenda_externa" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">evento_agenda_externa</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">evento_agenda_externa</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Vínculo de atividade com o evento de agenda do provedor.</p>
+<p>Criada pela migração <code>0028_agenda_externa.sql</code> na <a href="entregas.html#entrega-CAR-06">CAR-06</a>. É também a fila de envio: <code>estado_sync = pendente</code> é o que falta enviar. Além das colunas da ficha: <code>versao_enviada</code>, <code>tentativas</code>, <code>ultimo_erro</code>, <code>proxima_tentativa_em</code>, <code>criado_em</code> e <code>atualizado_em</code>. Estados: <code>pendente</code>, <code>sincronizado</code>, <code>cancelado</code> (evento removido ou nunca criado, ou conexão desconectada) e <code>erro</code> (desistiu depois de 5 tentativas). Única por (conexão, atividade) e por (conexão, <code>chave_reenvio</code>).</p>
 <div class="table-wrap" role="region" aria-label="Campos de evento_agenda_externa" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>atividade_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-atividade">atividade</a></td></tr>
@@ -2403,8 +2404,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONTA-02" title="Montar a matriz de notificações">CONTA-02</a></li><li><a href="#demanda-MIG-03" title="Bloquear avisos e integrações durante a carga">MIG-03</a></li><li><a href="#demanda-MIG-19" title="Acessos, uso e conta">MIG-19</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-conexao_integracao" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">conexao_integracao</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">conexao_integracao</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Conta externa e autorização do provedor, sem segredo em texto no banco.</p>
+<p>Criada pela migração <code>0028_agenda_externa.sql</code> na <a href="entregas.html#entrega-CAR-06">CAR-06</a>. Além das colunas da ficha: <code>calendario_id</code>, <code>simulada</code> (conexão de desenvolvimento e teste, sem segredo), <code>criado_em</code> e <code>atualizado_em</code>. Estados: <code>ativa</code>, <code>reautorizar</code> e <code>revogada</code>. Uma conexão viva por usuário e provedor.</p>
 <div class="table-wrap" role="region" aria-label="Campos de conexao_integracao" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>usuario_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
@@ -3172,7 +3174,8 @@
 <details class="task-card" id="demanda-CAR-06" data-index-item data-kind="task" data-stages="3">
 <summary><code>CAR-06</code>Sincronizar com Outlook e Google Agenda<span class="meta">Integração</span></summary>
 <div class="card-body"><p>Mapeia evento externo e estado de sincronização, com reenvio sem duplicidade.</p>
-<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-conexao_integracao" title="Tabela proposta">conexao_integracao</a></li><li><a href="#tabela-evento_agenda_externa" title="Tabela proposta">evento_agenda_externa</a></li><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li><li><a href="#tabela-registro_envio" title="Tabela proposta">registro_envio</a></li><li><a href="#tabela-chave_idempotencia" title="Tabela proposta">chave_idempotencia</a></li></ul>
+<p><strong>Entrega parcial em 22/12/2026 (migração <code>0028</code>).</strong> Criadas <code>conexao_integracao</code> e <code>evento_agenda_externa</code>; <code>registro_envio</code> e <code>chave_idempotencia</code> não foram usadas (a chave de reenvio fica na própria <code>evento_agenda_externa</code>). Tela <code>/integracoes</code> e rotas em <code>/integracoes/agenda</code>. Faltam os provedores reais (OAuth e cofre de segredos). <a href="entregas.html#entrega-CAR-06">Ver entrega</a></p>
+<h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-conexao_integracao" title="Tabela criada">conexao_integracao</a></li><li><a href="#tabela-evento_agenda_externa" title="Tabela proposta">evento_agenda_externa</a></li><li><a href="#tabela-atividade" title="Tabela proposta">atividade</a></li><li><a href="#tabela-registro_envio" title="Tabela proposta">registro_envio</a></li><li><a href="#tabela-chave_idempotencia" title="Tabela proposta">chave_idempotencia</a></li></ul>
 <a class="task-source" href="index.html#CAR-06">Abrir tarefa no roadmap</a>
 </div></details>
 <details class="task-card" id="demanda-CAR-07" data-index-item data-kind="task" data-stages="3">
