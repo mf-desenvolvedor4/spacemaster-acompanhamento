@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-USO-01" data-tarefa="USO-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-USO-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-USO-01-titulo"><a class="entrega-codigo" href="index.html#USO-01">USO-01</a> Registrar eventos de acesso</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>O sistema passa a registrar, por canal (web ou app), cada acesso: uma <strong>entrada</strong> quando a pessoa faz login e uma <strong>retomada</strong> no primeiro uso do dia de quem continua logado. Há no máximo um registro por sessão e dia, então renovar a sessão ou navegar não duplica. Tentativa recusada não conta, e o registro continua existindo mesmo se a sessão for encerrada. Um login no web e outro no app geraram os dois registros esperados. <strong>O que falta:</strong> a tela do histórico (USO-02), medir no TeamMove o que ele considera acesso (a conta de importação não enxerga equipe) e a carga histórica.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#USO-01" aria-label="Ver demanda USO-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-USO-01">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0035</code> com <code>evento_acesso</code> (índice único por sessão e dia). A entrada grava sessão e evento juntos; a validação da sessão grava a retomada no primeiro uso do dia. Sem rota nem tela nova. O expurgo de 731 dias cobre os eventos de acesso.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Acesso é fato do servidor, por canal: entrada (login) ou retomada (primeiro uso em novo dia de São Paulo). Evento e sessão têm ciclo de vida distinto. Renovação de sessão nunca grava. Recusas e sessões inválidas não contam.</dd></div>
+              <div><dt>Verificação</dt><dd>API local com a conta Dev: login no web e no app deram 2 entradas; usos no mesmo dia e após renovação não geraram evento; com a sessão envelhecida em 1 dia, 3 usos geraram 1 retomada. O typecheck passou. Dados de teste apagados.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>O que o TeamMove conta como acesso não pôde ser medido: as rotas de acesso da equipe responderam vazias para a conta de importação. Precisa de uma conta de gestor com equipe.</dd></div>
+              <div><dt>Lacunas</dt><dd>Sem tela (USO-02). Carga histórica do TeamMove (MIG-19 e MIG-22). &ldquo;Acesso do dia&rdquo; por pessoa que usa web e app é regra de leitura da USO-02. Expurgo manual. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Sem tela: conferência no banco local. Entrar no web com <code>dev@dev.com</code> e no app (ou <code>POST /autenticacao/entrar</code> com canal <code>app</code>); <code>SELECT canal, tipo, dia FROM spacemaster.evento_acesso</code> mostra uma entrada de cada canal. Navegar alguns minutos não cria linha. No dia seguinte, abrir uma tela cria uma única retomada. Senha errada não cria linha.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONT-05" data-tarefa="CONT-05" data-resultado="parcial">
         <article aria-labelledby="entrega-CONT-05-titulo">
           <header class="entrega-topo">
