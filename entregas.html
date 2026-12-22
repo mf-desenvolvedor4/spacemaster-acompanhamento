@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONT-01" data-tarefa="CONT-01" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONT-01-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONT-01-titulo"><a class="entrega-codigo" href="index.html#CONT-01">CONT-01</a> Implementar a biblioteca de conteúdos</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A tela Conteúdos mostra a árvore de pastas do TeamMove, com PDFs, imagens, vídeos, arquivos e links. Dá para buscar sem acento, favoritar, editar pastas e itens e definir quem acessa cada pasta (a regra desce para as subpastas e "negar" vence). Abrir um conteúdo registra a leitura só de quem lê e não edita; consultar a lista ou a ficha não registra. Foram importadas 318 pastas e 1.117 conteúdos, e os 1.435 links antigos continuam levando ao item certo. <strong>O que falta:</strong> o acesso por lista de transmissão (CONT-03), os 81 comunicados em HTML (CONT-04) e o envio de arquivos, que depende do armazenamento (BASE-02).</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONT-01" aria-label="Ver demanda CONT-01">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONT-01">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0031</code> com nove tabelas (pasta, item, anexo, favorito, redirecionamento, audiência, regra e evento de audiência, acesso por pasta). Rotas em <code>/conteudos</code>. Telas <code>/conteudos</code>, ficha, edição e acesso por pasta. Importação <code>--conteudos</code>.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Leitura exige a marca Wiki Visualizar e edição, Wiki Inserir/Editar. Item visível só se todas as pastas do caminho estiverem ativas e liberadas; as regras acumulam, "negar" vence e, havendo "permitir", só entra quem casa. Fora da visibilidade, 404. Leitura gravada só em <code>POST …/abrir</code>, para quem lê e não edita. Link antigo <code>teammove/&lt;id&gt;</code> redireciona. Link externo só <code>http</code> e <code>https</code>; HTML em área isolada.</dd></div>
+              <div><dt>Verificação</dt><dd>Árvore do TeamMove medida em modo leitura (1.533 nós, 8 tipos, acesso por listas de transmissão). API com a conta Dev e três contas temporárias (apagadas): unidade A vê, unidade B recebe 404 por URL direta, sem Wiki 403, leitor não edita, leitura registrada só ao abrir, ciclo de pastas recusado, pasta inativa some, "negar" vale, link legado resolve. Importação real: 318 pastas, 1.117 conteúdos, 1.435 redirecionamentos, segunda execução sem novidades. O typecheck passou. A tela não foi aberta no navegador.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Acesso por lista de transmissão depende da CONT-03; upload de arquivos, da hospedagem (BASE-02). Hoje as pastas importadas ficam abertas a quem tem a marca Wiki.</dd></div>
+              <div><dt>Lacunas</dt><dd>Comunicados em HTML (CONT-04) e quizzes (EAD) pulados. 10 itens sem pasta, 3 sem URL, 156 autores desconhecidos. Deduplicação e retenção da audiência (CONT-05). Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>, em <code>/conteudos</code>: navegar pelas pastas, buscar "ficha tecnica" (1 resultado) e filtrar por PDF. Abrir <code>/conteudos/legado/teammove/26</code>: ficha "Ficha Técnica lançamento Masterforce Imune". Favoritar e desfavoritar. Em <code>/conteudos/item/novo</code>, link com <code>https://…</code> salva e com <code>javascript:</code> dá erro. Em <code>/conteudos/pasta/&lt;id&gt;/acesso</code>, permitir a unidade de uma conta fictícia: ela vê, outra unidade não. Conta fictícia só leitora: abrir registra 1 leitura; Dev não registra.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONTA-02" data-tarefa="CONTA-02" data-resultado="parcial">
         <article aria-labelledby="entrega-CONTA-02-titulo">
           <header class="entrega-topo">

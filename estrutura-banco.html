@@ -1937,8 +1937,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-VEN-02" title="Definir a regra de apuração">VEN-02</a></li><li><a href="#demanda-VEN-04" title="Entregar os resultados">VEN-04</a></li><li><a href="#demanda-MIG-16" title="Campanhas de vendas">MIG-16</a></li></ul>
 </div></details></div></section>
 <section class="group" id="dominio-conteudo" data-group aria-labelledby="dominio-title-conteudo"><div class="group-head"><h3 id="dominio-title-conteudo">Conteúdos, listas e comunicação</h3><small>Etapa 3</small></div><div class="card-list"><details class="model-card" id="tabela-audiencia" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">audiencia</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">audiencia</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Grupo reutilizável de critérios de público para conteúdo, transmissão e EAD.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: só o modo <code>regras</code> existe por ora; a CONT-03 acrescenta as listas de transmissão. As regras de acesso de uma pasta criam audiências próprias, nomeadas <code>Acesso da pasta <id> · permitir|negar</code>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de audiencia" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>nome</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
@@ -1948,8 +1949,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-01" title="Implementar a biblioteca de conteúdos">CONT-01</a></li><li><a href="#demanda-CONT-03" title="Implementar listas de transmissão">CONT-03</a></li><li><a href="#demanda-CONT-04" title="Implementar comunicados e grupos">CONT-04</a></li><li><a href="#demanda-EAD-01" title="Implementar cursos">EAD-01</a></li><li><a href="#demanda-EAD-02" title="Implementar as trilhas">EAD-02</a></li><li><a href="#demanda-EAD-03" title="Entregar o catálogo do aluno">EAD-03</a></li><li><a href="#demanda-MIG-18" title="EAD">MIG-18</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-regra_audiencia" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">regra_audiencia</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">regra_audiencia</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Alvo por perfil, usuário, unidade ou equipe.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: a ficha previa uma coluna por destino (<code>perfil_id</code>, <code>usuario_id</code>, <code>unidade_id</code>, <code>equipe_id</code>) e <code>efeito</code>; ficou <code>tipo</code> (<code>perfil</code>, <code>unidade</code> ou <code>usuario</code>) com <code>referencia_id</code>, e o efeito vive em <code>acesso_pasta</code>. Equipe fica para a CONT-03. Única por (audiência, tipo, referência).</p>
 <div class="table-wrap" role="region" aria-label="Campos de regra_audiencia" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>audiencia_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-audiencia">audiencia</a></td></tr>
@@ -1962,8 +1964,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-03" title="Implementar listas de transmissão">CONT-03</a></li><li><a href="#demanda-EAD-02" title="Implementar as trilhas">EAD-02</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-pasta_conteudo" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">pasta_conteudo</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">pasta_conteudo</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Árvore de pastas da biblioteca.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: nova pelo ID: o TeamMove guarda pasta e conteúdo na mesma árvore (GRUPO é pasta); aqui são duas tabelas. Além das colunas da ficha: <code>resumo</code>, <code>criado_em</code> e <code>atualizado_em</code>. Um gatilho impede ciclo na árvore.</p>
 <div class="table-wrap" role="region" aria-label="Campos de pasta_conteudo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>pai_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-pasta_conteudo">pasta_conteudo</a></td></tr>
@@ -1974,8 +1977,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-01" title="Implementar a biblioteca de conteúdos">CONT-01</a></li><li><a href="#demanda-CONT-05" title="Entregar a dashboard de audiência">CONT-05</a></li><li><a href="#demanda-MIG-17" title="Conteúdos e comunicados">MIG-17</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-acesso_pasta" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">acesso_pasta</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">acesso_pasta</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Escopo e ação permitida em uma pasta.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: a ficha previa <code>permissao_id</code>; ficou só <code>efeito</code> (<code>permitir</code> ou <code>negar</code>), porque ler vem do perfil (Wiki) e editar também (Wiki › Inserir/Editar), sem ação por pasta. Uma pasta sem linha herda a de cima; com linhas, a conta também precisa passar pelas pastas acima.</p>
 <div class="table-wrap" role="region" aria-label="Campos de acesso_pasta" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>pasta_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-pasta_conteudo">pasta_conteudo</a></td></tr>
@@ -1986,8 +1990,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-01" title="Implementar a biblioteca de conteúdos">CONT-01</a></li><li><a href="#demanda-MIG-17" title="Conteúdos e comunicados">MIG-17</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-conteudo" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">conteudo</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">conteudo</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Item da biblioteca com tipo, metadados e publicação.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: tipos <code>pdf</code>, <code>imagem</code>, <code>html</code>, <code>video</code>, <code>arquivo</code> e <code>link</code>; estados <code>rascunho</code>, <code>publicado</code> e <code>inativo</code>. Além das colunas da ficha: <code>resumo</code>, <code>corpo_html</code> (texto, sempre exibido em área isolada), <code>imagem_url</code>, <code>ordem</code>, <code>criado_em</code> e <code>atualizado_em</code>. O HTML marcado como comunicado no TeamMove não entra: é o feed da CONT-04. Quiz fica para o EAD.</p>
 <div class="table-wrap" role="region" aria-label="Campos de conteudo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>pasta_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-pasta_conteudo">pasta_conteudo</a></td></tr>
@@ -2002,8 +2007,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-01" title="Implementar a biblioteca de conteúdos">CONT-01</a></li><li><a href="#demanda-CONT-05" title="Entregar a dashboard de audiência">CONT-05</a></li><li><a href="#demanda-CONTA-04" title="Decidir Novidades e Agentes de IA">CONTA-04</a></li><li><a href="#demanda-MIG-17" title="Conteúdos e comunicados">MIG-17</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-anexo_conteudo" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">anexo_conteudo</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">anexo_conteudo</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Arquivo ou capa associado ao item da biblioteca.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: sem a tabela <code>arquivo</code> (BASE-02), guarda <code>nome</code> e <code>url</code> no lugar de <code>arquivo_id</code>; <code>papel</code> é <code>arquivo</code> ou <code>capa</code>.</p>
 <div class="table-wrap" role="region" aria-label="Campos de anexo_conteudo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>conteudo_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-conteudo">conteudo</a></td></tr>
@@ -2014,8 +2020,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-01" title="Implementar a biblioteca de conteúdos">CONT-01</a></li><li><a href="#demanda-MIG-17" title="Conteúdos e comunicados">MIG-17</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-favorito_conteudo" data-index-item data-kind="table" data-stages="3">
-<summary><code class="name">favorito_conteudo</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">favorito_conteudo</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Preferência de usuário por um item da biblioteca.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: única por (organização, usuário, conteúdo).</p>
 <div class="table-wrap" role="region" aria-label="Campos de favorito_conteudo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>usuario_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-usuario">usuario</a></td></tr>
@@ -2025,8 +2032,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-01" title="Implementar a biblioteca de conteúdos">CONT-01</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-redirecionamento_conteudo" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">redirecionamento_conteudo</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">redirecionamento_conteudo</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Correspondência entre link de origem e item preservado.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: além de <code>conteudo_id</code>, aceita <code>pasta_id</code> (exatamente um dos dois), porque os links antigos também apontam para pastas. A importação cria um por id do TeamMove (<code>origem = teammove</code>).</p>
 <div class="table-wrap" role="region" aria-label="Campos de redirecionamento_conteudo" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>origem</code></th><td><code>text</code></td><td>Obrigatório</td><td>—</td></tr>
@@ -2153,8 +2161,9 @@
 <h4>Tarefas que gravam ou usam estes dados</h4><ul class="refs"><li><a href="#demanda-CONT-03" title="Implementar listas de transmissão">CONT-03</a></li><li><a href="#demanda-CONT-04" title="Implementar comunicados e grupos">CONT-04</a></li></ul>
 </div></details>
 <details class="model-card" id="tabela-evento_audiencia" data-index-item data-kind="table" data-stages="3,4">
-<summary><code class="name">evento_audiencia</code><span class="meta">Etapa 3 · Proposta</span></summary>
+<summary><code class="name">evento_audiencia</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Eventos de visualização ou leitura para relatórios.</p>
+<p>Criada pela migração <code>0031_conteudos.sql</code> na <a href="entregas.html#entrega-CONT-01">CONT-01</a>: só o evento <code>abertura</code>, gravado pela abertura explícita (<code>POST /conteudos/item/{id}/abrir</code>) de quem lê sem editar; listar, buscar e consultar a ficha nunca gravam. Deduplicação, retenção e a diferença entre acesso e leitura ficam para a CONT-05.</p>
 <div class="table-wrap" role="region" aria-label="Campos de evento_audiencia" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>conteudo_id</code></th><td><code>uuid</code></td><td>Opcional</td><td>FK → <a href="#tabela-conteudo">conteudo</a></td></tr>
@@ -3223,6 +3232,7 @@
 <div class="task-front" data-group><h4>Conteúdos e comunicados</h4><div class="card-list"><details class="task-card" id="demanda-CONT-01" data-index-item data-kind="task" data-stages="3">
 <summary><code>CONT-01</code>Implementar a biblioteca de conteúdos<span class="meta">Gravação</span></summary>
 <div class="card-body"><p>Árvore, arquivos, links legados, favoritos e acesso por pasta.</p>
+<p><strong>Entrega parcial em 22/12/2026 (migração <code>0031</code>).</strong> Criadas as nove tabelas desta tarefa (<code>regra_audiencia</code> e <code>evento_audiencia</code> já nascem aqui); <code>arquivo</code> fica de fora (BASE-02). Tela <code>/conteudos</code>, rotas em <code>/conteudos</code> e importação <code>--conteudos</code>. Falta o acesso por lista de transmissão (CONT-03). <a href="entregas.html#entrega-CONT-01">Ver entrega</a></p>
 <h4>Tabelas e consultas relacionadas</h4><ul class="refs"><li><a href="#tabela-pasta_conteudo" title="Tabela proposta">pasta_conteudo</a></li><li><a href="#tabela-acesso_pasta" title="Tabela proposta">acesso_pasta</a></li><li><a href="#tabela-conteudo" title="Tabela proposta">conteudo</a></li><li><a href="#tabela-anexo_conteudo" title="Tabela proposta">anexo_conteudo</a></li><li><a href="#tabela-favorito_conteudo" title="Tabela proposta">favorito_conteudo</a></li><li><a href="#tabela-redirecionamento_conteudo" title="Tabela proposta">redirecionamento_conteudo</a></li><li><a href="#tabela-arquivo" title="Tabela proposta">arquivo</a></li><li><a href="#tabela-audiencia" title="Tabela proposta">audiencia</a></li></ul>
 <a class="task-source" href="index.html#CONT-01">Abrir tarefa no roadmap</a>
 </div></details>
