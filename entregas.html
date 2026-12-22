@@ -76,15 +76,15 @@
           </details>
         </article>
       </li>
-                        <li class="entrega" id="entrega-USO-04" data-tarefa="USO-04" data-resultado="parcial">
+                        <li class="entrega" id="entrega-USO-04" data-tarefa="USO-04" data-resultado="validada">
         <article aria-labelledby="entrega-USO-04-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-USO-04-titulo"><a class="entrega-codigo" href="index.html#USO-04">USO-04</a> Mostrar dispositivos conectados</h2>
-            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <span class="entrega-selo" data-resultado="validada">Concluído</span>
             <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega">
-            <p>Nova tela <strong>Dispositivos conectados</strong> (<code>/dispositivos</code>, menu da conta), no desenho do TeamMove: aba <strong>Dispositivos</strong> com as sessões abertas (aparelho, IP, entrada e último uso) e botões para encerrar uma, as outras ou a atual; aba <strong>Acessos</strong> com as últimas entradas. Encerrar uma sessão tira o acesso daquele aparelho na requisição seguinte, o que foi conferido na API. <strong>O que falta:</strong> encerramentos e eventos de segurança na aba Acessos (as tentativas recusadas já aparecem) e o aparelho do app (versão, push), que depende do app.</p>
+            <p>Nova tela <strong>Dispositivos conectados</strong> (<code>/dispositivos</code>, menu da conta), no desenho do TeamMove: aba <strong>Dispositivos</strong> com as sessões abertas (aparelho, IP, entrada e último uso) e botões para encerrar uma, as outras ou a atual; aba <strong>Acessos</strong> com as últimas entradas. Encerrar uma sessão tira o acesso daquele aparelho na requisição seguinte, o que foi conferido na API. A aba Acessos mostra entradas, tentativas recusadas e encerramentos de sessão. <strong>PRO FUTURO:</strong> o aparelho do app (versão, push), que depende do app.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#USO-04" aria-label="Ver demanda USO-04">Ver demanda</a>
@@ -96,9 +96,9 @@
               <div><dt>Resultado</dt><dd>Tela <code>/dispositivos</code>; <code>GET /autenticacao/sessoes</code> com <code>dispositivo</code> e <code>ip</code>; nova <code>GET /autenticacao/acessos</code>; migração <code>0037</code> (<code>sessao.ip</code> e <code>sessao.agente_usuario</code>). Sem tabela <code>dispositivo</code>.</dd></div>
               <div><dt>Regra entregue</dt><dd>A lista usa as sessões efetivas da própria conta; o nome do aparelho vem do agente (&ldquo;Chrome · Windows&rdquo;). Encerrar revoga no servidor e o aparelho recebe 401 na chamada seguinte; encerrar as outras mantém a atual; encerrar a atual faz Sair. Só a própria pessoa vê as sessões e o IP.</dd></div>
               <div><dt>Verificação</dt><dd>API local com a conta Dev e três agentes: nomes corretos, IP e sessão atual marcada; encerrar o iPhone deu 401 na requisição seguinte e a atual seguiu valendo; encerrar a atual pela rota deu 409; encerrar as outras deixou só a atual; Sair encerrou. O typecheck passou. Dados de teste apagados. O Chrome mostrou o dispositivo atual e a entrada web. Em teste com PostgreSQL descartável, a recusa só apareceu na conta correspondente. A sessão selecionada recebeu 401 na próxima requisição e a sessão que pediu o encerramento continuou válida.</dd></div>
-              <div><dt>Impedimento ou decisão pendente</dt><dd>Tentativas recusadas passaram a ser registradas (migração 0038, só contas existentes, 731 dias). Encerramentos e eventos de segurança seguem fora da aba Acessos.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Tentativas recusadas passaram a ser registradas (migração 0038, só contas existentes, 731 dias). Os encerramentos passaram a aparecer na aba Acessos, lidos da auditoria, sem tabela nova.</dd></div>
               <div><dt>Lacunas</dt><dd>Aparelho nomeado, versão e push do app (adiado). Sessões antigas sem IP nem agente. Sem limpeza das sessões vencidas. Testes automatizados, por decisão do responsável.</dd></div>
-              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: menu da conta › Dispositivos. Conferir a sessão atual com o selo, navegador e sistema, IP e último uso. Entrar em outro navegador, atualizar e encerrar aquela sessão (a outra janela cai na entrada). Encerrar os outros. Encerrar esta sessão (você sai). Aba Acessos com as últimas entradas. Errar a senha da conta, entrar certo e ver a linha Tentativa de entrada recusada com motivo e IP.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Web, <code>dev@dev.com</code>: menu da conta › Dispositivos. Conferir a sessão atual com o selo, navegador e sistema, IP e último uso. Entrar em outro navegador, atualizar e encerrar aquela sessão (a outra janela cai na entrada). Encerrar os outros. Encerrar esta sessão (você sai). Aba Acessos com as últimas entradas. Errar a senha da conta, entrar certo e ver a linha Tentativa de entrada recusada com motivo e IP. Encerrar uma sessão e ver a linha Sessões encerradas (por você) com a quantidade. Trocar a senha pelo Perfil e ver Sessões encerradas (troca de senha).</dd></div>
             </dl>
           </details>
         </article>
