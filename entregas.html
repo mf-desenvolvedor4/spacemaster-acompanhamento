@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CHA-04" data-tarefa="CHA-04" data-resultado="validada">
+        <article aria-labelledby="entrega-CHA-04-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CHA-04-titulo"><a class="entrega-codigo" href="index.html#CHA-04">CHA-04</a> Entregar lista, ficha e ações de tickets</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A tela de Chamados lista os tickets em Meus, Pendentes e Todos, com filtros por data, criador, associado, categoria, responsável, perfil, estado, nota, classificação e UF. Também abre tickets novos e traz os botões de ação na ficha. A ficha do associado ganhou a aba Chamados, com a mesma lista da unidade. Quem não tem Visualizar tudo vê só os próprios tickets. O e-mail do chamado segue fora, à espera de confirmação.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CHA-04" aria-label="Ver demanda CHA-04">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CHA-04">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Rotas <code>GET /chamados</code>, <code>GET /chamados/opcoes</code> e <code>POST /chamados</code>; telas <code>/chamados</code>, <code>/chamados/novo</code> e <code>/chamados/{protocolo}</code> com botões; aba Chamados na ficha do associado e item Tickets no menu. Nenhuma tabela nova.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Vê o ticket quem é solicitante, quem abriu ou responsável, ou quem tem Visualizar tudo na unidade. Pendentes é o que depende da conta agora. Abrir exige Inserir/Editar na unidade e categoria folha que o usuário pode criar, com protocolo AAMMDD-NNNN e o prazo da CHA-03.</dd></div>
+              <div><dt>Verificação</dt><dd>API com a conta Dev e tickets sintéticos: abertura, visões, filtros e pendentes. Sem Visualizar tudo, Todos mostrou só os próprios e a ficha alheia respondeu 403; sem a listagem, 403. O typecheck passou. As telas web ainda precisam de conferência no navegador.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>Em 22/12/2026, a equipe fixou as visões e a visibilidade acima, sem tabela nova.</dd></div>
+              <div><dt>Lacunas</dt><dd>E-mail do chamado (depende de confirmação). Vínculo perfil × categoria não conferido na abertura. Briefing na abertura, bloqueio por avaliação pendente, informar usuário de criação e fechamento automático em 60 dias. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>: em <code>/chamados</code>, alternar as visões e filtros; em <code>/chamados/novo</code>, abrir um ticket; na ficha dele, usar os botões Atender, Pausar, Retomar, Resolver, Avaliar e Reabrir; na aba Chamados de <code>/associados/{id}</code>, conferir a mesma lista. Com uma conta sem Visualizar tudo, Todos mostra só os próprios; sem a listagem, a tela nega o acesso.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CHA-03" data-tarefa="CHA-03" data-resultado="validada">
         <article aria-labelledby="entrega-CHA-03-titulo">
           <header class="entrega-topo">
