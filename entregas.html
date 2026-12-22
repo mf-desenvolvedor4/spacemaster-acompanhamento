@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONTA-02" data-tarefa="CONTA-02" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONTA-02-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONTA-02-titulo"><a class="entrega-codigo" href="index.html#CONTA-02">CONTA-02</a> Montar a matriz de notificações</h2>
+            <span class="entrega-selo" data-resultado="parcial">Entrega parcial</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>A matriz de notificações está definida e em uso. Ela parte dos 35 eventos que o TeamMove oferece (8 módulos, 5 canais: sino, balão, som, push e e-mail), mais Comunicado novo e o resumo diário de atividades por e-mail. Cada evento tem canais, padrões e destinatário. Na tela Perfil, a nova seção Notificações deixa cada pessoa escolher o canal de cada aviso; canais fixos ficam travados. Uma rotina única de emissão decide quem recebe: Não perturbe corta push e e-mail, o aviso por módulo desligado corta o resto, e a importação de dados históricos nunca emite aviso, e-mail nem push. <strong>O que falta:</strong> o envio real de push e e-mail (hoje ficam na fila, sem provedor, à espera da hospedagem e do envio pelo Outlook) e cada módulo passar a chamar a rotina quando avisar, a começar pelos comunicados (CONT-04).</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONTA-02" aria-label="Ver demanda CONTA-02">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONTA-02">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Migração <code>0030</code> com <code>evento_notificacao</code>, <code>preferencia_notificacao</code>, <code>notificacao</code> e <code>registro_envio</code>. Rotas em <code>/conta/notificacoes</code> (preferências, avisos do sino, marcar lidos e, só em desenvolvimento, aviso de teste). Seção Notificações na tela <code>/perfil</code>.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Só o sino de Linha caiu (WhatsApp) é fixo; o som nasce desligado na maioria; só Chamados e Comunicados oferecem e-mail; o resumo diário nasce desligado. Sem sino não há aviso gravado. Gravar preferências mescla e ignora evento ou canal fora do catálogo e canal fixo, como no TeamMove. Eventos de módulos que a SpaceMaster não tem (WhatsApp, Time, Torre, Funil, Automações) ficam no catálogo, inativos. O destinatário de cada evento é decisão da equipe.</dd></div>
+              <div><dt>Verificação</dt><dd>Catálogo do TeamMove lido em modo leitura (só nomes e canais). API com a conta Dev: padrão de Chamado novo gerou sino, balão, push e e-mail com 2 envios pendentes; com o e-mail desligado, 1 envio; com Não perturbe, só sino e balão; com o aviso de Atividades desligado, nada; evento inativo e origem de carga, nada. Preferências fora do catálogo ignoradas sem erro. O código de importação não referencia as tabelas de aviso. O typecheck passou. A tela não foi aberta no navegador.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Provedor de push do navegador (chaves e hospedagem, BASE-02) e envio de e-mail (CONTA-03). Confirmar com a operação os destinatários de cada evento e se o resumo diário deve nascer ligado.</dd></div>
+              <div><dt>Lacunas</dt><dd>Envio real. Tabela <code>assinatura_push</code>. Os módulos ainda não chamam a rotina. Tela do sino no cabeçalho (só a API existe). Sons por módulo do TeamMove. Escolhas reais dos usuários não migradas. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>, em <code>/perfil › Notificações</code>: conferir as tabelas de Chamados, Atividades, Comunicados e Campanhas (17 linhas); desligar o E-mail de Chamado novo e o Som de Atividade nova, salvar e recarregar: as escolhas continuam. Ligar Não perturbe em Preferências: aparece o aviso na seção. A linha Resumo diário só tem E-mail, desmarcado. Duas contas fictícias guardam escolhas separadas.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CONTA-01" data-tarefa="CONTA-01" data-resultado="parcial">
         <article aria-labelledby="entrega-CONTA-01-titulo">
           <header class="entrega-topo">
