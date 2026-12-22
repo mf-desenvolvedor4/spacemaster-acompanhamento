@@ -28,6 +28,33 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CHA-06" data-tarefa="CHA-06" data-resultado="validada">
+        <article aria-labelledby="entrega-CHA-06-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CHA-06-titulo"><a class="entrega-codigo" href="index.html#CHA-06">CHA-06</a> Entregar a dashboard de Chamados</h2>
+            <span class="entrega-selo" data-resultado="validada">Entrega validada</span>
+            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="Resumo da entrega">
+            <p>O menu Chamados ganhou o Dashboard, como no TeamMove. A tela mostra entregas no prazo, atrasos, nota média e avaliados, a tabela de situações, a evolução por dia ou mês, a satisfação, a distribuição por uma classificação à escolha e os rankings de categorias e associados. Os filtros são os da lista, e Exportar Excel gera os mesmos números, uma aba por indicador. Cada percentual tem denominador fixo: entregas no prazo sobre as entregas com prazo, e avaliados sobre resolvidos. Só aparecem tickets que a conta enxerga, e a tela exige Chamados › Relatório. Na base local, 86,4% das entregas ficaram no prazo (513 de 594).</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CHA-06" aria-label="Ver demanda CHA-06">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CHA-06">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Resultado</dt><dd>Rotas <code>GET /chamados/dashboard</code> e <code>GET /chamados/dashboard/exportacao</code> (planilha .xlsx com 7 abas). Tela <code>/chamados/dashboard</code> e o item Dashboard no menu Chamados. Sem migração e sem tabela nova: tudo é calculado na consulta.</dd></div>
+              <div><dt>Regra entregue</dt><dd>Resolvido é Aguardando avaliação ou Fechado. Entregue no prazo é o resolvido até o vencimento; atrasado é o em aberto, sem pausa e vencido; pausado espera o solicitante. % no prazo = entregues no prazo ÷ entregues com prazo. Nota média = soma ÷ avaliados, com notas de 1 a 5 dos resolvidos; satisfeitos são as notas 4 e 5. Classificação, categorias e associados somam sempre o total do recorte (Sem classificação, Outras e Sem associado fecham a conta).</dd></div>
+              <div><dt>Verificação</dt><dd>API com a conta Dev: todas as quebras fecham 801 tickets, e contagens independentes no banco bateram (513 no prazo e 81 fora, 227 desde 15/12, 360 fechados com nota 5). Planilha com 7 abas abre como zip válido. Contas fictícias temporárias: só com Listagem 403; com Relatório e Visualizar tudo numa unidade, 44 tickets (os da unidade); revogação 403; conta desativada 401. As contas foram apagadas. O typecheck passou. A tela ainda não foi aberta no navegador.</dd></div>
+              <div><dt>Decisão de aceite</dt><dd>Em 22/12/2026, a equipe fixou as regras pela leitura do TeamMove (8 cards de situação sobre 62,5 mil tickets, com a mesma fórmula de no prazo; ranking de categorias com 799 tickets contra 801 na base local). A permissão Chamados › Relatório libera a dashboard e a exportação.</dd></div>
+              <div><dt>Lacunas</dt><dd>A tela não foi vista no navegador. O percentual no prazo não foi comparado com o do TeamMove no mesmo recorte (a API dele não filtra por data). O TeamMove mostra 0 atrasados em Aberto e Aguardando briefing; aqui todo ticket em aberto e vencido é atrasado, e a operação precisa confirmar. Sem o card Cancelado e sem aprofundamento ao clicar. Testes automatizados, por decisão do responsável.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>: em <code>/chamados/dashboard</code>, conferir os cards e as seções (801 tickets; 86,4% no prazo), filtrar por "Aberto de" 15/12 (227 tickets), trocar a classificação e o passo da evolução, e exportar o Excel conferindo as 7 abas. Com uma conta só com Listagem, o item não aparece e a URL direta nega o acesso. Com Relatório e Visualizar tudo numa unidade, só os tickets dela entram nos números.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-CHA-05" data-tarefa="CHA-05" data-resultado="validada">
         <article aria-labelledby="entrega-CHA-05-titulo">
           <header class="entrega-topo">
