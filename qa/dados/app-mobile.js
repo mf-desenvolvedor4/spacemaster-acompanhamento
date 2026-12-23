@@ -1467,3 +1467,64 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-cadastro-campanhas",
+    "titulo": "Cadastro de campanhas",
+    "caminho": "Atividades › Campanhas › Cadastro de campanhas",
+    "etapa": 2,
+    "tarefas": [
+      "CAR-05"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Criar agrupadores, ciclos e campanhas e publicá-las pelo app.",
+    "contas": "Dev; conta sem Campanhas › Cadastro",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "w1",
+        "titulo": "Conta com Campanhas › Cadastro: Atividades › Campanhas › Cadastro de campanhas.",
+        "esperado": "Lista agrupadores, ciclos e campanhas com situação (Em cadastro, Publicada, Ativa, Inativa); alternar Ativas/Inativas e buscar.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "w2",
+        "titulo": "Novo agrupador (nome) e depois Novo ciclo (agrupador, nome e datas).",
+        "esperado": "O agrupador nasce com o ciclo Geral; o ciclo aparece no agrupador; fim antes do início é recusado.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "w3",
+        "titulo": "Nova campanha: nome, ciclo, tipo de atividade, datas e adicionar pessoas e unidades ao público; criar rascunho.",
+        "esperado": "O rascunho aparece Em cadastro; pessoa e unidade repetidas no público são barradas.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "w4",
+        "titulo": "Editar rascunho: trocar o nome e remover uma pessoa do público; salvar.",
+        "esperado": "A alteração é salva; edição concorrente mostra conflito.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "w5",
+        "titulo": "Publicar o rascunho e confirmar.",
+        "esperado": "A campanha passa a Publicada e cada pessoa e unidade do público ganha uma tarefa pendente de agendamento (visível na ficha da campanha).",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "w6",
+        "titulo": "Inativar e Excluir uma campanha (com confirmação).",
+        "esperado": "Inativar leva à aba Inativas; excluir remove a campanha e preserva as atividades geradas.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "w7",
+        "titulo": "Conta sem Campanhas › Cadastro: abrir Campanhas.",
+        "esperado": "O botão Cadastro de campanhas não aparece.",
+        "tarefa": "CAR-05"
+      }
+    ]
+  }
+);
