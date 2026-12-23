@@ -1589,15 +1589,15 @@
           </div>
         </article>
       </li>
-      <li class="entrega" id="entrega-VIS-05" data-tarefa="VIS-05" data-resultado="pro-futuro">
+      <li class="entrega" id="entrega-VIS-05" data-tarefa="VIS-05" data-resultado="parcial">
         <article aria-labelledby="entrega-VIS-05-titulo">
           <header class="entrega-topo">
             <h2 id="entrega-VIS-05-titulo"><a class="entrega-codigo" href="index.html#VIS-05">VIS-05</a> Executar visitas no app</h2>
-            <span class="entrega-selo" data-resultado="pro-futuro">PRO FUTURO</span>
-            <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-23">23/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>Adiada com todo o app. O app volta depois que o web estiver concluído.</p>
+            <p>O app voltou a ser desenvolvido. Primeira parte: a aba <strong>Atividades</strong> mostra a agenda (Atrasadas, Hoje, Amanhã, Agendadas, Concluídas e Canceladas, com Minhas, Equipe ou Todas, busca e paginação) e a ficha da atividade, com Concluir, Cancelar e Reabrir conforme a API libera. Falta registrar a visita (Agora e Agendar), concluir com o checklist do tipo, o envio sem duplicar e testar em Android e iOS.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-05" aria-label="Ver demanda VIS-05">Ver demanda</a>
@@ -1606,7 +1606,10 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Situação</dt><dd>Não iniciada. Em 21/12/2026, o responsável adiou todas as tarefas do app até o fim do web.</dd></div>
+              <div><dt>Resultado</dt><dd>Telas <code>Atividades</code> (agenda) e <code>Atividade</code> (ficha) no app, sobre as rotas <code>GET /atividades</code>, <code>GET /atividades/{id}</code> e as transições concluir, cancelar e reabrir. Nenhum contrato novo.</dd></div>
+              <div><dt>Verificação</dt><dd>Checagem de tipos do app e exportação do bundle Android passaram. Não foi aberto num aparelho nem num emulador.</dd></div>
+              <div><dt>Impedimento ou decisão pendente</dt><dd>Parte 2: agendar visita, concluir com o checklist e reenviar sem duplicar (a API já aceita <code>chaveCliente</code>). Teste em Android e iOS.</dd></div>
+              <div><dt>Testes manuais</dt><dd>No app, área Atividades, Conta Dev: trocar os recortes e conferir contra <code>/atividades/agenda</code> no web; abrir uma atividade atrasada e Concluir; cancelar com motivo e reabrir. Sem permissão de Atividades, a área mostra Acesso restrito. Roteiro completo em <code>docs/entregas/VIS-05.md</code>.</dd></div>
               <div><dt>Para retomar</dt><dd>A API já tem a agenda, os tipos de atividade e os checklists com versão (<a href="#entrega-VIS-02">VIS-02</a>, <a href="#entrega-VIS-03">VIS-03</a> e <a href="#entrega-VIS-04">VIS-04</a>). Começar pela <a href="#entrega-LOGIN-03">LOGIN-03</a> e pela <a href="#entrega-CAD-04">CAD-04</a> e, depois, registrar e concluir visitas com identificador de idempotência.</dd></div>
             </dl>
           </details>
