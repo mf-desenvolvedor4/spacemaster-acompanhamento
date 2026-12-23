@@ -1418,3 +1418,52 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-pastas-conteudos",
+    "titulo": "Pastas de conteúdos",
+    "caminho": "Conteúdos › Nova pasta / Editar pasta",
+    "etapa": 2,
+    "tarefas": [
+      "CONT-01"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Criar, mover, ordenar, inativar pastas e definir o acesso pelo app.",
+    "contas": "Dev; conta só de leitura",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "v1",
+        "titulo": "Conta com Wiki › Inserir/Editar: Conteúdos, na raiz ou dentro de uma pasta, Nova pasta aqui; informar nome e criar.",
+        "esperado": "A pasta aparece na lista, dentro da pasta em que estava.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "v2",
+        "titulo": "Editar pasta numa subpasta: trocar nome, ordem e a pasta de origem; salvar.",
+        "esperado": "A pasta muda de nome e de lugar; mover para dentro de si mesma ou de uma subpasta é recusado.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "v3",
+        "titulo": "Editar pasta: desligar Pasta ativa e salvar.",
+        "esperado": "A pasta e tudo dentro dela somem para quem só lê; quem edita continua vendo (marcada Inativa).",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "v4",
+        "titulo": "Editar pasta › Acesso à pasta: adicionar uma regra Permitir de um perfil e salvar.",
+        "esperado": "Só quem casa com a regra vê a pasta; \"Sem regras\" devolve a herança.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "v5",
+        "titulo": "Conta só de leitura: abrir Conteúdos.",
+        "esperado": "Não aparecem Nova pasta aqui nem Editar pasta.",
+        "tarefa": "CONT-01"
+      }
+    ]
+  }
+);
