@@ -1571,3 +1571,52 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-posicao-financeira",
+    "titulo": "Posição Financeira",
+    "caminho": "Associados › Posição financeira",
+    "etapa": 2,
+    "tarefas": [
+      "FIN-04"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Ver vencidos e a vencer por associado e a adimplência.",
+    "contas": "Dev; conta sem Visualizar Posição Financeira",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "y1",
+        "titulo": "Dev: Associados › aba Posição financeira.",
+        "esperado": "Mostra o resumo (vencido, a vencer, adimplência, data da carga) e a lista de associados com vencido, a vencer e o vencimento mais antigo.",
+        "tarefa": "FIN-04"
+      },
+      {
+        "id": "y2",
+        "titulo": "Alternar Todos em aberto e Inadimplentes, filtrar por UF e buscar por nome ou CNPJ.",
+        "esperado": "Resumo e lista mudam juntos; os totais do resumo batem com a soma da lista do mesmo filtro.",
+        "tarefa": "FIN-04"
+      },
+      {
+        "id": "y3",
+        "titulo": "Tocar num associado.",
+        "esperado": "Abre a ficha do associado; na aba Financeiro estão os títulos.",
+        "tarefa": "FIN-04"
+      },
+      {
+        "id": "y4",
+        "titulo": "No Início, tocar no cartão de adimplência.",
+        "esperado": "Abre Associados já na aba Posição financeira.",
+        "tarefa": "FIN-04"
+      },
+      {
+        "id": "y5",
+        "titulo": "Conta sem Visualizar Posição Financeira: abrir Associados.",
+        "esperado": "A aba Posição financeira não aparece e o CNPJ não é mostrado fora da unidade permitida.",
+        "tarefa": "FIN-04"
+      }
+    ]
+  }
+);
