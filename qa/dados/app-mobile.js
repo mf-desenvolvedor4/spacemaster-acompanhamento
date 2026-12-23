@@ -794,6 +794,18 @@
         "titulo": "Conta sem Campanhas de atividade: abrir Atividades.",
         "esperado": "O botão Campanhas não aparece e Campanhas some do Início.",
         "tarefa": "CAR-05"
+      },
+      {
+        "id": "J7",
+        "titulo": "Ficha da campanha, unidade com tarefa pendente (conta que pode agendar): tocar em Agendar, informar início DD/MM/AAAA HH:MM e confirmar.",
+        "esperado": "A unidade passa a ter atividade agendada na lista; data inválida mostra aviso e não envia.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "J8",
+        "titulo": "Conta sem permissão de agendar na unidade: abrir a ficha da campanha.",
+        "esperado": "O botão Agendar não aparece.",
+        "tarefa": "CAR-05"
       }
     ]
   }
@@ -1018,6 +1030,68 @@
         "titulo": "Conta sem Usuários › monitor e sem Gestão de equipes: abrir Acessos.",
         "esperado": "Mostra \"Sem acesso\" ou a área nem aparece; conta com só uma das permissões vê só as abas dela.",
         "tarefa": "USO-02"
+      }
+    ]
+  }
+);
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-edicao-conteudos",
+    "titulo": "Comunicados e Conteúdos: criar e editar",
+    "caminho": "Comunicados e Conteúdos › + Novo / Editar",
+    "etapa": 2,
+    "tarefas": [
+      "CONT-04",
+      "CONT-01"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Criar, editar, publicar e inativar comunicados e criar e editar conteúdos pelo app.",
+    "contas": "Dev; conta só de leitura",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "o1",
+        "titulo": "Conta com Comunicados › Inserir/Editar: Comunicados › botão + Novo comunicado; escolher grupo, assunto e texto e salvar.",
+        "esperado": "Abre a ficha do comunicado como rascunho, com identificador próprio.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "o2",
+        "titulo": "Na ficha do rascunho: Publicar.",
+        "esperado": "A situação passa a Publicado; a primeira publicação avisa o público uma vez só.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "o3",
+        "titulo": "Na ficha publicada: Editar (mudar o assunto) e depois Inativar.",
+        "esperado": "A edição vale sem avisar de novo; inativar tira o comunicado do feed de quem só lê.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "o4",
+        "titulo": "Conta só de leitura: abrir Comunicados e a ficha.",
+        "esperado": "Não aparecem o botão + nem Editar, Publicar e Inativar.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "o5",
+        "titulo": "Conta com Wiki › Inserir/Editar: Conteúdos › + Novo conteúdo (tipo Link, com endereço) e salvar.",
+        "esperado": "Abre a ficha do conteúdo criado na pasta escolhida.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "o6",
+        "titulo": "Novo conteúdo do tipo Texto: escrever o texto e salvar; depois Editar e mudar o título e a situação para Inativo.",
+        "esperado": "O texto aparece na ficha; a edição preserva capa, anexos e ordem.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "o7",
+        "titulo": "Conta só de leitura: abrir Conteúdos e uma ficha.",
+        "esperado": "Não aparecem + nem Editar.",
+        "tarefa": "CONT-01"
       }
     ]
   }
