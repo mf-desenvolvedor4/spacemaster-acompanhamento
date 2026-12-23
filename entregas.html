@@ -1881,7 +1881,7 @@
             <time class="entrega-data" datetime="2026-12-23">23/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
-            <p>O app tem busca, filtros, ficha, cadastro e edição de associados e, desde 23/12/2026, o <strong>Histórico de visitas</strong> na ficha (atividades do associado, com filtro por situação, paginação e abertura da ficha da atividade), para quem tem acesso a essa seção. Falta conferir o fluxo em Android e iOS e levar à ficha os alertas que a operação definir; as abas Posição financeira e Chamados ainda abrem sem conteúdo no app.</p>
+            <p>O app tem busca, filtros, ficha, cadastro e edição de associados e, desde 23/12/2026, as abas <strong>Histórico de visitas</strong>, <strong>Posição financeira</strong> (resumo, faixas de atraso e a vencer, e os títulos em aberto) e <strong>Chamados</strong> (tickets do associado), para quem tem cada seção liberada. Falta conferir o fluxo em Android e iOS e levar à ficha os alertas que a operação definir.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#CAD-04" aria-label="Ver demanda CAD-04">Ver demanda</a>
@@ -1890,9 +1890,9 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Ficha de identificação, endereço, contatos, pessoas, clusters e referências. Cadastro e edição seguem o alcance autorizado pela API. Histórico de visitas da ficha, sobre <code>GET /associados/{id}/atividades</code> (sem contrato novo).</dd></div>
+              <div><dt>Resultado</dt><dd>Ficha de identificação, endereço, contatos, pessoas, clusters e referências. Cadastro e edição seguem o alcance autorizado pela API. Abas Histórico de visitas, Posição financeira e Chamados da ficha, sobre <code>GET /associados/{id}/atividades</code>, <code>GET /associados/{id}/titulos</code> e <code>GET /chamados</code> filtrado pelo associado (sem contrato novo).</dd></div>
               <div><dt>Verificação</dt><dd>Checagem de tipos, exportação dos bundles de Android e iOS e testes de integração da API e do banco com dados fictícios.</dd></div>
-              <div><dt>Pendência</dt><dd>Em Android e iOS, conferir o alcance da conta de supervisão, links diretos, revogação do vínculo e perda de conexão. Definir os alertas com a operação e levar as abas Posição financeira e Chamados ao app; ver a <a href="index.html#CAD-03">CAD-03</a>.</dd></div>
+              <div><dt>Pendência</dt><dd>Em Android e iOS, conferir o alcance da conta de supervisão, links diretos, revogação do vínculo e perda de conexão. Definir os alertas com a operação; ver a <a href="index.html#CAD-03">CAD-03</a>.</dd></div>
             </dl>
           </details>
         </article>
