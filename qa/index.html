@@ -6,7 +6,7 @@
   <meta name="description" content="Roteiro de testes de QA da SpaceMaster: telas, casos de teste, critérios de aceite e regras de negócio.">
   <title>QA — Roteiro de testes — SpaceMaster</title>
   <link rel="stylesheet" href="../acompanhamento.css?v=pro-futuro">
-  <link rel="stylesheet" href="qa.css?v=1">
+  <link rel="stylesheet" href="qa.css?v=2">
   <script src="dados/acesso-conta.js" defer></script>
   <script src="dados/administracao.js" defer></script>
   <script src="dados/associados-financeiro.js" defer></script>
@@ -14,7 +14,8 @@
   <script src="dados/chamados.js" defer></script>
   <script src="dados/conteudos-comunicados.js" defer></script>
   <script src="dados/acessos-tecnica.js" defer></script>
-  <script src="qa.js?v=1" defer></script>
+  <script src="dados/app-mobile.js" defer></script>
+  <script src="qa.js?v=2" defer></script>
 </head>
 <body>
   <a class="qa-pular" href="#qa-principal">Ir para o conteúdo</a>
@@ -45,6 +46,11 @@
         <p>Para cada tela: o que testar (casos com passos e resultado esperado), os critérios de aceite e as regras de negócio implementadas. Marque cada item depois de verificar. As marcações ficam salvas neste navegador; use <strong>Exportar</strong> para guardar ou enviar o resultado.</p>
         <p class="qa-aviso">Use apenas as contas e os dados de teste do ambiente local. Nada de senhas, tokens ou dados reais nesta página.</p>
       </header>
+      <div class="qa-ambientes" role="group" aria-label="Ambiente de teste">
+        <button type="button" class="qa-ambiente" data-ambiente="web" aria-pressed="true"><span>Web</span><small id="qa-amb-web">0%</small></button>
+        <button type="button" class="qa-ambiente" data-ambiente="mobile" aria-pressed="false"><span>Mobile (app)</span><small id="qa-amb-mobile">0%</small></button>
+      </div>
+      <p id="qa-amb-texto" class="qa-amb-texto"></p>
       <section class="qa-controles" aria-label="Filtros">
         <label>Busca <input type="search" id="qa-busca" placeholder="Tela, caminho, regra…"></label>
         <label>Etapa

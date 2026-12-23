@@ -1,0 +1,460 @@
+// Roteiro de testes do app (mobile). Mesma fonte de docs/roteiro-teste-app.md; ao mudar um, ajuste o outro.
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-entrada",
+    "titulo": "Entrada e sessão",
+    "caminho": "Entrada · Sessão · Conta",
+    "etapa": 1,
+    "tarefas": [
+      "LOGIN-03"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Entrar, manter, revalidar e encerrar a sessão no aparelho, com o token só no cofre.",
+    "contas": "Dev (dev@dev.com) e conta sem vínculo (vendedora@spacemaster.exemplo.test)",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "a1",
+        "titulo": "Abrir o app sem sessão.",
+        "esperado": "Aparece **Acesse sua conta**, sem chamar a API.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a2",
+        "titulo": "Tocar em Entrar com os campos vazios.",
+        "esperado": "Erro abaixo de cada campo e o foco vai para o primeiro.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a3",
+        "titulo": "Entrar com o Dev e a senha errada.",
+        "esperado": "Alerta de recusa; a senha é apagada e o usuário fica.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a4",
+        "titulo": "Tocar em Entrar e logo em **Cancelar**.",
+        "esperado": "Volta à entrada, sem sessão e sem erro.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a5",
+        "titulo": "Entrar com o Dev e a senha certa.",
+        "esperado": "Abre o Início, com **Entrando…** durante a espera.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a6",
+        "titulo": "Fechar o app por completo e abrir de novo.",
+        "esperado": "Volta à sessão, sem pedir a senha.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a7",
+        "titulo": "Deixar o app em segundo plano, revogar as sessões do app no banco (comando em Entrar no app) e voltar.",
+        "esperado": "Leva à entrada com **Sessão encerrada**.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a8",
+        "titulo": "Entrar de novo, ligar o modo avião e tentar **Sair**.",
+        "esperado": "Alerta com **Tentar novamente**; a sessão continua.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a9",
+        "titulo": "Com o modo avião, fechar e abrir o app.",
+        "esperado": "**Não foi possível verificar sua sessão**, com **Tentar novamente**; não vai para a entrada.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a10",
+        "titulo": "Desligar o modo avião, tocar em **Tentar novamente** e depois **Sair** na tela Conta.",
+        "esperado": "Volta à entrada; o token some (reabrir pede a senha).",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a11",
+        "titulo": "Entrar com a conta sem vínculo.",
+        "esperado": "**Acesso ainda não liberado**, com **Sair**.",
+        "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a12",
+        "titulo": "Ligar o leitor de tela (TalkBack, VoiceOver) e percorrer a entrada.",
+        "esperado": "Campos, botões e alertas são anunciados com o rótulo.",
+        "tarefa": "LOGIN-03"
+      }
+    ]
+  },
+  {
+    "id": "app-associados",
+    "titulo": "Associados: busca e ficha",
+    "caminho": "Associados · Ficha do associado",
+    "etapa": 1,
+    "tarefas": [
+      "CAD-04"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Buscar associados e abrir a ficha com histórico de visitas, posição financeira e chamados, só no escopo da conta.",
+    "contas": "Dev; supervisora@spacemaster.exemplo.test (duas unidades)",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "b1",
+        "titulo": "Supervisora: abrir **Associados** e buscar por nome.",
+        "esperado": "Só aparecem associados das suas duas unidades.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b2",
+        "titulo": "Buscar uma unidade fora do escopo dela.",
+        "esperado": "Nenhum resultado.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b3",
+        "titulo": "Abrir a ficha de um associado do escopo.",
+        "esperado": "Identificação, endereço, contatos e pessoas batem com a ficha web.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b4",
+        "titulo": "Abrir o endereço direto da ficha de uma unidade fora do escopo (/associados/ID, pelo link direto).",
+        "esperado": "**Acesso restrito** ou não encontrado, nunca os dados.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b5",
+        "titulo": "Dev: abrir a ficha de um associado com atividades e tocar em **Histórico de visitas**.",
+        "esperado": "Lista da mais recente para a mais antiga; os filtros de situação e a paginação funcionam; tocar abre a ficha da atividade.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b6",
+        "titulo": "Dev: abrir **Posição financeira** e alternar Todos, Vencidos e A vencer.",
+        "esperado": "Totais, faixas e títulos conferem com a ficha no web.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b7",
+        "titulo": "Dev: abrir **Chamados**.",
+        "esperado": "Lista os tickets do associado, igual a /chamados filtrado no web.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b8",
+        "titulo": "Com a mesma sessão aberta, retirar o vínculo da supervisora (web) e voltar ao app.",
+        "esperado": "Ao voltar ao primeiro plano ou na primeira chamada, a unidade some e o acesso direto vira restrito.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b9",
+        "titulo": "Modo avião na lista de associados.",
+        "esperado": "Mensagem clara de falha, com **Tentar novamente**.",
+        "tarefa": "CAD-04"
+      }
+    ]
+  },
+  {
+    "id": "app-menu-acesso",
+    "titulo": "Menu e acesso por regra",
+    "caminho": "Início · Área",
+    "etapa": 1,
+    "tarefas": [
+      "ACL-05"
+    ],
+    "situacao": "parcial",
+    "objetivo": "O menu do app segue a mesma regra do web e o acesso direto é negado sem permissão.",
+    "contas": "Dev; conta só com Posição Financeira; conta sem Atividades",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "c1",
+        "titulo": "Dev: abrir o Início.",
+        "esperado": "Todos os módulos aparecem.",
+        "tarefa": "ACL-05"
+      },
+      {
+        "id": "c2",
+        "titulo": "Conta **só com Posição Financeira**: abrir o Início.",
+        "esperado": "**Financeiro** aparece; **Associados** não.",
+        "tarefa": "ACL-05"
+      },
+      {
+        "id": "c3",
+        "titulo": "Mesma conta: abrir Financeiro.",
+        "esperado": "Tela de preparação, sem erro.",
+        "tarefa": "ACL-05"
+      },
+      {
+        "id": "c4",
+        "titulo": "Mesma conta: abrir o endereço direto de Associados (/area/associados, pelo link direto).",
+        "esperado": "**Acesso restrito**.",
+        "tarefa": "ACL-05"
+      },
+      {
+        "id": "c5",
+        "titulo": "Dev com a sessão aberta: retirar um perfil dele no banco/web e voltar ao app.",
+        "esperado": "O menu se atualiza ao voltar ao primeiro plano; as ações perdidas somem.",
+        "tarefa": "ACL-05"
+      },
+      {
+        "id": "c6",
+        "titulo": "Conta sem permissão de Atividades: abrir o link direto /atividades/ID.",
+        "esperado": "**Acesso restrito**.",
+        "tarefa": "ACL-05"
+      }
+    ]
+  },
+  {
+    "id": "app-visitas",
+    "titulo": "Atividades e visitas",
+    "caminho": "Atividades · Registrar visita · Checklist",
+    "etapa": 2,
+    "tarefas": [
+      "VIS-05",
+      "VIS-06"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Agenda, ficha da atividade, registrar e agendar visita, reagendar, trocar responsável e responder o checklist do tipo.",
+    "contas": "Dev",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "d1",
+        "titulo": "Dev: abrir **Atividades** e trocar entre Hoje, Atrasadas, Concluídas, Minhas, Equipe e Todas.",
+        "esperado": "Cada recorte mostra o total; a lista confere com /atividades/agenda no web.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d2",
+        "titulo": "Buscar parte de um título e paginar.",
+        "esperado": "A busca filtra; Anterior e Próxima funcionam.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d3",
+        "titulo": "Tocar em **Registrar visita**, escolher **Agora**, um associado, tipo, responsável, título; **Registrar agora**.",
+        "esperado": "Abre a ficha da nova atividade, agendada, com Concluir. Aparece no web.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d4",
+        "titulo": "Repetir com **Agendar**, início 24/12/2026 09:00 e fim 24/12/2026 10:00.",
+        "esperado": "A atividade aparece em Agendadas.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d5",
+        "titulo": "Digitar um fim antes do início, e um início fora do formato.",
+        "esperado": "Aviso na tela; nada é enviado.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d6",
+        "titulo": "Na ficha do associado, tocar em **Registrar visita**.",
+        "esperado": "O associado já vem escolhido.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d7",
+        "titulo": "**Reenvio:** preencher Agendar, ligar o modo avião, tocar em Agendar (falha), desligar e tocar de novo, sem fechar o formulário.",
+        "esperado": "Uma única atividade criada (conferir no web).",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d8",
+        "titulo": "Numa atividade agendada: **Reagendar** com novo horário e motivo; depois **Trocar responsável**.",
+        "esperado": "A ficha mostra o novo horário e o novo responsável; o histórico registra os dois.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d9",
+        "titulo": "Numa atividade agendada cujo tipo tem checklist: conferir que **Concluir** está desativado e tocar em **Responder checklist**.",
+        "esperado": "Aparece o checklist; sem responder, Concluir segue desativado.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d10",
+        "titulo": "No checklist, deixar uma obrigatória em branco e enviar.",
+        "esperado": "Aviso **Responda: …**; nada é enviado.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d11",
+        "titulo": "Preencher tudo (a opção de uma pergunta pai abre a condicional) e enviar.",
+        "esperado": "Volta à ficha; o botão do checklist some e **Concluir** libera. O checklist aparece em /atividades/checklists no web.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d12",
+        "titulo": "Tocar em **Concluir**.",
+        "esperado": "A ficha mostra **Atividade concluída.**",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d13",
+        "titulo": "Em outra atividade agendada: **Cancelar atividade** com menos de 3 letras e depois com motivo.",
+        "esperado": "Confirmar só habilita com 3 letras; cancela e atualiza.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d14",
+        "titulo": "**Reabrir** a atividade concluída, com motivo.",
+        "esperado": "Volta a agendada.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d15",
+        "titulo": "Abrir a mesma atividade no web e no app e alterar uma delas, depois agir na outra.",
+        "esperado": "A segunda mostra o aviso de conflito, com a ação de atualizar.",
+        "tarefa": "VIS-05"
+      }
+    ]
+  },
+  {
+    "id": "app-inicio-tema",
+    "titulo": "Início e tema",
+    "caminho": "Início · Opções · Avisos",
+    "etapa": 1,
+    "tarefas": [
+      "BASE-06"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Início com cartões de gestão, tema claro, escuro ou do sistema, avisos e Opções.",
+    "contas": "Dev; supervisora@spacemaster.exemplo.test",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "e1",
+        "titulo": "Dev: entrar e ver o **Início**.",
+        "esperado": "Cabeçalho com avatar, SPACE MASTER, sino e ⋮; cartões Gestão da carteira, atalhos, Comunicados, Atividades da equipe, Adimplência e Minhas atividades.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e2",
+        "titulo": "Conferir os números do cartão **Gestão da carteira** com **Associados › Cluster** no web.",
+        "esperado": "Ok, Alerta, Crítico e Sem histórico iguais.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e3",
+        "titulo": "Tocar em um atalho (Agenda, Chamados, Associados…).",
+        "esperado": "Abre a área; só aparecem as áreas da conta.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e4",
+        "titulo": "Conta restrita (supervisora@spacemaster.exemplo.test): ver o Início.",
+        "esperado": "Só os cartões e atalhos que a conta pode abrir.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e5",
+        "titulo": "Tocar no avatar ou no ⋮, escolher **Claro**, depois **Escuro** e **Sistema** (mude o tema do aparelho).",
+        "esperado": "O app troca na hora, continua na mesma tela e lembra a escolha ao reabrir.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e6",
+        "titulo": "Tocar no sino.",
+        "esperado": "Lista de avisos; **Marcar como lidos** zera a contagem do sino ao voltar.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e7",
+        "titulo": "Tocar no **+** do Início.",
+        "esperado": "Abre **Registrar visita**.",
+        "tarefa": "BASE-06"
+      },
+      {
+        "id": "e8",
+        "titulo": "Em **Opções**, tocar em **Encerrar sessão**.",
+        "esperado": "Volta à entrada.",
+        "tarefa": "BASE-06"
+      }
+    ]
+  },
+  {
+    "id": "app-chamados",
+    "titulo": "Chamados",
+    "caminho": "Chamados · Chamado · Abrir chamado",
+    "etapa": 3,
+    "tarefas": [
+      "CHA-04"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Lista por visão, ficha com as ações do estado e abertura de chamado.",
+    "contas": "Dev; conta sem Chamados › Listagem",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "f1",
+        "titulo": "Dev: Início › **Chamados**; alternar Meus, Pendentes e Todos.",
+        "esperado": "Cada visão mostra a contagem; a lista confere com /chamados no web.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f2",
+        "titulo": "Buscar por parte de um protocolo e de um assunto; paginar.",
+        "esperado": "A busca filtra; Anterior e Próxima funcionam.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f3",
+        "titulo": "Tocar em **Abrir chamado**, escolher categoria, assunto e descrição; **Abrir chamado**.",
+        "esperado": "Abre a ficha do novo chamado, Aberto, com protocolo AAMMDD-NNNN.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f4",
+        "titulo": "Na ficha, **Iniciar atendimento**; depois **Pausar prazo** com motivo.",
+        "esperado": "Estado Em atendimento; o selo mostra Prazo pausado.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f5",
+        "titulo": "**Responder e retomar** com um texto.",
+        "esperado": "O prazo volta; a ficha confere com o web.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f6",
+        "titulo": "**Resolver**, depois **Avaliar** com nota 5.",
+        "esperado": "Aguardando avaliação e depois Fechado, com Avaliação 5 de 5.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f7",
+        "titulo": "**Reabrir** o chamado com motivo.",
+        "esperado": "Estado Reaberto.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f8",
+        "titulo": "Abrir um chamado importado com briefing e conversa.",
+        "esperado": "Briefing e mensagens legíveis, sem marcas HTML.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f9",
+        "titulo": "Conta sem Chamados › Listagem.",
+        "esperado": "Chamados não aparece no menu nem no Início.",
+        "tarefa": "CHA-04"
+      }
+    ]
+  }
+);

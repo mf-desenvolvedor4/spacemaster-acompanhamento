@@ -28,6 +28,12 @@ button, select, input, textarea { font: inherit; }
 .qa-intro h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; }
 .qa-intro p { margin: .4rem 0; max-width: 70ch; }
 .qa-aviso { padding: .5rem .8rem; border-left: 4px solid var(--masterone-cinza); background: var(--masterone-area); font-size: .88rem; }
+.qa-ambientes { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+.qa-ambiente { display: inline-flex; align-items: baseline; gap: .6rem; min-height: 2.6rem; padding: .35rem 1rem; border: 2px solid var(--masterone-borda-controle); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 700; }
+.qa-ambiente small { font: 600 .78rem ui-monospace, Consolas, monospace; color: var(--masterone-cinza); }
+.qa-ambiente[aria-pressed="true"] { background: var(--masterone-preto); border-color: var(--masterone-preto); color: var(--masterone-off-white); }
+.qa-ambiente[aria-pressed="true"] small { color: var(--masterone-geada); }
+.qa-amb-texto { margin: .5rem 0 0; font-size: .88rem; color: var(--masterone-cinza); }
 .qa-controles { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: end; margin: 1rem 0; padding: .8rem; border: 1px solid var(--masterone-geada); border-radius: 8px; background: var(--masterone-superficie); }
 .qa-controles label { display: grid; gap: .2rem; font-size: .78rem; font-weight: 650; }
 .qa-controles input[type=search], .qa-controles select { min-height: 2.2rem; padding: .2rem .5rem; border: 1px solid var(--masterone-borda-controle); border-radius: 6px; background: #fff; }

@@ -1,7 +1,27 @@
 (function () {
   'use strict';
   var CHAVE = 'spacemaster.qa.v1';
-  var telas = (window.QA_TELAS || []).slice();
+  var CHAVE_AMBIENTE = 'spacemaster.qa.ambiente';
+  var todas = (window.QA_TELAS || []).slice();
+  var AMBIENTES = {
+    web: 'Roteiro do site (navegador), com as contas e os dados do ambiente local.',
+    mobile: 'Roteiro do app no aparelho (Android e iOS). Prepare o ambiente como em docs/roteiro-teste-app.md.'
+  };
+  var ambiente = lerAmbiente();
+  var telas = todas.filter(doAmbiente);
+  function doAmbiente(t) { return (t.ambiente || 'web') === ambiente; }
+  function lerAmbiente() {
+    var q = /[?&]ambiente=(web|mobile)/.exec(location.search);
+    if (q) return q[1];
+    try { var v = localStorage.getItem(CHAVE_AMBIENTE); if (v === 'web' || v === 'mobile') return v; } catch (_) {}
+    return 'web';
+  }
+  function trocarAmbiente(novo) {
+    ambiente = novo;
+    try { localStorage.setItem(CHAVE_AMBIENTE, novo); } catch (_) {}
+    telas = todas.filter(doAmbiente);
+    renderizar();
+  }
   var estado = carregar();
 
   function carregar() {
@@ -146,6 +166,7 @@
     if (!visiveis.length) alvo.appendChild(el('p', { class: 'qa-vazio', texto: telas.length ? 'Nenhuma tela para os filtros escolhidos.' : 'Nenhum dado de teste carregado.' }));
     indice(visiveis, areas);
     progresso();
+    botoesAmbiente();
   }
 
   function indice(visiveis, areas) {
@@ -167,20 +188,34 @@
     });
   }
 
+  function botoesAmbiente() {
+    ['web', 'mobile'].forEach(function (a) {
+      var itens = [];
+      todas.filter(function (t) { return (t.ambiente || 'web') === a; }).forEach(function (t) { itens = itens.concat(itensDe(t)); });
+      document.getElementById('qa-amb-' + a).textContent = pct(contar(itens)) + '%';
+      document.querySelector('[data-ambiente="' + a + '"]').setAttribute('aria-pressed', String(a === ambiente));
+    });
+    document.getElementById('qa-amb-texto').textContent = AMBIENTES[ambiente];
+  }
+
   function progresso() {
     var todos = [];
     telas.forEach(function (t) { todos = todos.concat(itensDe(t)); });
     var c = contar(todos);
     document.getElementById('qa-pct').textContent = pct(c) + '%';
-    document.getElementById('qa-pct-txt').textContent = c.feitos + ' de ' + c.total + ' itens marcados em ' + telas.length + ' telas';
+    document.getElementById('qa-pct-txt').textContent = c.feitos + ' de ' + c.total + ' itens marcados em ' + telas.length + ' telas (' + (ambiente === 'mobile' ? 'mobile' : 'web') + ')';
     document.getElementById('qa-barra-geral').style.width = pct(c) + '%';
     telas.forEach(function (t) {
       var ct = contar(itensDe(t));
       var a = document.querySelector('[data-pct-tela="' + t.id + '"]'); if (a) a.textContent = ct.feitos + '/' + ct.total;
       var b = document.querySelector('[data-ind-pct="' + t.id + '"]'); if (b) b.textContent = pct(ct) + '%';
     });
+    botoesAmbiente();
   }
 
+  document.querySelectorAll('[data-ambiente]').forEach(function (b) {
+    b.addEventListener('click', function () { trocarAmbiente(b.dataset.ambiente); });
+  });
   document.addEventListener('change', function (e) {
     var cb = e.target.closest && e.target.closest('input[data-chave]');
     if (!cb) return;
