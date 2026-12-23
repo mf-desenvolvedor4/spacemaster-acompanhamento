@@ -86,6 +86,12 @@
         "titulo": "Ligar o leitor de tela (TalkBack, VoiceOver) e percorrer a entrada.",
         "esperado": "Campos, botões e alertas são anunciados com o rótulo.",
         "tarefa": "LOGIN-03"
+      },
+      {
+        "id": "a13",
+        "titulo": "Com o tema Escuro (Opções) ou o aparelho no escuro, sair e olhar a entrada, a verificação de sessão e a conta sem vínculo.",
+        "esperado": "As telas seguem o tema: fundo escuro, texto claro, botão laranja com texto escuro, alertas legíveis e barra de status clara.",
+        "tarefa": "LOGIN-03"
       }
     ]
   },
@@ -156,6 +162,12 @@
         "id": "b9",
         "titulo": "Modo avião na lista de associados.",
         "esperado": "Mensagem clara de falha, com **Tentar novamente**.",
+        "tarefa": "CAD-04"
+      },
+      {
+        "id": "b10",
+        "titulo": "Dev: na lista de Associados, tocar no botão + do canto.",
+        "esperado": "Abre o formulário de novo associado; a conta sem permissão de criar não vê o botão.",
         "tarefa": "CAD-04"
       }
     ]
@@ -342,6 +354,18 @@
         "titulo": "Abrir a mesma atividade no web e no app e alterar uma delas, depois agir na outra.",
         "esperado": "A segunda mostra o aviso de conflito, com a ação de atualizar.",
         "tarefa": "VIS-05"
+      },
+      {
+        "id": "d20",
+        "titulo": "Na Agenda (Por dia e Por situação), tocar no botão + do canto.",
+        "esperado": "Abre Registrar visita; o botão não cobre o fim da lista ao rolar.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d21",
+        "titulo": "Na Agenda, escolher um Tipo de atividade e um Responsável (nas duas visões).",
+        "esperado": "A lista mostra só aquele tipo e aquele responsável; voltar a Todos restaura a lista.",
+        "tarefa": "VIS-05"
       }
     ]
   },
@@ -478,6 +502,72 @@
         "titulo": "Conta sem Chamados › Listagem.",
         "esperado": "Chamados não aparece no menu nem no Início.",
         "tarefa": "CHA-04"
+      },
+      {
+        "id": "f10",
+        "titulo": "Dev: na lista de Chamados, tocar no botão + do canto.",
+        "esperado": "Abre Abrir chamado; a conta sem Chamados › Inserir/Editar não vê o botão.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f11",
+        "titulo": "Ao abrir um chamado, buscar um associado, escolher um da lista e abrir.",
+        "esperado": "A ficha do novo chamado mostra o associado escolhido; sem escolher, o chamado abre sem associado.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f12",
+        "titulo": "Numa ficha com permissão de prazo, tocar em Alterar prazo, digitar DD/MM/AAAA HH:MM e confirmar (e também uma data fora do formato).",
+        "esperado": "O prazo muda e a ficha confere com o web; a data inválida mostra aviso e não envia.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f13",
+        "titulo": "Com Chamados › Alterar categoria/responsável: Trocar categoria e Trocar responsável.",
+        "esperado": "A ficha mostra a nova categoria e o novo responsável; o histórico do web registra as duas trocas.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f14",
+        "titulo": "Conta sem essas permissões: abrir a ficha.",
+        "esperado": "Os botões de prazo, categoria e responsável não aparecem.",
+        "tarefa": "CHA-04"
+      },
+      {
+        "id": "f15",
+        "titulo": "Dev: Chamados › Dashboard; conferir prazo, situações, satisfação, evolução, classificação, categorias e associados.",
+        "esperado": "Os números conferem com Chamados › Dashboard no web para o mesmo período.",
+        "tarefa": "CHA-06"
+      },
+      {
+        "id": "f16",
+        "titulo": "Informar um período (DD/MM/AAAA) e tocar em Aplicar período; depois uma data fora do formato.",
+        "esperado": "Os números mudam para o período; a data inválida mostra aviso e não consulta.",
+        "tarefa": "CHA-06"
+      },
+      {
+        "id": "f17",
+        "titulo": "Conta sem Chamados › Relatório: abrir Chamados.",
+        "esperado": "O botão Dashboard não aparece.",
+        "tarefa": "CHA-06"
+      },
+      {
+        "id": "F18",
+        "titulo": "Conta com papel Atende no workspace de TI: Chamados › Quadro de atendimento.",
+        "esperado": "Abre o quadro com uma aba por coluna (Sem classificação e as opções), com o total; a primeira com cartões fica selecionada.",
+        "tarefa": "CHA-05"
+      },
+      {
+        "id": "F19",
+        "titulo": "Tocar em Mover num cartão e escolher outra coluna.",
+        "esperado": "O cartão sai da coluna atual, aparece \"Chamado movido\" e o total das colunas se atualiza; o estado do chamado não muda.",
+        "tarefa": "CHA-05"
+      },
+      {
+        "id": "F20",
+        "titulo": "Conta sem papel Atende em nenhum workspace: abrir o quadro.",
+        "esperado": "Mostra \"Sem bancada de atendimento\".",
+        "tarefa": "CHA-05"
       }
     ]
   }
@@ -785,6 +875,98 @@
         "titulo": "Abrir Opções.",
         "esperado": "Não aparecem Integrações nem Lista de transmissão (ficam fora do app por ora).",
         "tarefa": "CONTA-01"
+      }
+    ]
+  }
+);
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-checklists",
+    "titulo": "Checklists respondidos",
+    "caminho": "Atividades › Checklists · Laudo",
+    "etapa": 2,
+    "tarefas": [
+      "VIS-07"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Consultar os checklists respondidos, ver o laudo e aprovar ou reprovar.",
+    "contas": "Dev; conta sem Checklists › Visualizar",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Exportação e PDF ficam no web.",
+    "casos": [
+      {
+        "id": "l1",
+        "titulo": "Dev: Atividades › Checklists.",
+        "esperado": "Lista os checklists respondidos com modelo, atividade, associado, responsável, data e aprovação, igual a Atividades › Checklists no web.",
+        "tarefa": "VIS-07"
+      },
+      {
+        "id": "l2",
+        "titulo": "Filtrar por tipo de atividade e buscar por parte de um nome; paginar.",
+        "esperado": "A lista filtra e a paginação funciona.",
+        "tarefa": "VIS-07"
+      },
+      {
+        "id": "l3",
+        "titulo": "Abrir um checklist respondido.",
+        "esperado": "Mostra o laudo: versão, pontuação com a faixa, respondente e as perguntas com as respostas por grupo.",
+        "tarefa": "VIS-07"
+      },
+      {
+        "id": "l4",
+        "titulo": "Em um checklist que exige aprovação, com a permissão de aprovar: Aprovar (e em outro, Reprovar com observação).",
+        "esperado": "O laudo mostra a decisão, o autor e a observação; repetir não é possível.",
+        "tarefa": "VIS-07"
+      },
+      {
+        "id": "l5",
+        "titulo": "Conta sem Checklists › Visualizar: abrir Atividades.",
+        "esperado": "O botão Checklists não aparece.",
+        "tarefa": "VIS-07"
+      }
+    ]
+  }
+);
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-gestao-agenda",
+    "titulo": "Gestão da agenda",
+    "caminho": "Atividades › Gestão da agenda",
+    "etapa": 2,
+    "tarefas": [
+      "CAR-03"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Ver o aproveitamento da agenda por pessoa, no mês ou na semana.",
+    "contas": "Dev; conta sem Gestão de equipes",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "m1",
+        "titulo": "Dev: Atividades › Gestão da agenda.",
+        "esperado": "Mostra o período do mês, o resumo e o aproveitamento de cada pessoa, igual a Atividades › Gestão Agenda no web.",
+        "tarefa": "CAR-03"
+      },
+      {
+        "id": "m2",
+        "titulo": "Alternar Mensal e Semanal e usar ‹ Anterior, Hoje e Próximo ›.",
+        "esperado": "O período muda (mês ou semana) e os números mudam junto.",
+        "tarefa": "CAR-03"
+      },
+      {
+        "id": "m3",
+        "titulo": "Buscar uma pessoa e filtrar por perfil.",
+        "esperado": "A lista filtra e o resumo acompanha as pessoas listadas.",
+        "tarefa": "CAR-03"
+      },
+      {
+        "id": "m4",
+        "titulo": "Conta sem Gestão de equipes: abrir Atividades.",
+        "esperado": "O botão Gestão da agenda não aparece.",
+        "tarefa": "CAR-03"
       }
     ]
   }
