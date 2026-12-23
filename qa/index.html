@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roteiro de testes de QA da SpaceMaster: telas, casos de teste, critérios de aceite e regras de negócio.">
+  <title>QA — Roteiro de testes — SpaceMaster</title>
+  <link rel="stylesheet" href="../acompanhamento.css?v=pro-futuro">
+  <link rel="stylesheet" href="qa.css?v=1">
+  <script src="dados/acesso-conta.js" defer></script>
+  <script src="dados/administracao.js" defer></script>
+  <script src="dados/associados-financeiro.js" defer></script>
+  <script src="dados/atividades.js" defer></script>
+  <script src="dados/chamados.js" defer></script>
+  <script src="dados/conteudos-comunicados.js" defer></script>
+  <script src="dados/acessos-tecnica.js" defer></script>
+  <script src="qa.js?v=1" defer></script>
+</head>
+<body>
+  <a class="qa-pular" href="#qa-principal">Ir para o conteúdo</a>
+  <header class="registro-cabecalho">
+    <div class="qa-largura registro-nav">
+      <a class="registro-marca" href="../index.html"><span aria-hidden="true">S</span>SpaceMaster</a>
+      <nav aria-label="Navegação principal">
+        <a href="../index.html">Roadmap</a>
+        <a href="../telas.html">Telas por etapa</a>
+        <a href="../entregas.html">Registro de entregas</a>
+        <a href="../estrutura-banco.html">Estrutura de banco</a>
+        <a href="index.html" aria-current="page">QA</a>
+      </nav>
+    </div>
+  </header>
+  <div class="qa-largura qa-layout">
+    <aside class="qa-lateral" aria-label="Índice de telas">
+      <div class="qa-progresso-geral" aria-live="polite">
+        <strong id="qa-pct">0%</strong>
+        <span id="qa-pct-txt">0 de 0 itens marcados</span>
+        <div class="qa-barra"><i id="qa-barra-geral"></i></div>
+      </div>
+      <nav id="qa-indice" aria-label="Telas por área"></nav>
+    </aside>
+    <main id="qa-principal" tabindex="-1">
+      <header class="qa-intro">
+        <h1>Roteiro de testes de QA</h1>
+        <p>Para cada tela: o que testar (casos com passos e resultado esperado), os critérios de aceite e as regras de negócio implementadas. Marque cada item depois de verificar. As marcações ficam salvas neste navegador; use <strong>Exportar</strong> para guardar ou enviar o resultado.</p>
+        <p class="qa-aviso">Use apenas as contas e os dados de teste do ambiente local. Nada de senhas, tokens ou dados reais nesta página.</p>
+      </header>
+      <section class="qa-controles" aria-label="Filtros">
+        <label>Busca <input type="search" id="qa-busca" placeholder="Tela, caminho, regra…"></label>
+        <label>Etapa
+          <select id="qa-etapa"><option value="">Todas</option><option value="1">Etapa 1</option><option value="2">Etapa 2</option><option value="3">Etapa 3</option></select>
+        </label>
+        <label>Situação da tela
+          <select id="qa-situacao"><option value="">Todas</option><option value="validada">Validada</option><option value="parcial">Parcial</option></select>
+        </label>
+        <label>Itens
+          <select id="qa-itens"><option value="">Todos</option><option value="pendentes">Só pendentes</option><option value="marcados">Só marcados</option></select>
+        </label>
+        <div class="qa-acoes">
+          <button type="button" id="qa-exportar" class="painel-botao">Exportar</button>
+          <button type="button" id="qa-importar" class="painel-botao">Importar</button>
+          <button type="button" id="qa-limpar" class="painel-botao">Limpar marcações</button>
+          <input type="file" id="qa-arquivo" accept="application/json,.json" hidden>
+        </div>
+        <p id="qa-status" class="qa-status" role="status"></p>
+      </section>
+      <div id="qa-telas"></div>
+    </main>
+  </div>
+</body>
+</html>
