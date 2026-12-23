@@ -482,3 +482,64 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-cluster",
+    "titulo": "Associados: Cluster",
+    "caminho": "Associados › Cluster · Unidades do cluster",
+    "etapa": 1,
+    "tarefas": [
+      "CAR-01"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Painel de cluster por grupo, com a situação de cada associado (Ok, Atenção, Crítico, Sem histórico) e a lista de unidades.",
+    "contas": "Dev; supervisora@spacemaster.exemplo.test; conta sem Cluster de Clientes",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "g1",
+        "titulo": "Dev: Início › cartão Gestão da carteira (ou Associados › aba Cluster).",
+        "esperado": "Abre a aba Cluster com os grupos, a barra e as contagens Ok, Atenção, Crítico e Sem histórico; confere com Associados › Cluster no web.",
+        "tarefa": "CAR-01"
+      },
+      {
+        "id": "g2",
+        "titulo": "Tocar no nome de um grupo.",
+        "esperado": "Lista as unidades do grupo, com a situação, os dias desde a última atividade e a próxima atividade.",
+        "tarefa": "CAR-01"
+      },
+      {
+        "id": "g3",
+        "titulo": "Tocar em um cluster dentro do grupo e depois em Sem cluster (se houver).",
+        "esperado": "A lista mostra só as unidades daquele cluster (ou as sem cluster).",
+        "tarefa": "CAR-01"
+      },
+      {
+        "id": "g4",
+        "titulo": "Filtrar por situação (Crítico, por exemplo) e buscar por parte do nome ou da cidade; paginar.",
+        "esperado": "A lista filtra e o total confere com a contagem do painel.",
+        "tarefa": "CAR-01"
+      },
+      {
+        "id": "g5",
+        "titulo": "Tocar em uma unidade da lista.",
+        "esperado": "Abre a ficha do associado.",
+        "tarefa": "CAR-01"
+      },
+      {
+        "id": "g6",
+        "titulo": "Supervisora (supervisora@spacemaster.exemplo.test): abrir a aba Cluster.",
+        "esperado": "Só conta as unidades das suas duas unidades de escopo.",
+        "tarefa": "CAR-01"
+      },
+      {
+        "id": "g7",
+        "titulo": "Conta sem Cluster de Clientes: abrir Associados.",
+        "esperado": "Só aparece a Lista, sem a aba Cluster.",
+        "tarefa": "CAR-01"
+      }
+    ]
+  }
+);
