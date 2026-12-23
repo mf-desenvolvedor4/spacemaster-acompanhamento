@@ -1620,3 +1620,46 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-atividades-rapidas",
+    "titulo": "Atividades Rápidas",
+    "caminho": "Atividades › Atividades rápidas",
+    "etapa": 1,
+    "tarefas": [
+      "VIS-08"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Agendar pelo atalho de um tipo de atividade rápida, com associados autorizados ao tipo.",
+    "contas": "Dev; conta sem tipo com Ação rápida",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "z1",
+        "titulo": "Dev: Atividades › botão Atividades rápidas.",
+        "esperado": "Lista os tipos ativos com Inserir, Ação rápida e alcance de Agendar do perfil. Conta sem esses tipos não vê o botão.",
+        "tarefa": "VIS-08"
+      },
+      {
+        "id": "z2",
+        "titulo": "Abrir um tipo, buscar um associado (2 letras ou mais) e escolher.",
+        "esperado": "A busca devolve só associados autorizados ao tipo; o responsável oferecido é a própria conta ou a equipe dela.",
+        "tarefa": "VIS-08"
+      },
+      {
+        "id": "z3",
+        "titulo": "Preencher o título, deixar o início vazio e tocar em Agendar.",
+        "esperado": "A atividade é criada com início agora e a ficha abre. Reenviar após perder a conexão não duplica.",
+        "tarefa": "VIS-08"
+      },
+      {
+        "id": "z4",
+        "titulo": "Tipo que exige associado: tentar agendar sem escolher.",
+        "esperado": "Aviso 'Este tipo exige um associado' e nada é gravado.",
+        "tarefa": "VIS-08"
+      }
+    ]
+  }
+);
