@@ -543,3 +543,168 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-conteudos",
+    "titulo": "Conteúdos",
+    "caminho": "Conteúdos · Conteúdo",
+    "etapa": 3,
+    "tarefas": [
+      "CONT-01"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Navegar pelas pastas, buscar, favoritar e abrir conteúdos, registrando a leitura.",
+    "contas": "Dev; conta sem Wiki › Visualizar",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "h1",
+        "titulo": "Dev: Início › Conteúdos.",
+        "esperado": "Lista as pastas da raiz com a contagem de subpastas e conteúdos, igual a /conteudos no web.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "h2",
+        "titulo": "Entrar em uma pasta e usar o caminho de pastas no alto para voltar.",
+        "esperado": "A lista muda de pasta e o caminho leva de volta à Raiz.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "h3",
+        "titulo": "Buscar por parte de um título.",
+        "esperado": "Lista conteúdos de qualquer pasta visível, com o nome da pasta.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "h4",
+        "titulo": "Abrir um conteúdo, tocar em Favoritar e abrir a aba Favoritos.",
+        "esperado": "O conteúdo aparece em Favoritos; Remover dos favoritos o tira.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "h5",
+        "titulo": "Abrir um conteúdo de texto (HTML).",
+        "esperado": "O texto aparece legível, sem marcas HTML.",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "h6",
+        "titulo": "Abrir um conteúdo de link, PDF ou vídeo e tocar em Abrir.",
+        "esperado": "Abre o endereço no aparelho; a leitura é registrada (confere no web, em Conteúdos).",
+        "tarefa": "CONT-01"
+      },
+      {
+        "id": "h7",
+        "titulo": "Conta sem Wiki › Visualizar: abrir o Início.",
+        "esperado": "Conteúdos não aparece no menu nem nos atalhos.",
+        "tarefa": "CONT-01"
+      }
+    ]
+  }
+);
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-comunicados",
+    "titulo": "Comunicados",
+    "caminho": "Comunicados · Comunicado",
+    "etapa": 3,
+    "tarefas": [
+      "CONT-04"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Ler o feed, abrir um comunicado e confirmar a ciência.",
+    "contas": "Dev; conta de um perfil que está no público de um comunicado",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "i1",
+        "titulo": "Dev: Início › Comunicados.",
+        "esperado": "O feed mostra assunto, grupo, data e trecho, do mais novo para o mais antigo, igual a /comunicados no web.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "i2",
+        "titulo": "Buscar por parte do assunto e filtrar por grupo; paginar.",
+        "esperado": "A lista filtra e a paginação funciona.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "i3",
+        "titulo": "Abrir um comunicado publicado.",
+        "esperado": "Mostra assunto, grupo, autor, data, corpo e anexos; a leitura é registrada para quem não edita.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "i4",
+        "titulo": "Tocar em Estou ciente.",
+        "esperado": "Mostra Ciência confirmada em com a data; repetir não muda a data.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "i5",
+        "titulo": "Conta fora do público do comunicado: abrir o link direto comunicados/item/ID.",
+        "esperado": "Comunicado não encontrado, sem mostrar o conteúdo.",
+        "tarefa": "CONT-04"
+      }
+    ]
+  }
+);
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-campanhas",
+    "titulo": "Campanhas de atividade",
+    "caminho": "Atividades › Campanhas · Campanha",
+    "etapa": 2,
+    "tarefas": [
+      "CAR-05"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Ver as campanhas com o progresso, o progresso por pessoa e as unidades com a atividade gerada.",
+    "contas": "Dev; conta de uma pessoa do público de uma campanha",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Sem dados reais.",
+    "casos": [
+      {
+        "id": "j1",
+        "titulo": "Dev: Início › Campanhas (ou Atividades › Campanhas).",
+        "esperado": "Lista os agrupadores com ciclos e campanhas e o progresso de cada um, igual a Atividades › Campanhas no web.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "j2",
+        "titulo": "Alternar Ativas e Inativas e buscar por nome.",
+        "esperado": "A lista muda e a busca filtra.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "j3",
+        "titulo": "Abrir uma campanha.",
+        "esperado": "Mostra período, orientações, o progresso e o progresso por pessoa.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "j4",
+        "titulo": "Filtrar as unidades por pessoa e por situação (Pendente, Agendada, Concluída, Cancelada).",
+        "esperado": "A lista filtra e a paginação funciona.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "j5",
+        "titulo": "Tocar em uma unidade com atividade gerada e em uma pendente.",
+        "esperado": "A com atividade abre a ficha da atividade; a pendente abre a ficha do associado.",
+        "tarefa": "CAR-05"
+      },
+      {
+        "id": "j6",
+        "titulo": "Conta sem Campanhas de atividade: abrir Atividades.",
+        "esperado": "O botão Campanhas não aparece e Campanhas some do Início.",
+        "tarefa": "CAR-05"
+      }
+    ]
+  }
+);
