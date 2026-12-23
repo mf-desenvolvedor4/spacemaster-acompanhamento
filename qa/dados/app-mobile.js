@@ -1212,3 +1212,52 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-config-chamados",
+    "titulo": "Configurações › Chamados",
+    "caminho": "Opções › Configurações › Chamados",
+    "etapa": 3,
+    "tarefas": [
+      "CHA-01"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Consultar a configuração de Chamados pelo app.",
+    "contas": "Dev; conta sem Chamados › Configuração",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "r1",
+        "titulo": "Dev: Opções › Configurações › Chamados. Aba Categorias.",
+        "esperado": "Mostra a árvore de departamentos e categorias; tocar numa categoria abre prazo, atendimento, briefing, perfis que criam e executam, classificações e perguntas.",
+        "tarefa": "CHA-01"
+      },
+      {
+        "id": "r2",
+        "titulo": "Aba Atendimento.",
+        "esperado": "Lista cada atendimento com fuso, regra de feriado e os horários de segunda a domingo.",
+        "tarefa": "CHA-01"
+      },
+      {
+        "id": "r3",
+        "titulo": "Aba Geral.",
+        "esperado": "Mostra os prazos de fechamento e reabertura e o bloqueio por avaliação pendente, iguais ao web.",
+        "tarefa": "CHA-01"
+      },
+      {
+        "id": "r4",
+        "titulo": "Abas Classificação e Workspaces.",
+        "esperado": "Classificações com opções e marcas (Status, Kanban, Obrigatória); workspaces com categorias e papéis por perfil.",
+        "tarefa": "CHA-01"
+      },
+      {
+        "id": "r5",
+        "titulo": "Conta sem Chamados › Configuração: abrir Configurações.",
+        "esperado": "O item Chamados não aparece.",
+        "tarefa": "CHA-01"
+      }
+    ]
+  }
+);
