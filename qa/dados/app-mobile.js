@@ -1096,3 +1096,58 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-config-atividades",
+    "titulo": "Configurações › Atividades",
+    "caminho": "Opções › Configurações › Atividades",
+    "etapa": 2,
+    "tarefas": [
+      "VIS-01"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Ver os tipos de atividade por agrupador e cadastrar agrupadores pelo app.",
+    "contas": "Dev; conta sem Config. tipos de atividade",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "p1",
+        "titulo": "Dev: Opções › Configurações › Atividades.",
+        "esperado": "Lista os agrupadores com seus tipos, mais \"Sem agrupamento\", com categoria, situação e quantos perfis veem e inserem cada tipo.",
+        "tarefa": "VIS-01"
+      },
+      {
+        "id": "p2",
+        "titulo": "Buscar um tipo pelo nome.",
+        "esperado": "A lista filtra os tipos e esconde os agrupadores sem resultado.",
+        "tarefa": "VIS-01"
+      },
+      {
+        "id": "p3",
+        "titulo": "Botão + Novo agrupador: nome, ícone, cor #RRGGBB, marcar tipos e salvar.",
+        "esperado": "Volta à lista com o agrupador novo e os tipos marcados dentro dele; cor inválida mostra aviso e não salva.",
+        "tarefa": "VIS-01"
+      },
+      {
+        "id": "p4",
+        "titulo": "Editar agrupador: mudar o nome e desmarcar um tipo; salvar.",
+        "esperado": "O tipo desmarcado vai para \"Sem agrupamento\". Se outra pessoa alterou o agrupador antes, a API recusa por conflito e o app mostra o erro.",
+        "tarefa": "VIS-01"
+      },
+      {
+        "id": "p5",
+        "titulo": "Editar agrupador › Excluir agrupador › Confirmar exclusão.",
+        "esperado": "O agrupador some e os tipos dele ficam em \"Sem agrupamento\".",
+        "tarefa": "VIS-01"
+      },
+      {
+        "id": "p6",
+        "titulo": "Conta sem Atividades › Config. tipos de atividade: abrir Configurações.",
+        "esperado": "O item Atividades não aparece.",
+        "tarefa": "VIS-01"
+      }
+    ]
+  }
+);
