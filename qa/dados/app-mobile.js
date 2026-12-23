@@ -708,3 +708,84 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-opcoes",
+    "titulo": "Opções da conta",
+    "caminho": "Opções · Perfil · Notificações · Dispositivos",
+    "etapa": 1,
+    "tarefas": [
+      "CONTA-01",
+      "CONTA-02",
+      "USO-04"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Editar o perfil e as preferências, escolher os canais de aviso e encerrar sessões de outros aparelhos.",
+    "contas": "Dev; qualquer conta ativa",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Foto de perfil, Integrações e Lista de transmissão ficam fora do app por ora.",
+    "casos": [
+      {
+        "id": "k1",
+        "titulo": "Dev: tocar no avatar e abrir Perfil.",
+        "esperado": "Mostra nome, e-mail e cargo só para leitura, e telefone, aniversário, assinatura e preferências editáveis, iguais ao Perfil no web.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k2",
+        "titulo": "Alterar telefone e aniversário (DD/MM/AAAA) e tocar em Salvar.",
+        "esperado": "Mostra Perfil salvo.; ao reabrir e no web os valores aparecem.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k3",
+        "titulo": "Digitar um aniversário fora do formato e salvar.",
+        "esperado": "Aviso Aniversário: use DD/MM/AAAA.; nada é enviado.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k4",
+        "titulo": "Ligar Não perturbe, desligar o aviso de um módulo e salvar.",
+        "esperado": "As escolhas ficam gravadas (conferir no web, em Perfil).",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k5",
+        "titulo": "Abrir Notificações, trocar um canal de um evento e Salvar preferências.",
+        "esperado": "Mostra Preferências salvas.; canais fixos aparecem marcados e não mudam.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k6",
+        "titulo": "Abrir Dispositivos.",
+        "esperado": "Lista as sessões abertas com aparelho, canal, IP, entrada e último uso; a sua aparece como Este dispositivo.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k7",
+        "titulo": "Entrar no web com a mesma conta e, no app, Encerrar a sessão do navegador.",
+        "esperado": "Pede confirmação; o navegador perde o acesso na próxima ação.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k8",
+        "titulo": "Encerrar os outros com mais de uma sessão ativa.",
+        "esperado": "Pede confirmação e mostra quantos dispositivos foram encerrados.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k9",
+        "titulo": "Tocar em Encerrar esta sessão na sua própria sessão.",
+        "esperado": "Pede confirmação e volta à entrada.",
+        "tarefa": "CONTA-01"
+      },
+      {
+        "id": "k10",
+        "titulo": "Abrir Opções.",
+        "esperado": "Não aparecem Integrações nem Lista de transmissão (ficam fora do app por ora).",
+        "tarefa": "CONTA-01"
+      }
+    ]
+  }
+);
