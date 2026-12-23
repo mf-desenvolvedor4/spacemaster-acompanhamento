@@ -63,7 +63,7 @@
     situacao: "parcial",
     contas: "Conta Dev (dev@dev.com); conta fictícia com alcance de unidades e a marca do monitor; conta fictícia sem a marca",
     objetivo: "Mostrar a taxa de uso da semana (segunda a sexta), o percentual de cada dia e, por perfil, quem acessou em cada dia.",
-    limites: "Falta o envio semanal por e-mail (depende da BASE-02) e a carga histórica de acessos (semanas antigas vêm zeradas). A população local está 19 pessoas (1,4%) abaixo do TeamMove, porque essas contas estão fora da visão da conta de importação (MIG-05); as taxas dos 13 perfis afetados podem diferir um pouco. A permissão própria Report do TeamMove não existe aqui: usa-se a do monitor de usuários.",
+    limites: "O e-mail semanal só tem provedor simulado, em desenvolvimento (o provedor real depende da BASE-02), e falta a carga histórica de acessos (semanas antigas vêm zeradas). A população local está 19 pessoas (1,4%) abaixo do TeamMove, porque essas contas estão fora da visão da conta de importação (MIG-05); as taxas dos 13 perfis afetados podem diferir um pouco. A permissão própria Report do TeamMove não existe aqui: usa-se a do monitor de usuários.",
     casos: [
       { id: "c1", titulo: "Abrir o report", conta: "Conta Dev", passos: ["No menu lateral, abrir Acessos › Report Semanal.", "Conferir o topo da tela."], esperado: "Abre a semana de referência (segunda a sexta, datas dd/mm/aaaa) com o texto \"Você tem N usuários ativos no report\", os medidores Taxa geral e Segunda a Sexta (cada dia com \"X de N\") e, abaixo, uma seção por perfil (\"<perfil> · N% de uso\") com a tabela Nome × Seg/Ter/Qua/Qui/Sex, com ✓ (acessou) ou ✗ (não acessou).", tarefa: "USO-03" },
       { id: "c2", titulo: "Semana de referência", conta: "Conta Dev", passos: ["Abrir a tela de sexta a domingo e depois de segunda a quinta (ou comparar com a data de hoje)."], esperado: "De sexta a domingo abre a semana corrente; de segunda a quinta abre a semana anterior (ex.: numa quarta, a semana de segunda a sexta da semana passada).", tarefa: "USO-03" },
@@ -99,6 +99,7 @@
       { id: "r7", texto: "Só quem tem alcance da organização consulta e altera a lista de perfis excluídos; reativar um perfil encerra e reabre a vigência sem duplicar.", tarefa: "USO-03" },
       { id: "r8", texto: "O report exige a marca Usuários › Visualizar monitor de usuários; alcance de unidades vê só a equipe.", tarefa: "USO-03" },
       { id: "r9", texto: "Não é possível consultar semanas anteriores a 731 dias (retenção).", tarefa: "USO-03" },
+      { id: "r11", texto: "Quem tem Acessos com alcance da organização e ligou o E-mail de Report semanal de acessos em /perfil recebe, na segunda depois das 7h (Brasília), a taxa geral, o percentual de cada dia e os perfis de menor uso da semana anterior. Hoje só existe o provedor simulado, em desenvolvimento: nenhum e-mail sai de verdade (verificação técnica no banco, ver CONTA-02).", tarefa: "CONTA-02" },
       { id: "r10", texto: "Medição de referência no TeamMove: 65 de 1.393 pessoas = 5% no dia; 324 ÷ 6.965 = 5% de taxa geral; Administrativo 7 de 15 = 47%.", tarefa: "USO-03" },
     ],
   },
