@@ -2149,7 +2149,7 @@
 <details class="model-card" id="tabela-anexo_comunicado" data-index-item data-kind="table" data-stages="3">
 <summary><code class="name">anexo_comunicado</code><span class="meta">Etapa 3 · Criada</span></summary>
 <div class="card-body"><p>Vínculo de comunicado com seus arquivos.</p>
-<p>Criada pela migração <code>0033_comunicados.sql</code> na <a href="entregas.html#entrega-CONT-04">CONT-04</a>: sem a tabela <code>arquivo</code> (BASE-02), guarda <code>nome</code> e <code>url</code> no lugar de <code>arquivo_id</code>. Até 20 por comunicado, refeitos a cada gravação.</p>
+<p>Criada pela migração <code>0033_comunicados.sql</code> na <a href="entregas.html#entrega-CONT-04">CONT-04</a>: guardava <code>nome</code> e <code>url</code> no lugar de <code>arquivo_id</code>; a migração <code>0042</code> acrescentou <code>arquivo_id</code> (FK para <code>arquivo</code>) e tornou <code>url</code> opcional: o anexo é um arquivo enviado ou um endereço, e um dos dois é obrigatório; os 237 importados seguem por endereço. Até 20 por comunicado, refeitos a cada gravação.</p>
 <div class="table-wrap" role="region" aria-label="Campos de anexo_comunicado" tabindex="0"><table><thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th><th scope="col">Preenchimento</th><th scope="col">Chave</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>PK</td></tr>
 <tr><th scope="row"><code>organizacao_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-organizacao">organizacao</a></td></tr>
 <tr><th scope="row"><code>comunicado_id</code></th><td><code>uuid</code></td><td>Obrigatório</td><td>FK → <a href="#tabela-comunicado">comunicado</a></td></tr>
