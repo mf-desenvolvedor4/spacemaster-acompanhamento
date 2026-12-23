@@ -1151,3 +1151,64 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-config-jornadas",
+    "titulo": "Configurações › Jornada",
+    "caminho": "Opções › Configurações › Jornada",
+    "etapa": 2,
+    "tarefas": [
+      "CAR-02"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Criar, editar e excluir jornadas de trabalho pelo app.",
+    "contas": "Dev; conta sem Config. tipos de atividade",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "q1",
+        "titulo": "Dev: Opções › Configurações › Jornada.",
+        "esperado": "Lista as jornadas com horas por semana, dias com escala, perfis, exceções e o modo fora do horário; mostra quantos perfis ativos estão sem jornada.",
+        "tarefa": "CAR-02"
+      },
+      {
+        "id": "q2",
+        "titulo": "+ Nova jornada: descrição, horários por dia (ex.: 08:00-12:00, 13:00-18:00), perfis, salvar.",
+        "esperado": "Volta à lista com a jornada nova e o total semanal certo (almoço não conta).",
+        "tarefa": "CAR-02"
+      },
+      {
+        "id": "q3",
+        "titulo": "Informar horário sobreposto ou fim antes do início num dia e salvar.",
+        "esperado": "Mostra a mensagem do dia (nome do dia e o conflito) e não grava.",
+        "tarefa": "CAR-02"
+      },
+      {
+        "id": "q4",
+        "titulo": "Editar jornada: adicionar exceção Sem expediente e outra Horário especial; salvar.",
+        "esperado": "As exceções aparecem na lista com a data, o tipo e o motivo; data repetida é recusada.",
+        "tarefa": "CAR-02"
+      },
+      {
+        "id": "q5",
+        "titulo": "Marcar um perfil que hoje está em outra jornada e salvar.",
+        "esperado": "O perfil passa para esta jornada (aviso \"hoje em outra jornada\" antes de salvar).",
+        "tarefa": "CAR-02"
+      },
+      {
+        "id": "q6",
+        "titulo": "Excluir jornada com perfis vinculados.",
+        "esperado": "A API recusa e o app mostra o erro; sem perfis, exclui (ou inativa, se já teve perfis).",
+        "tarefa": "CAR-02"
+      },
+      {
+        "id": "q7",
+        "titulo": "Conta sem Config. tipos de atividade: abrir Configurações.",
+        "esperado": "O item Jornada não aparece.",
+        "tarefa": "CAR-02"
+      }
+    ]
+  }
+);

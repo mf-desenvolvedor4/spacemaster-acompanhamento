@@ -897,7 +897,8 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Quatro tabelas novas guardam jornadas, faixas por dia, exceções e o vínculo do perfil com vigência. No TeamMove a operação não usa jornadas: nenhuma cadastrada e nenhum dos perfis ligado a uma. Por isso não há carga a importar.</dd></div>
+              <div><dt>No app</dt><dd>Configurações › Jornada: lista, criar, editar e excluir jornadas (horários por dia, exceções e perfis), igual ao web. Aceite em aparelho pendente.</dd></div>
+            <div><dt>Resultado</dt><dd>Quatro tabelas novas guardam jornadas, faixas por dia, exceções e o vínculo do perfil com vigência. No TeamMove a operação não usa jornadas: nenhuma cadastrada e nenhum dos perfis ligado a uma. Por isso não há carga a importar.</dd></div>
               <div><dt>Regra entregue</dt><dd>Dia sem horários fica sem escala, com 0 h e fora do horário o dia todo. A jornada parcial soma os horários do dia, e o almoço entre eles não conta. A exceção da data vence a semana. Perfil sem jornada não tem restrição e fica fora do aproveitamento.</dd></div>
               <div><dt>Verificação</dt><dd>Com a Conta Dev, a API criou, leu, editou e excluiu jornadas e conferiu sábado parcial com 4 h, domingo sem escala, feriado e horário especial. Também recusou horários sobrepostos, versão antiga, descrição repetida e exclusão com perfis. Contas sem a permissão e desativadas foram negadas na lista, no detalhe e nas ações.</dd></div>
               <div><dt>Decisão aprovada</dt><dd>Feriados ficam como exceções da jornada. Os Bloqueios de agenda da organização, que o TeamMove usa, ficam para depois. A regra Fora do horário já fica gravada, e o efeito no check-in chega com a CAR-04.</dd></div>
