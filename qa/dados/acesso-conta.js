@@ -290,6 +290,7 @@
       { id: "c15", titulo: "Aviso de Não perturbe", conta: "Conta Dev", passos: ["Ligar Não perturbe em Preferências e salvar o perfil.", "Voltar à seção Notificações."], esperado: "Aparece o aviso Não perturbe está ligado, dizendo que push e e-mail ficam em silêncio e os avisos continuam no sino.", tarefa: "CONTA-02" },
       { id: "c16", titulo: "Contas separadas", conta: "Duas contas fictícias", passos: ["Numa conta, salvar um telefone e escolhas de notificação.", "Entrar na outra conta e abrir /perfil."], esperado: "Cada conta vê só os próprios dados; nome, e-mail e cargo são os da conta que entrou.", tarefa: "CONTA-01" },
       { id: "c17", titulo: "Acesso sem sessão", conta: "Sem login", passos: ["Abrir /perfil sem estar logado."], esperado: "A tela de entrada aparece; depois de entrar, abre /perfil.", tarefa: "CONTA-01" },
+      { id: "c18", titulo: "Foto aparece no cabeçalho", conta: "Conta Dev", passos: ["Em /perfil, escolher uma imagem PNG, JPEG ou WebP até 1 MB na seção Foto.", "Clicar em Salvar perfil.", "Olhar o botão da conta no cabeçalho e recarregar a página.", "Clicar em Remover e salvar de novo."], esperado: "Depois de salvar, o cabeçalho mostra a foto no lugar das iniciais, e ela permanece ao recarregar. Ao remover e salvar, voltam as iniciais.", tarefa: "CONTA-01" },
     ],
     criterios: [
       { id: "a1", texto: "As preferências de uma conta de teste são salvas e voltam iguais depois de sair e entrar. A conferência no app fica pendente porque o app está adiado.", tarefa: "CONTA-01" },
