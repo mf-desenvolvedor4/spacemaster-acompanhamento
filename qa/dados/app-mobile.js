@@ -971,3 +971,54 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-acessos",
+    "titulo": "Acessos",
+    "caminho": "Acessos › Histórico, Report semanal, Gestão de equipes",
+    "etapa": 2,
+    "tarefas": [
+      "USO-02",
+      "USO-03",
+      "CAR-09"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Acompanhar o uso do sistema e a equipe pelo app, só leitura.",
+    "contas": "Dev; conta sem monitor de usuários e sem Gestão de equipes",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "n1",
+        "titulo": "Dev: Início › Acessos (ou Acessos no menu). Aba Histórico.",
+        "esperado": "Mostra o período, o resumo (pessoas, com e sem acesso), o mapa diário e a lista por pessoa, igual ao web.",
+        "tarefa": "USO-02"
+      },
+      {
+        "id": "n2",
+        "titulo": "Trocar o canal Todos / Web / App e buscar uma pessoa.",
+        "esperado": "Resumo, mapa e lista mudam juntos; a busca filtra a lista.",
+        "tarefa": "USO-02"
+      },
+      {
+        "id": "n3",
+        "titulo": "Aba Report semanal: usar Semana anterior e Próxima semana.",
+        "esperado": "Mostra taxa geral, percentual por dia (seg a sex) e por perfil; Próxima fica desativada na semana de referência.",
+        "tarefa": "USO-03"
+      },
+      {
+        "id": "n4",
+        "titulo": "Aba Gestão de equipes: informar um período DD/MM/AAAA e aplicar.",
+        "esperado": "Mostra check-ins, pessoas sem registros e a última localização de cada pessoa; data inválida mostra aviso.",
+        "tarefa": "CAR-09"
+      },
+      {
+        "id": "n5",
+        "titulo": "Conta sem Usuários › monitor e sem Gestão de equipes: abrir Acessos.",
+        "esperado": "Mostra \"Sem acesso\" ou a área nem aparece; conta com só uma das permissões vê só as abas dela.",
+        "tarefa": "USO-02"
+      }
+    ]
+  }
+);

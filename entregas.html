@@ -158,7 +158,8 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Verificação</dt><dd>Chrome com Conta Dev: busca, filtro, limpeza, marcador e evento sem coordenadas. Perfil sem a marca bloqueado por URL direta. API com PostgreSQL fictício: período, escopo de unidade e equipe, acesso após revogação e conta desativada.</dd></div>
+              <div><dt>No app</dt><dd>Acessos no app: abas Histórico, Report semanal e Gestão de equipes (só leitura). Aceite em aparelho pendente.</dd></div>
+            <div><dt>Verificação</dt><dd>Chrome com Conta Dev: busca, filtro, limpeza, marcador e evento sem coordenadas. Perfil sem a marca bloqueado por URL direta. API com PostgreSQL fictício: período, escopo de unidade e equipe, acesso após revogação e conta desativada.</dd></div>
               <div><dt>Evidência do legado</dt><dd>Na API do TeamMove, 588 pessoas, todo 2026: zero check-ins e zero localizações. A regra implementada ficou fixada pela equipe.</dd></div><div><dt>PRO FUTURO</dt><dd>Coleta real, provedor de mapa e retenção da localização, junto com a CAR-04.</dd></div>
             </dl>
           </details>
@@ -236,7 +237,8 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Rotas <code>/uso/report-semanal</code> e <code>/uso/report-semanal/perfis-excluidos</code>, tela <code>/acessos/report-semanal</code> e migração <code>0036</code> (<code>exclusao_perfil_report</code>). Importador <code>--report-perfis</code>.</dd></div>
+              <div><dt>No app</dt><dd>Acessos no app: abas Histórico, Report semanal e Gestão de equipes (só leitura). Aceite em aparelho pendente.</dd></div>
+            <div><dt>Resultado</dt><dd>Rotas <code>/uso/report-semanal</code> e <code>/uso/report-semanal/perfis-excluidos</code>, tela <code>/acessos/report-semanal</code> e migração <code>0036</code> (<code>exclusao_perfil_report</code>). Importador <code>--report-perfis</code>.</dd></div>
               <div><dt>Regra entregue</dt><dd>Dia = pessoas com acesso ÷ população; taxa geral = acessos ÷ (população × 5); perfil = acessos ÷ (pessoas × 5). Semana de segunda a sexta; de sexta a domingo vale a corrente e de segunda a quinta a anterior. Feriado e dias futuros no denominador. Perfis excluídos valem pela lista de hoje.</dd></div>
               <div><dt>Verificação</dt><dd>Fórmulas conferidas contra duas semanas do TeamMove (324 ÷ 6.965 = 5%; 91 ÷ 6.965 = 1%; perfil 7 ÷ 15 = 47%). API local com contas fictícias: taxa 30%; excluir perfil zera sem erro; desativar conta tira da população; equipe, 403 e 422 conferidos. O typecheck passou. Dados de teste apagados. O Chrome abriu o Report Semanal com a Conta Dev em banco fictício. A conciliação da população e o o provedor real do e-mail semanal (hoje simulado, só em desenvolvimento) permanecem pendentes.</dd></div>
               <div><dt>Impedimento ou decisão pendente</dt><dd>População local menor que a do TeamMove em 18 pessoas (perfis internos). A permissão própria do report não existe no catálogo local; usa a do monitor de usuários.</dd></div>
@@ -263,7 +265,8 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>Resultado</dt><dd>Rotas <code>GET /uso/acessos</code> e <code>/uso/acessos/opcoes</code> e a tela <code>/configuracoes/usuarios/acessos</code>, com atalho na lista de usuários. Sem migração.</dd></div>
+              <div><dt>No app</dt><dd>Acessos no app: abas Histórico, Report semanal e Gestão de equipes (só leitura). Aceite em aparelho pendente.</dd></div>
+            <div><dt>Resultado</dt><dd>Rotas <code>GET /uso/acessos</code> e <code>/uso/acessos/opcoes</code> e a tela <code>/configuracoes/usuarios/acessos</code>, com atalho na lista de usuários. Sem migração.</dd></div>
               <div><dt>Regra entregue</dt><dd>Acesso = entrada ou retomada (USO-01); dias = dias civis com acesso; sem acesso = contas ativas no alcance sem evento. Escopo da equipe pela hierarquia (CAD-05) e vínculo vigente nas unidades. Período de até 731 dias. Marca <code>PERFIL_USUARIOS_MONITOR</code>.</dd></div>
               <div><dt>Verificação</dt><dd>API local com 6 contas fictícias: Dev viu todos; a gestora viu só os 2 subordinados. Mapa e lista bateram (7 acessos; 5 dias-pessoa). Visão Web filtrou resumo, mapa e lista. Sem a marca, 403; datas invertidas, 422. O typecheck passou. Dados de teste apagados. O teste de integração comparou resumo, mapa e lista nos três canais e confirmou 403 para perfil sem a marca.</dd></div>
               <div><dt>Impedimento ou decisão pendente</dt><dd>Nenhum. O conceito de acesso foi medido no TeamMove em 22/12/2026 (eventos de login; pessoas distintas) e confirma a regra adotada.</dd></div>
