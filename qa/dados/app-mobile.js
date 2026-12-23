@@ -1261,3 +1261,65 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-config-checklists-grupos",
+    "titulo": "Configurações › Checklists e Comunicados",
+    "caminho": "Opções › Configurações › Checklists / Comunicados",
+    "etapa": 2,
+    "tarefas": [
+      "VIS-03",
+      "CONT-04"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Consultar modelos de checklist, editar dados, duplicar, ajustar a faixa de pontuação e gerir grupos de comunicados.",
+    "contas": "Dev; conta sem as permissões",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "s1",
+        "titulo": "Dev: Opções › Configurações › Checklists.",
+        "esperado": "Lista os modelos com situação, versão vigente, respondidos e tipos de atividade.",
+        "tarefa": "VIS-03"
+      },
+      {
+        "id": "s2",
+        "titulo": "Abrir um modelo.",
+        "esperado": "Mostra situação, tipos, versões (a vigente marcada) e as perguntas da versão vigente com tipo, obrigatoriedade, peso e opções.",
+        "tarefa": "VIS-03"
+      },
+      {
+        "id": "s3",
+        "titulo": "Conta com Cadastrar templates: Editar dados (nome e situação) e salvar; depois Duplicar modelo.",
+        "esperado": "A alteração aparece; a cópia abre como modelo Em cadastro com as mesmas perguntas.",
+        "tarefa": "VIS-03"
+      },
+      {
+        "id": "s4",
+        "titulo": "Faixa de pontuação: mudar um fim de faixa e salvar; depois digitar faixas fora de ordem ou sem terminar em 100.",
+        "esperado": "Salva quando válida; caso contrário mostra a mensagem e não envia. Conta sem Configurar regras só consulta.",
+        "tarefa": "VIS-03"
+      },
+      {
+        "id": "s5",
+        "titulo": "Opções › Configurações › Comunicados: + Novo grupo (código, nome, uma regra de perfil) e salvar.",
+        "esperado": "O grupo aparece na lista com a contagem de regras; sem regras mostra \"Todos os leitores\".",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "s6",
+        "titulo": "Editar o grupo: trocar o nome, desativar, remover a regra.",
+        "esperado": "Salvo; o grupo inativo some do feed e dos filtros de comunicados.",
+        "tarefa": "CONT-04"
+      },
+      {
+        "id": "s7",
+        "titulo": "Conta sem Checklists e sem Comunicados › Configuração: abrir Configurações.",
+        "esperado": "Os itens Checklists e Comunicados não aparecem.",
+        "tarefa": "VIS-03"
+      }
+    ]
+  }
+);
