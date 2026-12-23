@@ -1360,3 +1360,61 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-config-usuarios",
+    "titulo": "Configurações › Usuários",
+    "caminho": "Opções › Configurações › Usuários",
+    "etapa": 1,
+    "tarefas": [
+      "USR-01",
+      "USR-02",
+      "USR-03",
+      "LOGIN-05"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Listar, ver, cadastrar e editar usuários e gerir o acesso da conta pelo app.",
+    "contas": "Dev; conta sem Usuários › Inserir/Editar",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou. Convite e link de recuperação ficam no web.",
+    "casos": [
+      {
+        "id": "u1",
+        "titulo": "Dev: Opções › Configurações › Usuários.",
+        "esperado": "Lista as contas ativas com cargo, perfis e responsável; alternar Ativos/Desativados/Todos, filtrar por perfil e buscar por nome, e-mail ou cargo.",
+        "tarefa": "USR-01"
+      },
+      {
+        "id": "u2",
+        "titulo": "Abrir um usuário.",
+        "esperado": "A ficha mostra situação, dados, acesso (login, último acesso, sessões), perfis, unidades, responsáveis e equipe, com vigência.",
+        "tarefa": "USR-03"
+      },
+      {
+        "id": "u3",
+        "titulo": "+ Novo usuário: nome, e-mail, perfil, unidade e responsável; cadastrar.",
+        "esperado": "Abre a ficha da conta nova sem login (o convite é gerado no web); e-mail repetido ou inválido mostra o erro.",
+        "tarefa": "USR-02"
+      },
+      {
+        "id": "u4",
+        "titulo": "Editar usuário: trocar cargo e perfil, desativar; salvar.",
+        "esperado": "As mudanças aparecem na ficha; desativar encerra as sessões da conta; edição concorrente mostra conflito.",
+        "tarefa": "USR-02"
+      },
+      {
+        "id": "u5",
+        "titulo": "Ficha de conta com login ativo: Encerrar sessões e Revogar login (com confirmação).",
+        "esperado": "Mostra quantas sessões foram encerradas; após revogar, a situação passa a \"Login revogado\".",
+        "tarefa": "LOGIN-05"
+      },
+      {
+        "id": "u6",
+        "titulo": "Conta sem Usuários › Inserir/Editar: abrir a lista e uma ficha.",
+        "esperado": "Não aparecem + Novo usuário, Editar usuário nem as ações de acesso; conta fora do alcance responde \"não encontrado\".",
+        "tarefa": "USR-01"
+      }
+    ]
+  }
+);
