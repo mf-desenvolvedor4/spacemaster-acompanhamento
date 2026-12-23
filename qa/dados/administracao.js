@@ -111,6 +111,7 @@
       { id: "c15", titulo: "Sem permissão", conta: "Conta fictícia sem permissão de Usuários", passos: ["Abrir /configuracoes/usuarios pelo endereço."], esperado: "Aparece Sem permissão e Acesso restrito. A lista não carrega.", tarefa: "ACL-04" },
       { id: "c16", titulo: "Botão Novo usuário só para quem administra", conta: "Conta Dev e conta fictícia só leitora", passos: ["Abrir a lista com a Conta Dev.", "Repetir com a conta só leitora."], esperado: "A Conta Dev vê o botão Novo usuário. A conta só leitora não vê o botão.", tarefa: "USR-03" },
       { id: "c17", titulo: "Responsável com link e desativado", conta: "Conta Dev", passos: ["Localizar um usuário com responsável.", "Clicar no nome do responsável."], esperado: "O link abre a ficha do responsável. Responsável desativado aparece com a indicação desativado.", tarefa: "USR-04" },
+      { id: "c18", titulo: "Foto de perfil na lista e na ficha", conta: "Conta Dev", passos: ["Em /perfil, enviar uma foto e salvar.", "Abrir /configuracoes/usuarios e buscar pelo nome da Conta Dev.", "Abrir a ficha da pessoa.", "Remover a foto no Perfil e recarregar a lista."], esperado: "A lista e a ficha mostram a foto no lugar das iniciais; sem foto, voltam as iniciais. Quem não enxerga o usuário não vê a foto dele.", tarefa: "CONTA-01" },
     ],
     criterios: [
       { id: "a1", texto: "A lista e a ficha exibem os campos essenciais da conta.", tarefa: "USR-02" },

@@ -92,6 +92,7 @@
       { id: "r6", texto: "Categoria sem prazo (9.999.999 h no TeamMove) gera ticket sem vencimento.", tarefa: "CHA-03" },
       { id: "r7", texto: "Feriados nacionais não são descontados do prazo, como no prazo medido do TeamMove.", tarefa: "CHA-03" },
       { id: "r8", texto: "Categoria que é grupo é recusada com 422.", tarefa: "CHA-04" },
+      { id: "r9", texto: "Ao abrir um chamado, recebem o aviso Chamado novo os atendentes da categoria: contas ativas com o papel Atende num workspace que cobre a categoria e a permissão Chamados › Atendimento. Quem abriu não recebe. Categoria sem workspace não avisa ninguém.", tarefa: "CONTA-02" },
     ],
   },
 
