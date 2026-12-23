@@ -314,6 +314,30 @@
         "tarefa": "VIS-05"
       },
       {
+        "id": "d16",
+        "titulo": "Dev: abrir Atividades (abre em Por dia).",
+        "esperado": "Atividades da semana agrupadas por dia (Hoje destacado), com o horário; confere com a agenda do web no mesmo período.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d17",
+        "titulo": "Tocar em Semana ›, ‹ Semana e Hoje.",
+        "esperado": "O período muda de 7 em 7 dias e Hoje volta à semana atual.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d18",
+        "titulo": "Trocar entre Minhas, Equipe e Todas e buscar por um título.",
+        "esperado": "A lista muda e a busca filtra dentro da semana.",
+        "tarefa": "VIS-05"
+      },
+      {
+        "id": "d19",
+        "titulo": "Tocar em Por situação.",
+        "esperado": "Aparecem os recortes Hoje, Atrasadas, Concluídas…, como antes.",
+        "tarefa": "VIS-05"
+      },
+      {
         "id": "d15",
         "titulo": "Abrir a mesma atividade no web e no app e alterar uma delas, depois agir na outra.",
         "esperado": "A segunda mostra o aviso de conflito, com a ação de atualizar.",
