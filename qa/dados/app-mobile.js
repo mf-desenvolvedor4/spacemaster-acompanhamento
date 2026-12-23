@@ -1528,3 +1528,46 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-ti",
+    "titulo": "T.I.",
+    "caminho": "Menu › T.I.",
+    "etapa": 3,
+    "tarefas": [
+      "CHA-05"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Abrir a área T.I. com Solicitações e Atendimento.",
+    "contas": "Dev; conta só Solicita; conta sem Chamados",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "x1",
+        "titulo": "Dev: Menu › T.I..",
+        "esperado": "Mostra Solicitações e Atendimento (em vez de \"Área em preparação\").",
+        "tarefa": "CHA-05"
+      },
+      {
+        "id": "x2",
+        "titulo": "Abrir Solicitações.",
+        "esperado": "Lista os chamados do workspace de TI (visão Todos); abrir e acompanhar funciona como em Chamados.",
+        "tarefa": "CHA-05"
+      },
+      {
+        "id": "x3",
+        "titulo": "Abrir Atendimento.",
+        "esperado": "Abre o quadro de atendimento; conta sem papel Atende vê \"Sem bancada de atendimento\".",
+        "tarefa": "CHA-05"
+      },
+      {
+        "id": "x4",
+        "titulo": "Conta sem Chamados: abrir T.I.",
+        "esperado": "Mostra acesso restrito.",
+        "tarefa": "CHA-05"
+      }
+    ]
+  }
+);
