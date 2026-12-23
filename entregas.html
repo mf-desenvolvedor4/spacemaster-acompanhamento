@@ -237,7 +237,8 @@
           <details class="entrega-detalhes">
             <summary>Detalhes da entrega</summary>
             <dl class="task-meta">
-              <div><dt>No app</dt><dd>Acessos no app: abas Histórico, Report semanal e Gestão de equipes (só leitura). Aceite em aparelho pendente.</dd></div>
+              <div><dt>No app (perfis fora do report)</dt><dd>Configurações › Report Semanal: marcar os perfis que ficam fora do report, igual ao web. Aceite em aparelho pendente.</dd></div>
+            <div><dt>No app</dt><dd>Acessos no app: abas Histórico, Report semanal e Gestão de equipes (só leitura). Aceite em aparelho pendente.</dd></div>
             <div><dt>Resultado</dt><dd>Rotas <code>/uso/report-semanal</code> e <code>/uso/report-semanal/perfis-excluidos</code>, tela <code>/acessos/report-semanal</code> e migração <code>0036</code> (<code>exclusao_perfil_report</code>). Importador <code>--report-perfis</code>.</dd></div>
               <div><dt>Regra entregue</dt><dd>Dia = pessoas com acesso ÷ população; taxa geral = acessos ÷ (população × 5); perfil = acessos ÷ (pessoas × 5). Semana de segunda a sexta; de sexta a domingo vale a corrente e de segunda a quinta a anterior. Feriado e dias futuros no denominador. Perfis excluídos valem pela lista de hoje.</dd></div>
               <div><dt>Verificação</dt><dd>Fórmulas conferidas contra duas semanas do TeamMove (324 ÷ 6.965 = 5%; 91 ÷ 6.965 = 1%; perfil 7 ÷ 15 = 47%). API local com contas fictícias: taxa 30%; excluir perfil zera sem erro; desativar conta tira da população; equipe, 403 e 422 conferidos. O typecheck passou. Dados de teste apagados. O Chrome abriu o Report Semanal com a Conta Dev em banco fictício. A conciliação da população e o o provedor real do e-mail semanal (hoje simulado, só em desenvolvimento) permanecem pendentes.</dd></div>

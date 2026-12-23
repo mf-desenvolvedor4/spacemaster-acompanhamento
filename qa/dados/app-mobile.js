@@ -1323,3 +1323,40 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-config-report",
+    "titulo": "Configurações › Report Semanal",
+    "caminho": "Opções › Configurações › Report Semanal",
+    "etapa": 2,
+    "tarefas": [
+      "USO-03"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Escolher os perfis que não aparecem no report semanal.",
+    "contas": "Dev; conta com alcance só de equipe",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "t1",
+        "titulo": "Conta com alcance da organização em Usuários › monitor: Opções › Configurações › Report Semanal.",
+        "esperado": "Lista os perfis com a marcação de quem está fora do report.",
+        "tarefa": "USO-03"
+      },
+      {
+        "id": "t2",
+        "titulo": "Marcar um perfil e Salvar; abrir Acessos › Report semanal.",
+        "esperado": "O perfil some do report (e da taxa geral); desmarcar e salvar o traz de volta.",
+        "tarefa": "USO-03"
+      },
+      {
+        "id": "t3",
+        "titulo": "Conta só com alcance de unidades (equipe): abrir a tela e salvar.",
+        "esperado": "A API recusa por falta de alcance e o app mostra o erro; nada muda.",
+        "tarefa": "USO-03"
+      }
+    ]
+  }
+);
