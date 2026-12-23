@@ -24,6 +24,8 @@
       { id: "c11", titulo: "Verificar a conexão com a API", conta: "Conta Dev", passos: ["Abrir /.", "No bloco Conexão com a API, clicar em Verificar novamente."], esperado: "O bloco mostra o selo de disponibilidade, o endereço, o ambiente, a versão e a hora da última verificação atualizada.", tarefa: "ACL-04" },
       { id: "c12", titulo: "Menu no celular", conta: "Conta Dev", passos: ["Reduzir a janela para cerca de 390 px de largura.", "Clicar no botão Menu.", "Escolher uma área."], esperado: "O menu lateral abre sob a barra, a área escolhida abre e o menu volta a fechar. A tecla Esc também fecha o menu.", tarefa: "ACL-04" },
       { id: "c13", titulo: "Conta desativada não acessa o Início", conta: "Conta fictícia desativada", passos: ["Desativar uma conta de teste em /configuracoes/usuarios.", "Tentar entrar com essa conta."], esperado: "O login é recusado e o Início não abre. Se a sessão já estava aberta, a chamada seguinte é recusada.", tarefa: "USR-03" },
+      { id: "c14", titulo: "Conferir o bloco Minha operação", conta: "Conta Dev", passos: ["Abrir /.", "Ver o bloco Minha operação, abaixo das boas-vindas.", "Comparar Atrasadas, Hoje e Amanhã com /atividades/agenda filtrada em Minhas.", "Comparar Esperam por mim e Meus tickets com as abas Pendentes e Meus de /chamados."], esperado: "Os números do Início são iguais aos totais das telas de destino e cada número leva a elas (agenda no recorte e em Minhas; chamados na visão certa)." },
+      { id: "c15", titulo: "Minha operação com conta limitada", conta: "Conta fictícia com perfil limitado", passos: ["Entrar com uma conta sem acesso a Atividades e a Chamados.", "Abrir /."], esperado: "Só o cartão Avisos aparece. Os cartões de Atividades e de Chamados não aparecem." }
     ],
     criterios: [
       { id: "a1", texto: "O menu lateral, os cartões do Início e os submenus mostram somente o que o perfil da conta autoriza.", tarefa: "ACL-04" },
@@ -40,6 +42,7 @@
       { id: "r5", texto: "O cartão de uma área leva ao primeiro submenu permitido quando a conta não tem a permissão da área em si.", tarefa: "ACL-04" },
       { id: "r6", texto: "Áreas ainda sem tela ficam visíveis, com a indicação em breve, até ganharem permissão própria.", tarefa: "ACL-04" },
       { id: "r7", texto: "O perfil Dev Master (conta Dev) recebe todas as marcas do catálogo e o alcance da organização, e a API não tem exceção por conta.", tarefa: "ACL-04" },
+      { id: "r8", texto: "Minha operação mostra números só da própria conta: atividades com responsável na conta, chamados em que ela é solicitante ou responsável e avisos não lidos dela. Cada cartão exige o acesso à área e, se a consulta falhar, mostra Indisponível em vez de zero." }
     ],
   },
   {
