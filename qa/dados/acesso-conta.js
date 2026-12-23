@@ -356,6 +356,7 @@
       { id: "r7", texto: "Não perturbe não impede o aviso no sino.", tarefa: "CONTA-01" },
       { id: "r8", texto: "Avisos com origem de carga histórica nunca são gerados.", tarefa: "CONTA-02" },
       { id: "r9", texto: "Troca de responsável pela tela envia o aviso Atividade atribuída a você ao novo responsável.", tarefa: "CAR-06" },
+      { id: "r10", texto: "A falha do calendário avisa só o dono da conexão: uma vez quando o provedor recusa a autorização (o aviso abre Integrações) e uma vez quando um envio esgota as 5 tentativas. O ciclo seguinte não repete o aviso.", tarefa: "CONTA-02" },
     ],
   },
 
