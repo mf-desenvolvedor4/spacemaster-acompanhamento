@@ -319,6 +319,7 @@
       { id: "r12", texto: "Quem age nunca recebe o aviso do que ele mesmo fez.", tarefa: "CONTA-02" },
       { id: "r13", texto: "Origem de carga é recusada: importar nunca gera aviso, e-mail nem push.", tarefa: "CONTA-02" },
       { id: "r14", texto: "O resumo diário de atividades é só por e-mail e nasce desligado.", tarefa: "CONTA-02" },
+      { id: "r15", texto: "Quem liga o E-mail do resumo diário recebe, depois das 7h (Brasília), um e-mail por dia com as atividades do dia e a contagem de atrasadas; sem nenhuma das duas, não recebe nada. Hoje só existe o provedor simulado, em desenvolvimento: nenhum e-mail sai de verdade (verificação técnica no banco, ver CONTA-02).", tarefa: "CONTA-02" },
     ],
   },
 
@@ -332,7 +333,7 @@
     situacao: "parcial",
     contas: "Duas contas fictícias (A e B) em navegadores diferentes, com perfil que agenda atividade e atende chamados; Conta Dev",
     objetivo: "Mostrar no cabeçalho os avisos da conta, com a contagem de não lidos, o link para o destino e a marcação de lidos.",
-    limites: "Som e balão não existem na tela, só como preferência. O som por módulo do TeamMove não foi levado. Os avisos de chamado novo, mensagem livre, valor, menção, reclamação, falha de agenda, resumo diário e campanhas ainda não têm gatilho. O sino foi verificado pela API; a tela precisa de conferência no navegador.",
+    limites: "Som e balão não existem na tela, só como preferência. O som por módulo do TeamMove não foi levado. Os avisos de chamado novo, mensagem livre, valor, menção, reclamação, falha de agenda, e campanhas ainda não têm gatilho (o resumo diário tem entrega simulada, só em desenvolvimento). O sino foi verificado pela API; a tela precisa de conferência no navegador.",
     casos: [
       { id: "c1", titulo: "Sino sem avisos", conta: "Conta fictícia nova", passos: ["Entrar e olhar o sino no cabeçalho.", "Clicar no sino."], esperado: "Não há número ao lado do sino. O painel Avisos abre com o texto Nenhum aviso por enquanto e o botão Marcar como lidos desabilitado.", tarefa: "CONTA-02" },
       { id: "c2", titulo: "Aviso de atividade nova", conta: "Contas A e B", passos: ["Com A, agendar em /atividades/agenda uma atividade tendo B como responsável.", "Em B, olhar o sino."], esperado: "B vê o contador 1 e o aviso Atividade nova. A, que agendou, não recebe aviso do que fez.", tarefa: "CONTA-02" },
