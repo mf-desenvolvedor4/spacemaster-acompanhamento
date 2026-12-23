@@ -1663,3 +1663,40 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-audiencia",
+    "titulo": "Audiência",
+    "caminho": "Conteúdos › Audiência",
+    "etapa": 1,
+    "tarefas": [
+      "CONT-05"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Acompanhar acessos a conteúdos e comunicados, com Top 10, ranking e quem acessou cada item.",
+    "contas": "Dev; conta sem Wiki › Monitorar",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "aa1",
+        "titulo": "Dev: Conteúdos › botão Audiência.",
+        "esperado": "Abre o painel com totais, Top 10, pastas e grupos e acessos por dia dos últimos 30 dias. Conta sem Wiki › Monitorar não vê o botão.",
+        "tarefa": "CONT-05"
+      },
+      {
+        "id": "aa2",
+        "titulo": "Trocar o período (7, 30, 90 dias) e o tipo (Tudo, Conteúdos, Comunicados).",
+        "esperado": "Totais, Top 10 e ranking mudam juntos e batem com o painel do web no mesmo período.",
+        "tarefa": "CONT-05"
+      },
+      {
+        "id": "aa3",
+        "titulo": "Tocar num item do Top 10.",
+        "esperado": "Lista quem acessou, com acessos e último acesso; no comunicado mostra também a ciência de cada pessoa.",
+        "tarefa": "CONT-05"
+      }
+    ]
+  }
+);
