@@ -28,6 +28,29 @@
       <p>Acompanhe resultados, validações e impedimentos. Use <strong>Ver demanda</strong> para consultar a tarefa original do roadmap nesta página.</p>
     </header>
     <ul id="lista-entregas">
+      <li class="entrega" id="entrega-CONTA-03" data-tarefa="CONTA-03" data-resultado="parcial">
+        <article aria-labelledby="entrega-CONTA-03-titulo">
+          <header class="entrega-topo">
+            <h2 id="entrega-CONTA-03-titulo"><a class="entrega-codigo" href="index.html#CONTA-03">CONTA-03</a> Enviar e-mail pelo Outlook</h2>
+            <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
+            <time class="entrega-data" datetime="2026-12-23">23/12/2026</time>
+          </header>
+          <section class="entrega-resumo" aria-label="O que falta">
+            <p>Na tela <strong>Integrações</strong>, a nova seção <strong>E-mail do Outlook</strong> deixa cada pessoa autorizar o envio pela própria caixa, mandar um e-mail de teste para si e revogar. O envio leva a assinatura do Perfil, pede ao provedor a cópia em Enviados, não duplica se repetido e registra na auditoria quem enviou, para quem e o assunto (nunca o texto). Hoje funciona com uma caixa de teste. <strong>O que falta:</strong> ligar a Microsoft de verdade (aplicativo cadastrado e cofre de segredos, ainda em aberto) e conferir o fluxo com uma conta Microsoft 365. O TeamMove não mostra os perfis habilitados nem os escopos, então a regra é proposta: quem autorizou envia, só pela própria caixa.</p>
+          </section>
+          <div class="entrega-acoes">
+            <a class="painel-botao painel-botao-destaque" href="index.html#CONTA-03" aria-label="Ver demanda CONTA-03">Ver demanda</a>
+            <a class="painel-botao" href="estrutura-banco.html#demanda-CONTA-03">Ficha de dados</a>
+          </div>
+          <details class="entrega-detalhes">
+            <summary>Detalhes da entrega</summary>
+            <dl class="task-meta">
+              <div><dt>Verificação</dt><dd>No banco local, em transação desfeita: sem consentimento o envio é recusado; com consentimento o teste sai, com cópia em Enviados, e repetir a mesma chave não duplica; a auditoria registra consentimento e envio; agenda e e-mail convivem na mesma conexão do Outlook; recusa do provedor bloqueia o envio. Tipos da API, do web e dos contratos passaram. A tela não foi aberta no navegador.</dd></div>
+              <div><dt>Testes manuais</dt><dd>Com <code>dev@dev.com</code>, em <code>/integracoes</code>, seção E-mail do Outlook: Autorizar caixa de teste; Enviar e-mail de teste para mim (aparece em Últimos envios, &ldquo;Enviado · em Enviados&rdquo;); Simular recusa e tentar enviar de novo (aviso de reautorização); Revogar envio sem desligar a agenda.</dd></div>
+            </dl>
+          </details>
+        </article>
+      </li>
       <li class="entrega" id="entrega-MIG-03" data-tarefa="MIG-03" data-resultado="parcial">
         <article aria-labelledby="entrega-MIG-03-titulo">
           <header class="entrega-topo">
