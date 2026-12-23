@@ -1700,3 +1700,40 @@
     ]
   }
 );
+(window.QA_TELAS = window.QA_TELAS || []).push(
+  {
+    "id": "app-listas-produtos",
+    "titulo": "Listas de Produtos",
+    "caminho": "Conteúdos › Listas de produtos",
+    "etapa": 1,
+    "tarefas": [
+      "CONT-02"
+    ],
+    "situacao": "parcial",
+    "objetivo": "Consultar as listas de produtos importadas e seus itens com preço.",
+    "contas": "Dev; conta sem Wiki › Inserir/Editar",
+    "area": "App (mobile)",
+    "ambiente": "mobile",
+    "limites": "Repita cada caso em Android e em iOS (Expo Go ou instalação interna) e anote na observação o aparelho, o sistema e o que falhou.",
+    "casos": [
+      {
+        "id": "ab1",
+        "titulo": "Dev: Conteúdos › botão Listas de produtos.",
+        "esperado": "Lista as listas ativas com itens, itens sem preço e data de atualização. Conta sem Wiki › Inserir/Editar não vê o botão.",
+        "tarefa": "CONT-02"
+      },
+      {
+        "id": "ab2",
+        "titulo": "Buscar por nome (sem acento) e alternar Mostrar inativas.",
+        "esperado": "A lista filtra; as inativas aparecem só quando ligadas e vêm marcadas como Inativa.",
+        "tarefa": "CONT-02"
+      },
+      {
+        "id": "ab3",
+        "titulo": "Abrir uma lista.",
+        "esperado": "Mostra os itens na ordem da lista, com preço em reais ou 'sem preço'; lista inativa traz o aviso de versão anterior.",
+        "tarefa": "CONT-02"
+      }
+    ]
+  }
+);
