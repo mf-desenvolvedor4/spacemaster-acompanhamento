@@ -44,7 +44,7 @@
     <main id="qa-principal" tabindex="-1">
       <header class="qa-intro">
         <h1>Roteiro de testes de QA</h1>
-        <p>Para cada tela: o que testar (casos com passos e resultado esperado), os critérios de aceite e as regras de negócio implementadas. Marque cada item depois de verificar. As marcações ficam salvas neste navegador; use <strong>Exportar</strong> para guardar ou enviar o resultado.</p>
+        <p>Para cada tela: o que testar (casos com passos e resultado esperado), os critérios de aceite e as regras de negócio implementadas. Marque cada item depois de verificar. As marcações ficam salvas neste navegador; use <strong>Exportar</strong> para guardar ou enviar o resultado. Na página da VM de homologação elas também são salvas no servidor e aparecem para quem estiver com a página aberta.</p>
         <p class="qa-aviso">Use apenas as contas e os dados de teste do ambiente local. Nada de senhas, tokens ou dados reais nesta página.</p>
       </header>
       <div class="qa-ambientes" role="group" aria-label="Ambiente de teste">
@@ -66,7 +66,6 @@
         <div class="qa-acoes">
           <button type="button" id="qa-exportar" class="painel-botao">Exportar</button>
           <button type="button" id="qa-importar" class="painel-botao">Importar</button>
-          <button type="button" id="qa-limpar" class="painel-botao">Limpar marcações</button>
           <input type="file" id="qa-arquivo" accept="application/json,.json" hidden>
         </div>
         <p id="qa-status" class="qa-status" role="status"></p>

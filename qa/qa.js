@@ -223,12 +223,14 @@
     else delete estado.marcas[cb.dataset.chave];
     cb.closest('.qa-item').classList.toggle('feito', cb.checked);
     salvar(); progresso();
+    registrarMudanca('marcas', cb.dataset.chave, cb.checked ? estado.marcas[cb.dataset.chave] : null);
   });
   document.addEventListener('input', function (e) {
     var ta = e.target.closest && e.target.closest('textarea[data-nota]');
     if (!ta) return;
     if (ta.value.trim()) estado.notas[ta.dataset.nota] = ta.value; else delete estado.notas[ta.dataset.nota];
     salvar();
+    registrarMudanca('notas', ta.dataset.nota, ta.value.trim() ? ta.value : null);
   });
   ['qa-busca', 'qa-etapa', 'qa-situacao', 'qa-itens'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', renderizar);
@@ -249,15 +251,128 @@
         var d = JSON.parse(r.result);
         if (!d || typeof d.marcas !== 'object') throw new Error('formato');
         estado = { marcas: d.marcas || {}, notas: d.notas || {} };
-        salvar(); renderizar(); status('Marcações importadas.');
+        salvar(); renderizar(); marcarSubstituicao(); status('Marcações importadas.');
       } catch (_) { status('Arquivo inválido: use um backup exportado por esta página.'); }
     };
     r.readAsText(arq); e.target.value = '';
   });
-  document.getElementById('qa-limpar').addEventListener('click', function () {
-    if (!window.confirm('Apagar todas as marcações e observações deste navegador? Exporte antes se quiser guardá-las.')) return;
-    estado = { marcas: {}, notas: {} }; salvar(); renderizar(); status('Marcações apagadas.');
-  });
+
+  // ===== Salvar no servidor (só na VM de homologação) =====
+  // Um único registro compartilhado, sem nome nem login. A página tenta falar com ../qa-api/. Onde esse serviço não
+  // existe (GitHub Pages, arquivo aberto do disco), nada disso liga e tudo continua só neste navegador.
+  // Cada alteração segue como "patch" (só o item mexido): duas pessoas marcando itens diferentes não se apagam.
+  var CHAVE_SINC = 'spacemaster.qa.sincronizado';
+  var CHAVE_PEND = 'spacemaster.qa.pendencias';
+  var API = '../qa-api/';
+  var REGISTRO = 'registro/geral';
+  var servidor = { ativo: false, ultimo: null, timer: null, enviando: false };
+  var lote = null;
+  var pend = lerPend();
+
+  function lerLS(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function gravarLS(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} }
+  function vazio() { return { substituir: false, marcas: {}, notas: {} }; }
+  function lerPend() {
+    try { var p = JSON.parse(lerLS(CHAVE_PEND) || 'null'); if (p && p.marcas && p.notas) return p; } catch (_) {}
+    return vazio();
+  }
+  function unir(a, b) {
+    return { substituir: !!(a && a.substituir) || b.substituir, marcas: Object.assign({}, a && a.marcas, b.marcas), notas: Object.assign({}, a && a.notas, b.notas) };
+  }
+  function temPend() { var p = unir(lote, pend); return p.substituir || Object.keys(p.marcas).length > 0 || Object.keys(p.notas).length > 0; }
+  function gravarPend() { gravarLS(CHAVE_PEND, temPend() ? JSON.stringify(unir(lote, pend)) : null); }
+  function temDados(e) { return Object.keys(e.marcas).length > 0 || Object.keys(e.notas).length > 0; }
+  function hora() { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+  function digitando() { var a = document.activeElement; return !!(a && a.tagName === 'TEXTAREA'); }
+  function mesmoEstado(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function salvarLocal() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (_) { status('Não foi possível salvar neste navegador.'); }
+  }
+  function chamar(metodo, caminho, corpo) {
+    return fetch(API + caminho, {
+      method: metodo, cache: 'no-store',
+      headers: corpo ? { 'Content-Type': 'application/json' } : undefined,
+      body: corpo ? JSON.stringify(corpo) : undefined
+    });
+  }
+  function adotar(remoto) {
+    var novo = { marcas: remoto.marcas || {}, notas: remoto.notas || {} };
+    servidor.ultimo = remoto.atualizadoEm || null;
+    if (mesmoEstado(novo, estado)) return false;
+    estado = novo; salvarLocal(); renderizar();
+    return true;
+  }
+
+  // Chamados pelas ações da tela: registram o que mudou (valor, ou null para remover) e agendam o envio.
+  function registrarMudanca(tipo, chave, valor) { pend[tipo][chave] = valor; gravarPend(); agendarEnvio(); }
+  function marcarSubstituicao() { pend = { substituir: true, marcas: {}, notas: {} }; gravarPend(); agendarEnvio(); }
+  function agendarEnvio() {
+    if (!servidor.ativo) return;
+    clearTimeout(servidor.timer);
+    servidor.timer = setTimeout(enviar, 700);
+  }
+  function enviar() {
+    if (!servidor.ativo || servidor.enviando || !temPend()) return Promise.resolve();
+    servidor.enviando = true;
+    lote = pend; pend = vazio();              // mudanças feitas durante o envio vão no próximo lote
+    var req = lote.substituir
+      ? chamar('PUT', REGISTRO, { marcas: estado.marcas, notas: estado.notas })
+      : chamar('PATCH', REGISTRO, { marcas: lote.marcas, notas: lote.notas });
+    return req.then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (reg) {
+      lote = null; gravarPend(); gravarLS(CHAVE_SINC, '1');
+      servidor.ultimo = reg.atualizadoEm;
+      if (!temPend() && !digitando()) adotar(reg);   // traz o que a outra pessoa marcou ao mesmo tempo
+      status('Salvo no servidor às ' + hora() + '.');
+    }).catch(function () {
+      pend = unir(lote, pend); lote = null; gravarPend();
+      status('Sem conexão com o servidor: salvo só neste navegador. Tenta de novo na próxima alteração.');
+    }).then(function () { servidor.enviando = false; if (temPend()) agendarEnvio(); });
+  }
+
+  // Ao abrir: se o servidor não tem nada e este navegador tem dados, envia; se este navegador está vazio, não faz nada.
+  function sincronizar() {
+    return chamar('GET', REGISTRO).then(function (r) {
+      if (r.status === 404) {
+        if (temDados(estado)) { marcarSubstituicao(); return enviar(); }
+        status('Servidor pronto. O que for marcado aqui será salvo nele.');
+        return null;
+      }
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json().then(function (remoto) {
+        if (temPend()) return enviar();                                                // alterações feitas sem conexão
+        if (!lerLS(CHAVE_SINC) && temDados(estado)) {                                  // primeira vez: junta, o servidor vence
+          estado = { marcas: Object.assign({}, estado.marcas, remoto.marcas), notas: Object.assign({}, estado.notas, remoto.notas) };
+          salvarLocal(); renderizar(); marcarSubstituicao(); return enviar();
+        }
+        adotar(remoto); gravarLS(CHAVE_SINC, '1');
+        status('Carregado do servidor às ' + hora() + '.');
+        return null;
+      });
+    }).catch(function () { status('Sem conexão com o servidor: salvo só neste navegador.'); });
+  }
+
+  // A outra pessoa marcou algo? A cada 10 s a tela se atualiza, sem mexer enquanto você digita uma nota.
+  function consultarMudancas() {
+    if (!servidor.ativo || servidor.enviando || temPend() || document.visibilityState !== 'visible' || digitando()) return;
+    chamar('GET', REGISTRO).then(function (r) { return r.ok ? r.json() : null; }).then(function (remoto) {
+      if (remoto && remoto.atualizadoEm !== servidor.ultimo && adotar(remoto)) status('Atualizado pelo servidor às ' + hora() + '.');
+    }).catch(function () {});
+  }
+
+  function iniciarServidor() {
+    if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+    chamar('GET', 'status').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || j.ok !== true) return;
+      servidor.ativo = true;
+      sincronizar();
+      setInterval(consultarMudancas, 10000);
+      document.addEventListener('visibilitychange', consultarMudancas);
+    }).catch(function () {});
+  }
 
   renderizar();
+  iniciarServidor();
 })();
