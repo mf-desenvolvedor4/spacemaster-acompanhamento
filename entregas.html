@@ -81,10 +81,11 @@
           <header class="entrega-topo">
             <h2 id="entrega-MIG-02-titulo"><a class="entrega-codigo" href="index.html#MIG-02">MIG-02</a> Preparar extrações e o processo de carga</h2>
             <span class="entrega-selo" data-resultado="parcial">Em aberto · parcial</span>
-            <time class="entrega-data" datetime="2026-12-22">22/12/2026</time>
+            <time class="entrega-data" datetime="2026-12-30">30/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="O que falta">
             <p>O comando de importação agora gera um relatório padrão por carga, com origem, recorte, estado e as contagens lidos, gravados, importados, atualizados, mantidos, ignorados, rejeitados e conflitos, mais um hash para comparar execuções. <strong>O que falta:</strong> o ambiente de ensaio separado (depende da BASE-05 e da BASE-07, adiadas) e repetir a prova de &ldquo;sem duplicar&rdquo; nos demais recortes.</p>
+            <p>Em 30/12 entrou a tela <strong>Configurações › Importação do TeamMove</strong> (só conta Dev, em desenvolvimento), para escolher as telas e o período. Falta o aceite no navegador.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#MIG-02" aria-label="Ver demanda MIG-02">Ver demanda</a>
@@ -95,6 +96,8 @@
             <dl class="task-meta">
               <div><dt>Verificação</dt><dd>Typecheck do banco passou. O recorte de configuração de perfis rodou duas vezes contra o TeamMove e o banco local: gravados zero nas duas, mesmo hash, e as contagens do banco ficaram iguais.</dd></div>
               <div><dt>Testes manuais</dt><dd>Terminal na raiz, com a conta de leitura configurada: rodar <code>npm run db:importar-teammove -- --perfis-configuracao</code> duas vezes. Esperado: o resumo do relatório aparece ao final, na segunda vez gravados é 0 e o hash é o mesmo, e o JSON surge em <code>packages/banco/relatorios-carga/</code>.</dd></div>
+              <div><dt>Tela de importação</dt><dd>Typecheck passou. Pela API, a conta Dev importou tipos de atividade e atividades de um período curto para o banco local, sem gerar aviso. A tela no navegador não foi conferida.</dd></div>
+              <div><dt>Teste da tela</dt><dd>Web <code>/configuracoes/importacao</code>, conta Dev local: marcar uma tela como Tudo e outra como Por data, importar e conferir os passos concluídos. Com outra conta ou na VM, a tela não abre.</dd></div>
             </dl>
           </details>
         </article>
@@ -1364,7 +1367,7 @@
             <time class="entrega-data" datetime="2026-12-21">21/12/2026</time>
           </header>
           <section class="entrega-resumo" aria-label="Resumo da entrega">
-            <p>A agenda mostra a equipe conforme a hierarquia, e os seis totais conferiram com as listas filtradas na API. Em 21/12/2026, a equipe fixou os recortes como entregues e deixou a seleção em lote e as visões de gráfico e calendário fora da V1.</p>
+            <p>A agenda mostra a equipe conforme a hierarquia, e os seis totais conferiram com as listas filtradas na API. Em 30/12/2026 ganhou a visão Calendário (Dia, Semana e Mês), como no TeamMove, com permissão própria; falta o teste do responsável. A seleção em lote e a visão de gráfico ficam fora da V1.</p>
           </section>
           <div class="entrega-acoes">
             <a class="painel-botao painel-botao-destaque" href="index.html#VIS-04" aria-label="Ver demanda VIS-04">Ver demanda</a>

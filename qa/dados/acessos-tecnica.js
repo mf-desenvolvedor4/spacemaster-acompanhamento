@@ -361,4 +361,28 @@
       { id: "r8", texto: "A trava não vale para a conferência de estrutura, que não grava.", tarefa: "MIG-03" },
     ],
   },
+  {
+    id: "importacao-teammove",
+    titulo: "Configurações › Importação do TeamMove",
+    caminho: "/configuracoes/importacao",
+    area: "Técnica",
+    etapa: 4,
+    tarefas: ["MIG-02"],
+    situacao: "parcial",
+    contas: "Conta Dev (dev@dev.com) no ambiente local; qualquer outra conta para a recusa",
+    objetivo: "Trazer dados do TeamMove para o banco local escolhendo as telas e o período.",
+    limites: "Só existe em desenvolvimento, na máquina com a conta de leitura do TeamMove. Não aparece na VM de homologação.",
+    casos: [
+      { id: "c1", titulo: "Importar com Tudo e Por data", conta: "Conta Dev, ambiente local", passos: ["Abrir Configurações › Importação do TeamMove.", "Marcar Tipos de atividade como Tudo e Agenda e Atividades como Por data.", "Informar um período curto e clicar em Importar."], esperado: "Os passos vão de Aguardando a Concluído, na ordem da lista, e o registro mostra as contagens.", tarefa: "MIG-02" },
+      { id: "c2", titulo: "Parar a importação", conta: "Conta Dev, ambiente local", passos: ["Iniciar Associados como Tudo.", "Clicar em Parar."], esperado: "O passo em andamento fica como Não executado e o botão Importar volta.", tarefa: "MIG-02" },
+      { id: "c3", titulo: "Recusar outra conta", conta: "Outra conta ou VM de homologação", passos: ["Abrir Configurações.", "Abrir /configuracoes/importacao."], esperado: "Não há o cartão e o endereço mostra acesso restrito.", tarefa: "MIG-02" },
+    ],
+    criterios: [
+      { id: "a1", texto: "A conta Dev escolhe telas e período e importa sem usar o terminal.", tarefa: "MIG-02" },
+    ],
+    regras: [
+      { id: "r1", texto: "Só a conta dev@dev.com, em desenvolvimento e com PostgreSQL local, importa dados reais.", tarefa: "MIG-02" },
+      { id: "r2", texto: "Telas sem filtro de data no TeamMove só oferecem Nada ou Tudo.", tarefa: "MIG-02" },
+    ],
+  },
 );
